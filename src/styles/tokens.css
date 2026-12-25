@@ -1,0 +1,103 @@
+/*
+ * Design tokens: the only file with raw colours. Components use the semantic
+ * tokens (--color-*), never --palette-*. Enforced by npm run check:tokens.
+ */
+:root {
+  /* Palette: used only inside this file. */
+  --palette-black: #0A0A0A;
+  --palette-ink-800: #1A1A1A;
+  --palette-ink-600: #4A4A4A;
+  --palette-ink-500: #6B6B6B;
+  --palette-white: #FFFFFF;
+  --palette-soft-white: #F6F4F0;
+  --palette-line: #E5E2DD;
+  --palette-line-dark: #2A2A2A;
+  --palette-champagne: #D9C3A5;
+  --palette-muted-inverse: #A8A29A;
+
+  /* Semantic colours */
+  --color-bg: var(--palette-white);
+  --color-bg-alt: var(--palette-soft-white);
+  --color-bg-inverse: var(--palette-black);
+  --color-surface-inverse: var(--palette-ink-800);
+  --color-text: var(--palette-black);
+  --color-text-muted: var(--palette-ink-500);
+  --color-text-inverse: var(--palette-white);
+  --color-text-muted-inverse: var(--palette-muted-inverse);
+  /* Never text on white or soft white: fills, lines, icons, large text on black. */
+  --color-accent: var(--palette-champagne);
+  --color-on-accent: var(--palette-black);
+  --color-border: var(--palette-line);
+  --color-border-inverse: var(--palette-line-dark);
+  --color-focus: var(--palette-black);
+  /* Focus ring on black sections, where --color-focus would not show. */
+  --color-focus-inverse: var(--palette-champagne);
+
+  /* Glass: only over photographs. The scrim alone keeps white text at AA,
+     even over a pure white photo; the blur is decoration. */
+  --color-glass-scrim: rgb(10 10 10 / 0.6);
+  --color-glass-border: rgb(255 255 255 / 0.24);
+  --glass-blur: 16px;
+
+  /* Spacing: 4 px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+  --page-gutter: clamp(16px, 4vw, 48px);
+  --container-width: 1360px;
+  --tap-target: 44px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 20px;
+  --radius-panel: clamp(20px, 2.5vw, 32px);
+  --radius-pill: 999px;
+
+  /* Type */
+  --font-body: var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-sans), system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-2xl: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+  --text-3xl: clamp(2.125rem, 1.65rem + 2.1vw, 3.5rem);
+  --text-4xl: clamp(2.75rem, 1.85rem + 4vw, 5.5rem);
+  --text-wordmark: clamp(3.5rem, 18vw, 18rem);
+  --leading-tight: 1.05;
+  --leading-heading: 1.15;
+  --leading-body: 1.6;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.08em;
+  --tracking-wordmark: 0.12em;
+
+  /* Stacking */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-backdrop: 300;
+  --z-drawer: 400;
+  --z-overlay: 500;
+  --z-skip-link: 900;
+
+  /* Motion: same names and values as src/lib/motion.ts (checked). */
+  --motion-duration-ui: 200ms;
+  --motion-duration-base: 700ms;
+  --motion-duration-slow: 1000ms;
+  --motion-duration-hero: 1400ms;
+  --motion-stagger-min: 80ms;
+  --motion-stagger-max: 100ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
