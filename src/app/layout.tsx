@@ -1,10 +1,22 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { CONCEPT_NOTICE, SITE_NAME } from "@/lib/site";
+import { SITE_URL } from "@/lib/site-url";
 import { fontVariables } from "@/styles/fonts";
+import "@/styles/tokens.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kinra",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: CONCEPT_NOTICE,
+  // Also sent as an X-Robots-Tag header (next.config.ts) and in robots.txt.
   robots: { index: false, follow: false },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
