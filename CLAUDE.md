@@ -16,9 +16,10 @@ Kinra is a concept store for women's activewear by Ecom Elevate: a custom Next.j
 
 - Next.js 16 (App Router, `src/`, alias `@/`, Cache Components), React 19, TypeScript strict. Check Next's own documentation for this version before using an API from memory.
 - CSS Modules only. Components use semantic tokens from `src/styles/tokens.css`, never `--palette-*` or raw colours.
-- Fonts are chosen in one place: `src/styles/fonts.ts`.
+- Fonts are chosen in one place: `src/styles/fonts.ts`. Fonts must be size-matched to their fallback (`size-adjust`, or `next/font` `adjustFontFallback`), and `font-display` must not cause layout shift. Phase 1 decides the exact method.
+- Headings are left-aligned by default. Centred text only where `measure:cls` shows 0 at 320, 390 and 1440, because centred text shifts when the web font arrives.
 - The site address lives only in `src/lib/site-url.ts`; the concept notice only in `src/lib/site.ts`.
-- Noindex three ways: root metadata, the `X-Robots-Tag` header (`next.config.ts`), `src/app/robots.ts`.
+- Noindex two ways: root metadata and the `X-Robots-Tag` header (`next.config.ts`). `src/app/robots.ts` allows crawling on purpose: a crawler that obeys Disallow never sees the noindex.
 - If `src/proxy.ts` is added, it must never rewrite real files under `/products`, `/collections`, `/materials` or `/activities` to a 404 (a bug on Halden).
 
 ## Commands

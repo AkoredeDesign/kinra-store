@@ -11,11 +11,14 @@ test.describe("home", { tag: "@smoke" }, () => {
     await expect(page.getByText(CONCEPT_NOTICE)).toBeVisible();
   });
 
-  test("noindex in the meta tag, the header and robots.txt", async ({ page, request }) => {
+  test("noindex in the meta tag and the header, and robots.txt lets crawlers see it", async ({ page, request }) => {
     const response = await page.goto("/");
     expect(response?.headers()["x-robots-tag"]).toContain("noindex");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    expect(await (await request.get("/robots.txt")).text()).toMatch(/^Disallow: \/\s*$/m);
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toMatch(/^User-Agent: \*\s*$/im);
+    expect(robots).toMatch(/^Allow: \/\s*$/im);
+    expect(robots).not.toMatch(/^Disallow:\s*\S/im);
   });
 
   test("canonical and og:url use the site address", async ({ page }) => {

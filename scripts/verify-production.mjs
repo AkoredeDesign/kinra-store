@@ -24,7 +24,8 @@ console.log(`Checking ${base}`);
 let browser;
 try {
   const robots = await get("/robots.txt");
-  check("robots.txt disallows everything", robots.status === 200 && /^Disallow: \/\s*$/m.test(robots.text), `status ${robots.status}`);
+  const crawlable = /^User-Agent: \*\s*$/im.test(robots.text) && /^Allow: \/\s*$/im.test(robots.text) && !/^Disallow:\s*\S/im.test(robots.text);
+  check("robots.txt allows crawling", robots.status === 200 && crawlable, `status ${robots.status}`);
   const missing = await get("/no-such-page");
   check("unknown address is a 404", missing.status === 404, `status ${missing.status}`);
 

@@ -46,4 +46,6 @@ Semantic tokens are written `--color-<name>`.
 
 - Inter is temporary. Phase 1 decides from a samples page at `/dev/fonts`.
 - Direction: a light, high-contrast display serif for headlines and the wordmark, or a wide-tracked sans for the wordmark, with a clean sans for body. Not Halden's pairing (Plus Jakarta Sans and Cormorant Garamond).
+- Headings are left-aligned by default. Centred text only where `measure:cls` shows 0 at 320, 390 and 1440, because centred text shifts when the web font arrives.
+- Fonts must be size-matched to their fallback (`size-adjust`, or `next/font` `adjustFontFallback`), and `font-display` must not cause layout shift. Phase 1 decides the exact method.
 - Scale: `--text-xs` to `--text-4xl`, plus `--text-wordmark` for the footer. Larger steps are fluid.

@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // Concept store: noindex everywhere (also in the root metadata and robots.txt).
+        // Concept store: noindex everywhere (also in the root metadata). robots.txt
+        // allows crawling, so that crawlers can see it.
         source: "/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },

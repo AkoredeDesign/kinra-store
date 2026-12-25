@@ -9,7 +9,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_NAME,
   description: CONCEPT_NOTICE,
-  // Also sent as an X-Robots-Tag header (next.config.ts) and in robots.txt.
+  // Also sent as an X-Robots-Tag header (next.config.ts). robots.txt allows
+  // crawling, so that crawlers can see it.
   robots: { index: false, follow: false },
 };
 
