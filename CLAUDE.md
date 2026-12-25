@@ -1,0 +1,37 @@
+# Kinra: working agreement
+
+Kinra is a concept store for women's activewear by Ecom Elevate: a custom Next.js front end, no real orders, noindex. The source of truth is `docs/kinra-brief.md`; image slots and ratios are in `docs/image-spec.md`. See also `DESIGN.md`, `MOTION.md`, `BUILD-PLAN.md`, `PLACEHOLDERS.md`.
+
+## Working rules
+
+- One branch per phase (phase-N/name). Never merge until the owner says "merge". Fast-forward merges only, no force-push, record the ROLLBACK commit (the main head before the merge), run verify:prod afterwards.
+- Lean checks: always lint, typecheck, check:tokens, build. Then test:smoke and test:area -- <area> for the area touched. test:full only once, right before a merge, with one worker. shots: at most 6 per phase.
+- Quality gates on every page you touch: axe 0 violations; no horizontal overflow at 320, 390, 768, 1440; layout shift 0 at 320 and 390 and under 0.001 at 1440; the LCP element is the hero image where there is one.
+- Report format: short, decisions first, then results, then honest notes about anything that looks off or was not verified. Say what you did not run.
+- No new dependencies without a reason. No secrets in the repo. Stop every server, browser and test process you start and confirm none is left. Keep the machine awake during long runs.
+- Brand voice: calm, confident, factual; no superlatives, no hype, no invented claims (no sales numbers, rankings, awards, partner logos, performance, medical or sustainability claims); product copy describes only what the photos show. Sample reviews are labelled "Sample reviews, concept store". Product imagery and models are AI-generated concept imagery and the site says so (About and FAQ).
+- A timed failsafe may only undo hidden states, never change layout (a rule learned on Halden: a failsafe that switched layout caused a 0.8 layout shift).
+
+## Stack
+
+- Next.js 16 (App Router, `src/`, alias `@/`, Cache Components), React 19, TypeScript strict. Check Next's own documentation for this version before using an API from memory.
+- CSS Modules only. Components use semantic tokens from `src/styles/tokens.css`, never `--palette-*` or raw colours.
+- Fonts are chosen in one place: `src/styles/fonts.ts`.
+- The site address lives only in `src/lib/site-url.ts`; the concept notice only in `src/lib/site.ts`.
+- Noindex three ways: root metadata, the `X-Robots-Tag` header (`next.config.ts`), `src/app/robots.ts`.
+- If `src/proxy.ts` is added, it must never rewrite real files under `/products`, `/collections`, `/materials` or `/activities` to a 404 (a bug on Halden).
+
+## Commands
+
+Tests, shots and measurements use the existing production build and the installed Google Chrome: run `npm run build` first. Each starts and stops its own server.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev`, `build`, `lint`, `typecheck` | As named. |
+| `npm run check:tokens` | Raw colours outside `tokens.css`, motion token drift, contrast pairs at AA. |
+| `npm run test:smoke` | Tests tagged `@smoke`. |
+| `npm run test:area -- <name>` | `tests/e2e/<name>.spec.ts`. |
+| `npm run test:full` | Every test, one worker. |
+| `npm run shots -- <name> [--step=<suffix>]` | The set `<name>` in `scripts/shots.config.mjs` (max 6) into `docs/screenshots/<name>/`; the step is added to the file names. |
+| `npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,...]` | Layout shift on Slow 4G; prints what shifted. |
+| `npm run verify:prod -- [path ...]` | Checks the deployed site; `BASE_URL` overrides the address. |
