@@ -1,11 +1,12 @@
 // npm run shots -- <name> [--step=<suffix>]
 // Takes the set <name> from scripts/shots.config.mjs (max 6) into
 // docs/screenshots/<name>/. --step=2 adds "-2" to each file name, so a later
-// round does not overwrite an earlier one. Uses the existing production build.
+// round does not overwrite an earlier one. Uses the existing production build,
+// or the development server for the sets listed in devSets.
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { startProdServer } from "./lib/prod-server.mjs";
-import { shots, sizes } from "./shots.config.mjs";
+import { devSets, shots, sizes } from "./shots.config.mjs";
 
 const args = process.argv.slice(2);
 const name = args.find((a) => !a.startsWith("--"));
@@ -22,7 +23,7 @@ if (set.length > 6) {
 
 const dir = `docs/screenshots/${name}`;
 mkdirSync(dir, { recursive: true });
-const server = await startProdServer(3312);
+const server = await startProdServer(3312, { dev: devSets.includes(name) });
 let browser;
 try {
   browser = await chromium.launch({ channel: "chrome" });
@@ -32,6 +33,8 @@ try {
     const response = await page.goto(server.url + shot.path, { waitUntil: "networkidle" });
     if (!response?.ok()) throw new Error(`${shot.path} answered ${response?.status()}`);
     await page.evaluate(() => document.fonts.ready);
+    // The development server's own badge.
+    await page.addStyleTag({ content: "nextjs-portal { display: none; }" });
     const file = `${dir}/${shot.name}-${size.width}x${size.height}${step ? `-${step}` : ""}.png`;
     await (shot.selector ? page.locator(shot.selector).first() : page).screenshot({ path: file });
     console.log(file);

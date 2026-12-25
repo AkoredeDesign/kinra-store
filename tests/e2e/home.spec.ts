@@ -21,6 +21,10 @@ test.describe("home", { tag: "@smoke" }, () => {
     expect(robots).not.toMatch(/^Disallow:\s*\S/im);
   });
 
+  test("the font samples page is a 404 in production", async ({ request }) => {
+    expect((await request.get("/dev/fonts")).status()).toBe(404);
+  });
+
   test("canonical and og:url use the site address", async ({ page }) => {
     await page.goto("/");
     const address = new RegExp(`^${SITE_URL.replaceAll(".", "\\.")}/?$`);
