@@ -9,7 +9,7 @@ export const sizes = {
 };
 
 /** Sets of pages that are a 404 in production. */
-export const devSets = ["phase-1a"];
+export const devSets = ["phase-1a", "phase-1a-r2"];
 
 export const shots = {
   "phase-0": [
@@ -23,5 +23,10 @@ export const shots = {
     { name: "wordmarks", path: "/dev/fonts", size: "desktop", selector: "#wordmarks" },
     { name: "body-fonts", path: "/dev/fonts", size: "desktop", selector: "#bodies" },
     { name: "preview", path: "/dev/fonts", size: "phone", selector: "#preview" },
+  ],
+  "phase-1a-r2": [
+    { name: "hero-scale", path: "/dev/fonts", size: "desktop", selector: "#hero-scale" },
+    { name: "illume-and-section-headings", path: "/dev/fonts", size: "desktop", selector: "#illume" },
+    { name: "preview", path: "/dev/fonts?h=noto-serif-display", size: "phone", selector: "#preview" },
   ],
 };

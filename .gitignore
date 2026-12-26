@@ -46,5 +46,8 @@ next-env.d.ts
 /blob-report/
 /playwright/.cache/
 
+# written by next dev
+/AGENTS.md
+
 # source photos for npm run images:prepare (never committed)
 /image-source/

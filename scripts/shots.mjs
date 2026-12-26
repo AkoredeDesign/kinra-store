@@ -23,14 +23,16 @@ if (set.length > 6) {
 
 const dir = `docs/screenshots/${name}`;
 mkdirSync(dir, { recursive: true });
-const server = await startProdServer(3312, { dev: devSets.includes(name) });
+const dev = devSets.includes(name);
+const server = await startProdServer(3312, { dev });
 let browser;
 try {
   browser = await chromium.launch({ channel: "chrome" });
   for (const shot of set) {
     const size = sizes[shot.size];
     const page = await browser.newPage({ viewport: size });
-    const response = await page.goto(server.url + shot.path, { waitUntil: "networkidle" });
+    // The development server compiles the page on the first visit.
+    const response = await page.goto(server.url + shot.path, { waitUntil: "networkidle", timeout: dev ? 120_000 : 30_000 });
     if (!response?.ok()) throw new Error(`${shot.path} answered ${response?.status()}`);
     await page.evaluate(() => document.fonts.ready);
     // The development server's own badge.

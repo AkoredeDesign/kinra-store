@@ -13,6 +13,11 @@ const HEADLINE = "Move beautifully.";
 const PARAGRAPH =
   "A high-waist legging with a smooth waistband and a close, full-length fit. Cut plainly, with fine seams and no visible branding.";
 const TRACKINGS = [0.12, 0.3];
+const HEADLINE_GROUPS = [
+  { title: "Headlines 1 to 3", group: headlines.slice(0, 3) },
+  { title: "Headlines 4 to 6", group: headlines.slice(3, 6) },
+  { title: "Headlines 7 to 11 (round 2)", group: headlines.slice(6) },
+];
 
 function Hero({ headline }: { headline: Candidate }) {
   return (
@@ -134,14 +139,47 @@ export default function FontSamplesPage({ searchParams }: PageProps<"/dev/fonts"
     <main className={styles.page}>
       <h1 className={styles.pageTitle}>Font samples</h1>
 
-      {[headlines.slice(0, 3), headlines.slice(3)].map((group, i) => (
+      {HEADLINE_GROUPS.map(({ title, group }, i) => (
         <section key={i} id={`headlines-${i + 1}`} className={styles.section}>
-          <h2 className={styles.sectionTitle}>{i === 0 ? "Headlines 1 to 3" : "Headlines 4 to 6"}</h2>
+          <h2 className={styles.sectionTitle}>{title}</h2>
           {group.map((headline) => (
             <HeadlineSample key={headline.id} headline={headline} />
           ))}
         </section>
       ))}
+
+      <section id="hero-scale" className={styles.section}>
+        <h2 className={styles.sectionTitle}>Hero scale</h2>
+        <p className={styles.note}>clamp(64px, 9vw, 140px), line height 0.95, letter-spacing -0.01em.</p>
+        {headlines.map((headline) => (
+          <article key={headline.id} className={styles.sample}>
+            <CandidateTitle candidate={headline} />
+            <div className={styles.heroScale}>
+              <p className={styles.heroScaleText} style={headline.style} data-hero={headline.id}>
+                {HEADLINE}
+              </p>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section id="illume" className={styles.section}>
+        <h2 className={styles.sectionTitle}>Condensed test and section heading</h2>
+        <p className={styles.note}>&ldquo;Illume&rdquo; at 160 px and &ldquo;The essentials&rdquo; at 56 px, both smaller on phones, to fit.</p>
+        <div className={styles.tests}>
+          {headlines.map((headline) => (
+            <article key={headline.id} className={styles.test}>
+              <h3 className={styles.title}>{headline.name}</h3>
+              <p className={styles.testWord} style={headline.style} data-illume={headline.id}>
+                Illume
+              </p>
+              <p className={styles.testHeading} style={headline.style}>
+                The essentials
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section id="wordmarks" className={styles.section}>
         <h2 className={styles.sectionTitle}>Wordmarks</h2>
