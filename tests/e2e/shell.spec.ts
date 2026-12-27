@@ -1,0 +1,239 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { footerColumns, mainLinks } from "../../src/lib/navigation";
+import { CONCEPT_NOTICE } from "../../src/lib/site";
+
+const PAGES = ["/", "/favourites", "/cart"];
+const phone = { width: 390, height: 844 };
+const desktop = { width: 1440, height: 900 };
+
+async function openPage(page: Page, size: { width: number; height: number }, path = "/") {
+  await page.setViewportSize(size);
+  await page.goto(path);
+}
+
+/** Tabs around the open dialog both ways and checks that focus never leaves it. */
+async function expectFocusTrap(page: Page, name: string) {
+  const dialog = page.getByRole("dialog", { name });
+  const count = await dialog.locator("a[href], button, input").count();
+  for (const key of ["Tab", "Shift+Tab"]) {
+    for (let i = 0; i <= count; i += 1) {
+      await page.keyboard.press(key);
+      expect(await dialog.evaluate((node) => node.contains(document.activeElement))).toBe(true);
+    }
+  }
+}
+
+/** Waits for running transitions, so axe reads the final colours. */
+async function expectNoViolations(page: Page) {
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null))));
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+}
+
+test("the skip link is the first stop and leads to the main content", async ({ page }) => {
+  await openPage(page, desktop);
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
+});
+
+test("header links", async ({ page }) => {
+  await openPage(page, desktop);
+  const links = page.getByRole("navigation", { name: "Main" }).getByRole("link");
+  await expect(links).toHaveText(["Shop", "Leggings", "Tops and bras", "Sets", "Layers", "About"]);
+  expect(await links.evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")))).toEqual(mainLinks.map((l) => l.href));
+  await expect(page.getByRole("banner").getByRole("link", { name: "Favourites" })).toHaveAttribute("href", "/favourites");
+});
+
+test("the header turns solid after the first panel, without moving", async ({ page }) => {
+  await openPage(page, desktop);
+  const header = page.getByRole("banner");
+  await expect(header).toHaveAttribute("data-solid", "false");
+  const before = await header.boundingBox();
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight));
+  await expect(header).toHaveAttribute("data-solid", "true");
+  expect(await header.boundingBox()).toEqual(before);
+});
+
+test("phone menu: opens, traps focus, closes with Esc and returns focus", async ({ page }) => {
+  await openPage(page, phone);
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
+  const button = page.getByRole("button", { name: "Menu", exact: true });
+  await button.click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu.getByRole("link")).toHaveText(mainLinks.map((l) => l.label));
+  for (const link of await menu.getByRole("link").all()) await expect(link).toBeInViewport();
+  await expectNoViolations(page);
+  await expectFocusTrap(page, "Menu");
+  // Scrolling is locked.
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(200);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+for (const size of [phone, desktop]) {
+  test(`bag drawer at ${size.width}: opens, traps focus, closes and returns focus`, async ({ page }) => {
+    await openPage(page, size);
+    const button = page.getByRole("button", { name: "Bag", exact: true });
+    const drawer = page.getByRole("dialog", { name: "Your bag" });
+    await button.click();
+    await expect(drawer.getByRole("heading", { name: "Your bag" })).toBeVisible();
+    await expect(drawer.getByText("Your bag is empty.")).toBeVisible();
+    await expect(drawer.getByText("Free shipping over $150.")).toBeVisible();
+    await expectNoViolations(page);
+    // Full width on phones: the page's own width, which leaves out this Chrome's scrollbar.
+    const pageWidth = await page.evaluate(() => document.body.getBoundingClientRect().width);
+    expect((await drawer.boundingBox())?.width).toBe(size === phone ? pageWidth : 440);
+    await expectFocusTrap(page, "Your bag");
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await expect(button).toBeFocused();
+
+    await button.click();
+    await drawer.getByRole("button", { name: "Continue shopping" }).click();
+    await expect(drawer).toBeHidden();
+    await expect(button).toBeFocused();
+  });
+}
+
+test("a click on the scrim closes the bag drawer", async ({ page }) => {
+  await openPage(page, desktop);
+  await page.getByRole("button", { name: "Bag", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Your bag" })).toBeVisible();
+  await page.mouse.click(200, 500);
+  await expect(page.getByRole("dialog", { name: "Your bag" })).toBeHidden();
+});
+
+test("search overlay: opens on the field and closes", async ({ page }) => {
+  await openPage(page, desktop);
+  const button = page.getByRole("button", { name: "Search", exact: true });
+  const search = page.getByRole("dialog", { name: "Search" });
+  await button.click();
+  await expect(search.getByRole("searchbox", { name: "Search products" })).toBeFocused();
+  await expect(search.getByText("Search arrives with the shop pages")).toBeVisible();
+  await expectNoViolations(page);
+  await page.keyboard.press("Escape");
+  await expect(search).toBeHidden();
+  await expect(button).toBeFocused();
+  await button.click();
+  await search.getByRole("button", { name: "Close search" }).click();
+  await expect(search).toBeHidden();
+});
+
+test("newsletter: a valid address gets the message, and nothing is sent or stored", async ({ page }) => {
+  await openPage(page, desktop);
+  const footer = page.getByRole("contentinfo");
+  const field = footer.getByLabel("Email address");
+  const message = footer.getByText("Concept store: nothing was sent or stored.");
+  await field.scrollIntoViewIfNeeded();
+  await page.waitForLoadState("networkidle");
+  const requests: string[] = [];
+  // Next may prefetch the site's own pages late (GET with _rsc); anything else counts.
+  page.on("request", (request) => {
+    if (request.method() !== "GET" || !new URL(request.url()).searchParams.has("_rsc")) requests.push(request.url());
+  });
+
+  await field.fill("not an address");
+  await footer.getByRole("button", { name: "Sign up" }).click();
+  await expect(message).toBeHidden();
+  await field.fill("someone@example.com");
+  await footer.getByRole("button", { name: "Sign up" }).click();
+  await expect(message).toBeVisible();
+  await expect(field).toHaveValue("");
+  expect(requests).toEqual([]);
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, ""]);
+});
+
+test("footer links, social links and concept notice", async ({ page }) => {
+  await openPage(page, desktop);
+  const footer = page.getByRole("contentinfo");
+  const links = footer.getByRole("navigation", { name: "Footer" }).getByRole("link");
+  expect(await links.evaluateAll((nodes) => nodes.map((n) => [n.textContent, n.getAttribute("href")]))).toEqual(
+    footerColumns.flatMap((c) => c.links.map((l) => [l.label, l.href])),
+  );
+  for (const [name, href] of [
+    ["Instagram", "https://www.instagram.com/ecomelevatehq"],
+    ["TikTok", "https://www.tiktok.com/@ecomelevate_hq"],
+    ["X", "https://x.com/ecom_elevate_"],
+    ["YouTube", "https://youtube.com/@ecom_elevate"],
+  ]) {
+    const link = footer.getByRole("link", { name: `Ecom Elevate on ${name} (`, exact: false });
+    await expect(link).toHaveAttribute("href", href!);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  await expect(footer.getByText(CONCEPT_NOTICE)).toBeVisible();
+});
+
+test("/favourites and /cart are empty", async ({ page }) => {
+  await openPage(page, desktop, "/favourites");
+  await expect(page.getByRole("heading", { level: 1, name: "Favourites" })).toBeVisible();
+  await expect(page.getByText("Nothing saved yet.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Shop new arrivals" })).toHaveAttribute("href", "/collections");
+  await expect(page.getByRole("banner")).toHaveAttribute("data-solid", "true");
+  await page.goto("/cart");
+  await expect(page.getByRole("heading", { level: 1, name: "Your bag" })).toBeVisible();
+  const main = page.getByRole("main");
+  await expect(main.getByText("Your bag is empty.")).toBeVisible();
+  await expect(main.getByText("Free shipping over $150.")).toBeVisible();
+  await expect(main.getByRole("link", { name: "Continue shopping" })).toHaveAttribute("href", "/collections");
+});
+
+test("reduced motion: everything shows, at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openPage(page, phone);
+  await expect(page.getByRole("heading", { level: 1, name: "Move beautifully." })).toBeVisible();
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu).toBeVisible();
+  const { running, opacities } = await menu.evaluate((node) => ({
+    running: document.getAnimations().length,
+    opacities: [node, ...node.querySelectorAll("li")].map((n) => getComputedStyle(n).opacity),
+  }));
+  expect(running).toBe(0);
+  expect(new Set(opacities)).toEqual(new Set(["1"]));
+});
+
+test("the headline fits: 45% of the panel at 1440, the whole panel at 320", async ({ page }) => {
+  for (const [width, share] of [[1440, 0.45], [320, 1]] as const) {
+    await openPage(page, { width, height: 800 });
+    await page.evaluate(() => document.fonts.ready);
+    const { right, limit, size } = await page.locator("[data-hero-panel]").evaluate((panel, part) => {
+      const h1 = panel.querySelector("h1")!;
+      const range = document.createRange();
+      range.selectNodeContents(h1);
+      const box = panel.getBoundingClientRect();
+      const padding = Number.parseFloat(getComputedStyle(panel).paddingRight);
+      return {
+        right: range.getBoundingClientRect().right,
+        limit: box.left + box.width * part - (part === 1 ? padding : 0),
+        size: Number.parseFloat(getComputedStyle(h1).fontSize),
+      };
+    }, share);
+    expect(right).toBeLessThanOrEqual(limit);
+    expect(size).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test("development pages are a 404 in production", async ({ request }) => {
+  expect((await request.get("/dev/motion")).status()).toBe(404);
+});
+
+for (const path of PAGES) {
+  test(`${path}: axe and horizontal overflow`, async ({ page }) => {
+    for (const width of [320, 390, 768, 1440]) {
+      await openPage(page, { width, height: 900 }, path);
+      // Not clientWidth: that counts the reserved scrollbar room and would hide 15 px.
+      const overflow = await page.evaluate(() => Math.floor(document.documentElement.scrollWidth - document.body.getBoundingClientRect().width));
+      expect(overflow, `overflow at ${width}`).toBeLessThanOrEqual(0);
+      if (width === 390 || width === 1440) await expectNoViolations(page);
+    }
+  });
+}

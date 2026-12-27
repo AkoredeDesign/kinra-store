@@ -1,0 +1,22 @@
+/* The mask is wider than the line box, so descenders and overhangs are not cut. */
+.line {
+  display: block;
+  white-space: nowrap;
+  clip-path: inset(-0.1em -0.1em -0.25em);
+}
+
+.text {
+  display: block;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .text {
+    transform: translateY(135%);
+  }
+
+  .text[data-shown="true"] {
+    transform: none;
+    transition: transform var(--motion-duration-slow) var(--motion-ease-out);
+    transition-delay: calc(var(--index) * var(--motion-stagger-max));
+  }
+}

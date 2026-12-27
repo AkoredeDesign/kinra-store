@@ -1,0 +1,10 @@
+.frame {
+  position: relative;
+  overflow: clip;
+}
+
+/* Taller than the frame by the largest drift, so no edge ever shows. */
+.layer {
+  position: absolute;
+  inset: calc(-1 * var(--spare)) 0;
+}

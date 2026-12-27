@@ -16,7 +16,8 @@ Kinra is a concept store for women's activewear by Ecom Elevate: a custom Next.j
 
 - Next.js 16 (App Router, `src/`, alias `@/`, Cache Components), React 19, TypeScript strict. Check Next's own documentation for this version before using an API from memory.
 - CSS Modules only. Components use semantic tokens from `src/styles/tokens.css`, never `--palette-*` or raw colours.
-- Fonts are chosen in one place: `src/styles/fonts.ts`. Fonts must be size-matched to their fallback (`size-adjust`, or `next/font` `adjustFontFallback`), and `font-display` must not cause layout shift. Phase 1 decides the exact method.
+- Fonts are chosen in one place: `src/app/fonts.ts`, used only through `--font-display`, `--font-wordmark` and `--font-body`. The display font is reached only through `display-1` to `display-3` in `src/styles/typography.css` (44px and above; `check:tokens` enforces it). Fonts must be size-matched to their fallback, and `font-display` must not cause layout shift.
+- Pages sit in `src/app/(hero)` (dark first panel marked `data-hero-panel`, glass header) or `src/app/(plain)` (white, solid header). Overlays use `src/components/ui/overlay.tsx`. GSAP is imported only through `src/lib/scroll-scene.ts`.
 - Headings are left-aligned by default. Centred text only where `measure:cls` shows 0 at 320, 390 and 1440, because centred text shifts when the web font arrives.
 - The site address lives only in `src/lib/site-url.ts`; the concept notice only in `src/lib/site.ts`.
 - Noindex two ways: root metadata and the `X-Robots-Tag` header (`next.config.ts`). `src/app/robots.ts` allows crawling on purpose: a crawler that obeys Disallow never sees the noindex.
@@ -29,10 +30,10 @@ Tests, shots and measurements use the existing production build and the installe
 | Command | What it does |
 | --- | --- |
 | `npm run dev`, `build`, `lint`, `typecheck` | As named. |
-| `npm run check:tokens` | Raw colours outside `tokens.css`, motion token drift, contrast pairs at AA. |
+| `npm run check:tokens` | Raw colours outside `tokens.css`, the display font outside `typography.css`, motion token drift, contrast pairs at AA. |
 | `npm run test:smoke` | Tests tagged `@smoke`. |
 | `npm run test:area -- <name>` | `tests/e2e/<name>.spec.ts`. |
 | `npm run test:full` | Every test, one worker. |
 | `npm run shots -- <name> [--step=<suffix>]` | The set `<name>` in `scripts/shots.config.mjs` (max 6) into `docs/screenshots/<name>/`; the step is added to the file names. |
-| `npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,...]` | Layout shift on Slow 4G; prints what shifted. |
+| `npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,...] [--dev]` | Layout shift on Slow 4G; prints what shifted. `--dev` for development-only pages. |
 | `npm run verify:prod -- [path ...]` | Checks the deployed site; `BASE_URL` overrides the address. |

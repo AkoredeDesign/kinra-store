@@ -1,0 +1,47 @@
+.section {
+  display: grid;
+  align-content: center;
+  gap: var(--space-5);
+  min-height: 90svh;
+  padding: var(--space-8) var(--page-gutter);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-5);
+}
+
+.card {
+  aspect-ratio: 4 / 5;
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-alt);
+}
+
+.heading {
+  max-width: 16em;
+}
+
+.band {
+  padding-block: var(--space-9);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.bandLabel {
+  padding-inline: var(--page-gutter);
+  margin-bottom: var(--space-5);
+}
+
+.frame {
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-card);
+}
+
+.stripes {
+  height: 100%;
+  background: repeating-linear-gradient(var(--color-accent) 0 40px, var(--color-bg-alt) 40px 80px);
+}

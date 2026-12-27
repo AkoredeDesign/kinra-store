@@ -1,0 +1,34 @@
+/* Shared base for overlays: compose it, then add position and the resting
+   transform. The dialog keeps its place on screen until the exit has played. */
+.overlay {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overscroll-behavior: contain;
+  transition:
+    transform var(--motion-duration-ui) var(--motion-ease-out),
+    opacity var(--motion-duration-ui) var(--motion-ease-out),
+    display var(--motion-duration-ui) allow-discrete,
+    overlay var(--motion-duration-ui) allow-discrete;
+}
+
+.overlay::backdrop {
+  background: var(--color-scrim);
+  opacity: 0;
+  transition:
+    opacity var(--motion-duration-ui) var(--motion-ease-out),
+    display var(--motion-duration-ui) allow-discrete,
+    overlay var(--motion-duration-ui) allow-discrete;
+}
+
+.overlay[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .overlay[open]::backdrop {
+    opacity: 0;
+  }
+}

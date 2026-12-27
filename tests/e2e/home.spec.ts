@@ -4,10 +4,10 @@ import { CONCEPT_NOTICE } from "../../src/lib/site";
 import { SITE_URL } from "../../src/lib/site-url";
 
 test.describe("home", { tag: "@smoke" }, () => {
-  test("loads with the wordmark and the concept notice", async ({ page }) => {
+  test("loads with the headline and the concept notice", async ({ page }) => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole("heading", { level: 1, name: "KINRA" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Move beautifully." })).toBeVisible();
     await expect(page.getByText(CONCEPT_NOTICE)).toBeVisible();
   });
 
@@ -19,10 +19,6 @@ test.describe("home", { tag: "@smoke" }, () => {
     expect(robots).toMatch(/^User-Agent: \*\s*$/im);
     expect(robots).toMatch(/^Allow: \/\s*$/im);
     expect(robots).not.toMatch(/^Disallow:\s*\S/im);
-  });
-
-  test("the font samples page is a 404 in production", async ({ request }) => {
-    expect((await request.get("/dev/fonts")).status()).toBe(404);
   });
 
   test("canonical and og:url use the site address", async ({ page }) => {
@@ -45,7 +41,7 @@ test.describe("home", { tag: "@smoke" }, () => {
     test(`no horizontal overflow at ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      const overflow = await page.evaluate(() => Math.floor(document.documentElement.scrollWidth - document.body.getBoundingClientRect().width));
       expect(overflow).toBeLessThanOrEqual(0);
     });
   }

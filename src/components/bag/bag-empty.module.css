@@ -1,0 +1,9 @@
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.note {
+  color: var(--color-text-muted);
+}

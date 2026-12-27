@@ -1,0 +1,10 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}

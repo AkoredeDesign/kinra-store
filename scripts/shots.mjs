@@ -30,13 +30,19 @@ try {
   browser = await chromium.launch({ channel: "chrome" });
   for (const shot of set) {
     const size = sizes[shot.size];
-    const page = await browser.newPage({ viewport: size });
+    const page = await browser.newPage({ viewport: size, isMobile: shot.size === "phone", hasTouch: shot.size === "phone" });
     // The development server compiles the page on the first visit.
     const response = await page.goto(server.url + shot.path, { waitUntil: "networkidle", timeout: dev ? 120_000 : 30_000 });
     if (!response?.ok()) throw new Error(`${shot.path} answered ${response?.status()}`);
     await page.evaluate(() => document.fonts.ready);
-    // The development server's own badge.
-    await page.addStyleTag({ content: "nextjs-portal { display: none; }" });
+    // The development server's own badge. A tall element is captured on a taller
+    // screen, where the fixed header and the parked skip link would cover it.
+    const fixed = shot.selector ? 'header, a[href="#main"] { visibility: hidden; }' : "";
+    await page.addStyleTag({ content: `nextjs-portal { display: none; } ${fixed}` });
+    if (shot.click) {
+      await page.getByRole("button", { name: shot.click, exact: true }).click();
+      await page.waitForTimeout(1000);
+    }
     const file = `${dir}/${shot.name}-${size.width}x${size.height}${step ? `-${step}` : ""}.png`;
     await (shot.selector ? page.locator(shot.selector).first() : page).screenshot({ path: file });
     console.log(file);

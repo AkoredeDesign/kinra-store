@@ -7,6 +7,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Keeps the scrollbar's room while an overlay locks scrolling, so nothing moves. */
+  scrollbar-gutter: stable;
+}
+
+/* Scroll lock for every overlay (src/components/ui/overlay.tsx). */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
@@ -21,11 +28,43 @@ body {
 h1,
 h2,
 h3,
-p {
+p,
+ul {
   margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
 }
 
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
+}
+
+/* On black sections and on glass. */
+[data-surface="dark"] :focus-visible {
+  outline-color: var(--color-focus-inverse);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
 }

@@ -1,0 +1,101 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useBag } from "@/components/bag/bag-provider";
+import iconButton from "@/components/ui/icon-button.module.css";
+import { BagIcon, HeartIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
+import { mainLinks, PREFETCH_NAV } from "@/lib/navigation";
+import styles from "./header.module.css";
+import { MobileMenu } from "./mobile-menu";
+import { SearchOverlay } from "./search-overlay";
+
+export type HeaderTone = "dark" | "light";
+
+/** True once the [data-hero-panel] has scrolled up past the header. */
+function usePastPanel(tone: HeaderTone) {
+  const ref = useRef<HTMLElement>(null);
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const panel = document.querySelector("[data-hero-panel]");
+    if (tone !== "dark" || !ref.current || !panel) return;
+    const bottom = Math.round(ref.current.getBoundingClientRect().bottom);
+    const observer = new IntersectionObserver((entries) => setPast(!entries.at(-1)?.isIntersecting), {
+      rootMargin: `-${bottom}px 0px 0px 0px`,
+    });
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, [tone]);
+  return { ref, past };
+}
+
+export function Header({ tone }: { tone: HeaderTone }) {
+  const bag = useBag();
+  const { ref, past } = usePastPanel(tone);
+  const [overlay, setOverlay] = useState<"menu" | "search" | null>(null);
+  const solid = tone === "light" || past;
+
+  // Safari does not focus a clicked button, and focus returns to the element
+  // that had it when an overlay opened.
+  const opener = (open: () => void) => (event: MouseEvent<HTMLButtonElement>) => {
+    event.currentTarget.focus();
+    open();
+  };
+
+  return (
+    <>
+      <header ref={ref} className={styles.pill} data-solid={solid} data-surface={solid ? undefined : "dark"}>
+        <Link href="/" className={`wordmark-nav ${styles.home}`} aria-label="Kinra, home">
+          KINRA
+        </Link>
+        <nav aria-label="Main" className={styles.nav}>
+          <ul className={styles.links}>
+            {mainLinks.map(({ label, href }) => (
+              <li key={href}>
+                <Link href={href} prefetch={PREFETCH_NAV} className={styles.link}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={iconButton.iconButton}
+            aria-label="Search"
+            aria-haspopup="dialog"
+            onClick={opener(() => setOverlay("search"))}
+          >
+            <SearchIcon />
+          </button>
+          <Link href="/favourites" className={iconButton.iconButton} aria-label="Favourites">
+            <HeartIcon />
+          </Link>
+          <button
+            type="button"
+            className={iconButton.iconButton}
+            aria-label={bag.count > 0 ? `Bag, ${bag.count} ${bag.count === 1 ? "item" : "items"}` : "Bag"}
+            aria-haspopup="dialog"
+            onClick={opener(bag.open)}
+          >
+            <BagIcon />
+            {bag.count > 0 && <span className={styles.badge}>{bag.count}</span>}
+          </button>
+          <button
+            type="button"
+            className={`${iconButton.iconButton} ${styles.menuButton}`}
+            aria-label="Menu"
+            aria-haspopup="dialog"
+            aria-expanded={overlay === "menu"}
+            onClick={opener(() => setOverlay("menu"))}
+          >
+            <MenuIcon />
+          </button>
+        </div>
+      </header>
+      <MobileMenu open={overlay === "menu"} onClose={() => setOverlay(null)} />
+      <SearchOverlay open={overlay === "search"} onClose={() => setOverlay(null)} />
+    </>
+  );
+}

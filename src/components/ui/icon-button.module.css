@@ -1,0 +1,19 @@
+/* For a <button> or a link that shows only an icon. */
+.iconButton {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.iconButton:focus-visible {
+  outline-offset: -4px;
+}

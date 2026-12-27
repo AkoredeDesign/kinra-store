@@ -1,12 +1,14 @@
 // npm run check:tokens. Fails when:
 //  1. a raw hex, rgb() or hsl() colour, or a --palette-* token, appears in src/ outside tokens.css;
-//  2. a motion token differs between tokens.css and src/lib/motion.ts;
-//  3. a listed contrast pair is below WCAG AA (4.5:1).
+//  2. var(--font-display) appears outside typography.css, which keeps it at 44px and above;
+//  3. a motion token differs between tokens.css and src/lib/motion.ts;
+//  4. a listed contrast pair is below WCAG AA (4.5:1).
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { motionTokens } from "../src/lib/motion.ts";
 
 const TOKENS_FILE = "src/styles/tokens.css";
+const TYPOGRAPHY_FILE = "src/styles/typography.css";
 const AA = 4.5;
 const PAIRS = [
   ["--color-text", "--color-bg"],
@@ -21,7 +23,7 @@ const PAIRS = [
 
 const problems = [];
 
-// 1. Raw colours
+// 1 and 2. Raw colours, display font
 const files = readdirSync("src", { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile() && /\.(css|tsx?|m?js|svg)$/.test(entry.name))
   .map((entry) => path.join(entry.parentPath, entry.name).split(path.sep).join("/"))
@@ -30,16 +32,20 @@ const rules = [
   ["raw hex colour", /(?<![\w&/])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b/i],
   ["raw colour function", /\b(?:rgba?|hsla?)\s*\(/i],
   ["raw palette token", /--palette-/],
+  ["display font outside typography.css", /var\(\s*--font-display\b/],
 ];
 for (const file of files) {
   readFileSync(file, "utf8")
     .split(/\r?\n/)
     .forEach((line, i) => {
-      for (const [name, re] of rules) if (re.test(line)) problems.push(`${file}:${i + 1}  ${name}  ${line.trim()}`);
+      for (const [name, re] of rules) {
+        if (file === TYPOGRAPHY_FILE && name.startsWith("display font")) continue;
+        if (re.test(line)) problems.push(`${file}:${i + 1}  ${name}  ${line.trim()}`);
+      }
     });
 }
 
-// 2. Motion parity
+// 3. Motion parity
 const css = readFileSync(TOKENS_FILE, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const tokens = new Map([...css.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)].map((m) => [m[1], m[2].trim()]));
 const motionNames = new Set([...Object.keys(motionTokens), ...[...tokens.keys()].filter((n) => n.startsWith("--motion-"))]);
@@ -49,7 +55,7 @@ for (const name of motionNames) {
   }
 }
 
-// 3. Contrast
+// 4. Contrast
 function resolve(name) {
   const value = tokens.get(name);
   if (!value) throw new Error(`Unknown token ${name}`);

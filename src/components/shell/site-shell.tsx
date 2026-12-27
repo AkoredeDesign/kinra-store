@@ -1,0 +1,24 @@
+import type { ReactNode } from "react";
+import { Footer } from "./footer";
+import { Header, type HeaderTone } from "./header";
+import styles from "./site-shell.module.css";
+
+/**
+ * Header, main and footer. "dark" is for pages that open with a dark panel
+ * marked data-hero-panel, which the header floats over; "light" is for the rest
+ * and keeps the content clear of the header.
+ */
+export function SiteShell({ tone, children }: { tone: HeaderTone; children: ReactNode }) {
+  return (
+    <>
+      <a href="#main" className={styles.skip}>
+        Skip to content
+      </a>
+      <Header tone={tone} />
+      <main id="main" tabIndex={-1} className={tone === "light" ? styles.light : styles.dark}>
+        {children}
+      </main>
+      <Footer />
+    </>
+  );
+}

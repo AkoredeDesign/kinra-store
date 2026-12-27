@@ -1,0 +1,39 @@
+.drawer {
+  composes: overlay from "../ui/overlay.module.css";
+  inset: 0 0 0 auto;
+  width: 100%;
+  height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transform: translateX(100%);
+}
+
+.drawer[open] {
+  transform: none;
+}
+
+@starting-style {
+  .drawer[open] {
+    transform: translateX(100%);
+  }
+}
+
+@media (min-width: 640px) {
+  .drawer {
+    width: var(--drawer-width);
+  }
+}
+
+.inner {
+  display: grid;
+  align-content: start;
+  gap: var(--space-7);
+  min-height: 100%;
+  padding: var(--space-5);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

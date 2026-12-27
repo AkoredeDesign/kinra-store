@@ -1,6 +1,7 @@
-// npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,390x844]
+// npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,390x844] [--dev]
 // Layout shift on Slow 4G with the cache off: load plus a full scroll, by
 // default 3 runs at 320x640, 390x844 and 1440x900, on the existing build.
+// --dev uses the development server, for pages that are a 404 in production.
 // A run that is not 0 prints which elements shifted. Exits 1 over the limit
 // (0 below 768 wide, under 0.001 from there up).
 import { chromium } from "@playwright/test";
@@ -13,7 +14,7 @@ if (!paths.length) paths.push("/");
 const runs = Number(option("runs") ?? 3);
 const sizes = (option("sizes") ?? "320x640,390x844,1440x900").split(",").map((s) => s.split("x").map(Number));
 if (!Number.isInteger(runs) || runs < 1 || sizes.some((s) => s.length !== 2 || !s.every((n) => n > 0))) {
-  console.error("Usage: npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,390x844]");
+  console.error("Usage: npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,390x844] [--dev]");
   process.exit(1);
 }
 
@@ -60,7 +61,7 @@ async function measure(browser, url, width, height) {
 }
 
 let failed = false;
-const server = await startProdServer(3313);
+const server = await startProdServer(3313, { dev: args.includes("--dev") });
 let browser;
 try {
   browser = await chromium.launch({ channel: "chrome" });

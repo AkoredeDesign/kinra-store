@@ -1,0 +1,98 @@
+/*
+ * Type classes (rules: DESIGN.md). The only file that may use the display
+ * font: Bodoni Moda's hairlines vanish below 44px, so it is reached only
+ * through the three display classes, whose sizes start there.
+ * Enforced by npm run check:tokens.
+ */
+
+/* Georgia made to take the room of Bodoni Moda at optical size 96. Measured in
+   Chrome at 1000px: "Move beautifully." is 7824.5 in Bodoni and 7682.6 in
+   Georgia (101.85%). Bodoni's ascent 1.125 and descent 0.4 are divided by that. */
+@font-face {
+  font-family: "Kinra Display Fallback";
+  src: local("Georgia");
+  size-adjust: 101.85%;
+  ascent-override: 110.46%;
+  descent-override: 39.27%;
+  line-gap-override: 0%;
+}
+
+.display-1,
+.display-2,
+.display-3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--tracking-display);
+}
+
+.display-1 {
+  font-size: var(--text-display-1);
+  line-height: var(--leading-display);
+}
+
+.display-2 {
+  font-size: var(--text-display-2);
+  line-height: var(--leading-tight);
+}
+
+.display-3 {
+  font-size: var(--text-display-3);
+  line-height: var(--leading-tight);
+}
+
+/* Everything below 44px is the body font. */
+.title-1,
+.title-2 {
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: var(--leading-heading);
+}
+
+.title-1 {
+  font-size: var(--text-2xl);
+}
+
+.title-2 {
+  font-size: var(--text-xl);
+}
+
+.body-lg {
+  font-size: var(--text-lg);
+}
+
+.body {
+  font-size: var(--text-base);
+}
+
+.body-sm {
+  font-size: var(--text-sm);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: var(--leading-heading);
+}
+
+.wordmark-nav,
+.wordmark-giant {
+  font-family: var(--font-wordmark);
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+.wordmark-nav {
+  font-size: var(--text-lg);
+  line-height: 1;
+  letter-spacing: var(--tracking-wordmark-nav);
+}
+
+/* Fills its nearest size container edge to edge. Measured in Chrome with this
+   tracking, the letters of "KINRA" in Jost 300 cover 3.05em, after 0.08em of
+   space built into the K. */
+.wordmark-giant {
+  margin-left: -0.08em;
+  font-size: calc(100cqi / 3.05);
+  line-height: 0.8;
+  letter-spacing: var(--tracking-wordmark-giant);
+}

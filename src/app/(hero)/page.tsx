@@ -8,11 +8,14 @@ export const metadata: Metadata = {
   openGraph: { title: SITE_NAME, description: CONCEPT_NOTICE, siteName: SITE_NAME, url: "/", type: "website" },
 };
 
+/** Placeholder until Phase 3: tests the display font and the glass header. */
 export default function HomePage() {
   return (
-    <main className={styles.page}>
-      <h1 className={styles.wordmark}>KINRA</h1>
-      <p className={styles.notice}>{CONCEPT_NOTICE}</p>
-    </main>
+    <section className={styles.panel} data-hero-panel data-surface="dark">
+      <h1 className="display-1">
+        Move <br />
+        beautifully.
+      </h1>
+    </section>
   );
 }

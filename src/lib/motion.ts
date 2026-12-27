@@ -31,4 +31,8 @@ export function seconds(name: TimeTokenName): number {
 export const motionLimits = {
   /** Parallax travel cap on phones, in px. */
   phoneParallaxMaxPx: 24,
+  /** Parallax travel on larger screens, in px. */
+  parallaxPx: 64,
+  /** If the browser has not reported on an observed element by then, it is shown. */
+  revealFailsafeMs: 3000,
 } as const;

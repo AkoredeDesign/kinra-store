@@ -45,7 +45,8 @@ try {
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(base + path, { waitUntil: "networkidle" });
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      // Not clientWidth: that counts the reserved scrollbar room and would hide 15 px.
+      const overflow = await page.evaluate(() => Math.floor(document.documentElement.scrollWidth - document.body.getBoundingClientRect().width));
       check(`${path} no overflow at ${width}`, overflow <= 0, `${overflow} px`);
       if (width === 390 || width === 1440) {
         const { violations } = await new AxeBuilder({ page }).analyze();

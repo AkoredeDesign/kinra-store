@@ -27,7 +27,9 @@ Semantic tokens are written `--color-<name>`.
 - Text on a champagne fill is black (`--color-on-accent`).
 - Light sections, with a dark hero and footer. No dark mode and no toggle.
 - On dark sections the focus ring uses `--color-focus-inverse`.
-- `border` and `border-inverse` are decorative hairlines. They are too faint to be the only sign of a control's edge.
+- `border` and `border-inverse` are decorative hairlines. They are too faint to be the only sign of a control's edge: inputs use `control` and `control-inverse`.
+- `scrim` goes behind the bag drawer and the search overlay.
+- Black sections carry `data-surface="dark"`, which turns the focus ring champagne.
 - Every pair listed in `scripts/check-tokens.mjs` meets WCAG AA (4.5:1). Add a pair there before using a new combination.
 
 ## Glass
@@ -44,8 +46,23 @@ Semantic tokens are written `--color-<name>`.
 
 ## Type
 
-- Inter is temporary. Phase 1 decides from a samples page at `/dev/fonts`.
-- Direction: a light, high-contrast display serif for headlines and the wordmark, or a wide-tracked sans for the wordmark, with a clean sans for body. Not Halden's pairing (Plus Jakarta Sans and Cormorant Garamond).
+| Role | Font | Classes |
+| --- | --- | --- |
+| Display | Bodoni Moda 400, optical size 96 | `display-1` 48 to 104 px, `display-2` 44 to 80 px, `display-3` 44 to 56 px |
+| Wordmark | Jost 300 | `wordmark-nav` (0.3em tracking), `wordmark-giant` (0.12em, fills its container) |
+| Body | DM Sans 400, 500 | `title-1`, `title-2`, `body-lg`, `body`, `body-sm`, `label` |
+
+- Fonts are defined in `src/app/fonts.ts`, the classes in `src/styles/typography.css`.
+- Bodoni Moda only at 44 px and above: its hairlines vanish below that. Card titles, product names, prices, labels and all controls are DM Sans. `check:tokens` fails if `var(--font-display)` appears outside `typography.css`.
+- "beautifully." in `display-1` fits the left 45% of the hero panel at 1440 and the whole panel at 320 (tested).
 - Headings are left-aligned by default. Centred text only where `measure:cls` shows 0 at 320, 390 and 1440, because centred text shifts when the web font arrives.
-- Fonts must be size-matched to their fallback (`size-adjust`, or `next/font` `adjustFontFallback`), and `font-display` must not cause layout shift. Phase 1 decides the exact method.
-- Scale: `--text-xs` to `--text-4xl`, plus `--text-wordmark` for the footer. Larger steps are fluid.
+- Every font is `font-display: swap` over a size-matched fallback. Bodoni Moda's is Georgia, set by hand: `size-adjust` 101.85%, ascent 110.46%, descent 39.27%, line gap 0. It makes "Move beautifully." equally wide in both. Jost and DM Sans use `adjustFontFallback`. Phones without Georgia (Android) show their own serif until Bodoni arrives.
+
+## Shell
+
+- **Header**: a fixed pill, at most 1100 px wide, inside the hero panel. `SiteShell tone="dark"` starts as glass and turns solid soft white once the element marked `data-hero-panel` has scrolled past; `tone="light"` is always solid. Below 900 px the links move into a full-screen black menu.
+- **Overlays** (menu, search, bag): a modal `<dialog>` (`src/components/ui/overlay.tsx`). Esc, the close button or the scrim closes it, focus returns to the button that opened it, and scrolling is locked while the scrollbar keeps its room.
+- **Bag drawer**: from the right, 440 px, full width on phones.
+- **Hero panel**: `--panel-inset` from the page edges, `--radius-hero` (28 px).
+- **Footer**: black with rounded top corners: newsletter (nothing sent or stored), three link columns, concept notice, Ecom Elevate links, giant wordmark.
+- **Buttons**: `Button` and `ButtonLink`, solid or outline, `inverse` on black.

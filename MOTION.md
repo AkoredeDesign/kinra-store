@@ -32,4 +32,20 @@ The same names and values in `src/styles/tokens.css` (CSS) and `src/lib/motion.t
 12. Headings are split into words or lines only after the fonts have loaded, so no line break moves.
 13. Reserve space for everything that moves, so layout shift stays at 0.
 
+## Helpers
+
+In `src/components/motion`, shown on `/dev/motion` (development only). All keep to rules 2, 3, 5, 7 and 8, and hold the layout still.
+
+| Helper | What it does | Made with |
+| --- | --- | --- |
+| `Reveal` | Fades and lifts its content in once, over the base duration. `index` staggers siblings. | CSS transition |
+| `SplitHeading` | Raises a heading line by line from behind a mask, once. Goes back to plain text when done, or when the width changes. | CSS transition |
+| `ScrollBand` | Slides a row of large words from right to left while the page scrolls. The words wrap instead under reduced motion or without JavaScript. | GSAP |
+| `Parallax` | Drifts an image inside its frame: 24 px in all on phones (under 768 px), 64 px above. | GSAP |
+
+- `Reveal` and `SplitHeading` hide only what is still below the screen, so nothing on screen flashes out and back. They therefore do nothing on content visible at load: the hero needs its own entrance (Phase 3).
+- Failsafe: the browser reports on an observed element at once. If it has not within 3 s, the hidden state is removed. Nothing else is timed.
+- GSAP only for scroll-linked movement, which CSS cannot yet do in every browser. ScrollTrigger is registered in `src/lib/scroll-scene.ts`, whose `scrollLinked` returns its own cleanup. Import GSAP from nowhere else.
+- Overlays open and close with CSS (`@starting-style`) in `--motion-duration-ui`. Older browsers show them without the movement.
+
 Known from Halden: GSAP ScrollTrigger 3.15.1 keeps an empty animation-frame loop and a 250 ms scroll check while it is enabled. They move nothing, so they do not break rule 5, but a "nothing loops" test must allow for them.

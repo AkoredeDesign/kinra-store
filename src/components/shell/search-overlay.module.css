@@ -1,0 +1,72 @@
+.sheet {
+  composes: overlay from "../ui/overlay.module.css";
+  inset: 0 0 auto;
+  width: 100%;
+  border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+  background: var(--color-bg);
+  color: var(--color-text);
+  transform: translateY(-100%);
+}
+
+.sheet[open] {
+  transform: none;
+}
+
+@starting-style {
+  .sheet[open] {
+    transform: translateY(-100%);
+  }
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-5);
+  max-width: calc(var(--header-width) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding: var(--space-6) var(--page-gutter) var(--space-8);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  border-bottom: 1px solid var(--color-control);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-xl);
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* The line under the field becomes the focus ring. */
+.input:focus-visible {
+  outline: none;
+}
+
+.field:focus-within {
+  border-bottom-color: var(--color-focus);
+  box-shadow: 0 1px 0 var(--color-focus);
+}
+
+.empty {
+  color: var(--color-text-muted);
+}

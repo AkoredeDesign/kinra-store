@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { BagDrawer } from "@/components/bag/bag-drawer";
+import { BagProvider } from "@/components/bag/bag-provider";
 import { CONCEPT_NOTICE, SITE_NAME } from "@/lib/site";
 import { SITE_URL } from "@/lib/site-url";
-import { fontVariables } from "@/styles/fonts";
+import { fontVariables } from "./fonts";
 import "@/styles/tokens.css";
+import "@/styles/typography.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: SITE_NAME,
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: CONCEPT_NOTICE,
   // Also sent as an X-Robots-Tag header (next.config.ts). robots.txt allows
   // crawling, so that crawlers can see it.
@@ -23,7 +26,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        <BagProvider>
+          {children}
+          <BagDrawer />
+        </BagProvider>
+      </body>
     </html>
   );
 }

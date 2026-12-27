@@ -1,0 +1,25 @@
+.band {
+  overflow-x: clip;
+}
+
+.words {
+  display: flex;
+  gap: 0.6em;
+  width: max-content;
+  padding-inline: var(--page-gutter);
+}
+
+/* Nothing slides here, so the words wrap and all of them show. */
+@media (prefers-reduced-motion: reduce) {
+  .words {
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
+
+@media (scripting: none) {
+  .words {
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
