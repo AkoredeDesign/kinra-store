@@ -12,16 +12,18 @@ interface PictureProps {
   className?: string;
 }
 
-function Picture({ image, alt, sizes, priority, className = "", ratio }: PictureProps & { ratio: string }) {
-  const found = findImage(image);
+function Picture({ image, alt, sizes, priority, className = "", ratio, full }: PictureProps & { ratio: string; full?: boolean }) {
+  const entry = findImage(image);
+  const found = full ? entry?.full : entry;
+  const name = full ? `${image}-full` : image;
   const classes = `${styles.image} ${ratio} ${className}`;
-  if (!found) {
+  if (!entry || !found) {
     return <span className={`${classes} ${styles.placeholder}`} data-placeholder={image} {...(alt ? { role: "img", "aria-label": alt } : {})} />;
   }
   return (
     <picture className={styles.picture}>
-      <source type="image/avif" srcSet={srcSet(image, found, "avif")} sizes={sizes} />
-      <source type="image/webp" srcSet={srcSet(image, found, "webp")} sizes={sizes} />
+      <source type="image/avif" srcSet={srcSet(name, found, "avif")} sizes={sizes} />
+      <source type="image/webp" srcSet={srcSet(name, found, "webp")} sizes={sizes} />
       <img
         className={classes}
         width={found.width}
@@ -30,16 +32,17 @@ function Picture({ image, alt, sizes, priority, className = "", ratio }: Picture
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
         decoding="async"
-        style={{ backgroundColor: found.color }}
-        src={`/${image}-${found.widths[0]}.webp`}
+        style={{ backgroundColor: entry.color }}
+        src={`/${name}-${found.widths[0]}.webp`}
       />
     </picture>
   );
 }
 
-/** A 4:5 product photo, or a plain panel of the same shape until it exists. */
-export function ProductImage(props: PictureProps) {
-  return <Picture {...props} ratio={styles.product!} />;
+/** A product photo, or a plain panel of the same shape until it exists: the 4:5 card crop, or the "full" 2:3 photo. */
+export function ProductImage({ variant = "card", ...props }: PictureProps & { variant?: "card" | "full" }) {
+  const full = variant === "full";
+  return <Picture {...props} full={full} ratio={full ? styles.full! : styles.product!} />;
 }
 
 /** A 3:2 collection cover, or a plain panel of the same shape until it exists. */

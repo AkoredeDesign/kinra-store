@@ -52,7 +52,16 @@
       1024
     ],
     "color": "#7d7167",
-    "hash": "2f172d7ce2bab40b"
+    "hash": "2f172d7ce2bab40b",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/calla-black-front": {
     "width": 1024,
@@ -63,7 +72,16 @@
       1024
     ],
     "color": "#7e7167",
-    "hash": "5d84a396bf3c54fb"
+    "hash": "5d84a396bf3c54fb",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/calla-champagne-back": {
     "width": 1024,
@@ -74,7 +92,16 @@
       1024
     ],
     "color": "#a18d7b",
-    "hash": "12d824d0b8ff8480"
+    "hash": "12d824d0b8ff8480",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/calla-champagne-detail": {
     "width": 1024,
@@ -85,7 +112,16 @@
       1024
     ],
     "color": "#b29880",
-    "hash": "0a4ea60cb5b6df2b"
+    "hash": "0a4ea60cb5b6df2b",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/calla-champagne-front": {
     "width": 1024,
@@ -96,7 +132,16 @@
       1024
     ],
     "color": "#a08e7d",
-    "hash": "c0ea787aad2589e3"
+    "hash": "c0ea787aad2589e3",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/calla-champagne-side": {
     "width": 1024,
@@ -107,7 +152,16 @@
       1024
     ],
     "color": "#9f8b7a",
-    "hash": "3575f7f349cb9726"
+    "hash": "3575f7f349cb9726",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/elara-graphite-back": {
     "width": 1024,
@@ -118,7 +172,16 @@
       1024
     ],
     "color": "#998e84",
-    "hash": "90c9b01eaef4ee3e"
+    "hash": "90c9b01eaef4ee3e",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/elara-graphite-detail": {
     "width": 1024,
@@ -129,7 +192,16 @@
       1024
     ],
     "color": "#62544d",
-    "hash": "9ed28a204bb1e5ec"
+    "hash": "9ed28a204bb1e5ec",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/elara-graphite-front": {
     "width": 1024,
@@ -140,7 +212,16 @@
       1024
     ],
     "color": "#978d82",
-    "hash": "dabee86f74ac2eb9"
+    "hash": "dabee86f74ac2eb9",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/elara-graphite-side": {
     "width": 1024,
@@ -151,7 +232,16 @@
       1024
     ],
     "color": "#9a8d83",
-    "hash": "8e1720857810fec6"
+    "hash": "8e1720857810fec6",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/elara-ivory-back": {
     "width": 1024,
@@ -162,7 +252,16 @@
       1024
     ],
     "color": "#baab9c",
-    "hash": "f2462d2d260f9bc8"
+    "hash": "f2462d2d260f9bc8",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/elara-ivory-front": {
     "width": 1024,
@@ -173,7 +272,16 @@
       1024
     ],
     "color": "#b5a799",
-    "hash": "7d00cfde293a38d7"
+    "hash": "7d00cfde293a38d7",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/ione-black-back": {
     "width": 1024,
@@ -184,7 +292,16 @@
       1024
     ],
     "color": "#8d8279",
-    "hash": "22d8669cf921b392"
+    "hash": "22d8669cf921b392",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/ione-black-detail": {
     "width": 1024,
@@ -195,7 +312,16 @@
       1024
     ],
     "color": "#564237",
-    "hash": "f0b414c0ce29de1d"
+    "hash": "f0b414c0ce29de1d",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/ione-black-front": {
     "width": 1024,
@@ -206,7 +332,16 @@
       1024
     ],
     "color": "#8c8178",
-    "hash": "0a1eb41184288184"
+    "hash": "0a1eb41184288184",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/ione-black-side": {
     "width": 1024,
@@ -217,7 +352,16 @@
       1024
     ],
     "color": "#968a80",
-    "hash": "15b31aa1e90a8f54"
+    "hash": "15b31aa1e90a8f54",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/ione-ivory-back": {
     "width": 1024,
@@ -228,7 +372,16 @@
       1024
     ],
     "color": "#b2a598",
-    "hash": "54a3c656bf4d39af"
+    "hash": "54a3c656bf4d39af",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/ione-ivory-front": {
     "width": 1024,
@@ -239,7 +392,16 @@
       1024
     ],
     "color": "#b2a397",
-    "hash": "818f0a177f012e04"
+    "hash": "818f0a177f012e04",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/linea-black-back": {
     "width": 1024,
@@ -250,7 +412,16 @@
       1024
     ],
     "color": "#947f6f",
-    "hash": "85c58fa4a34ee609"
+    "hash": "85c58fa4a34ee609",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/linea-black-detail": {
     "width": 1024,
@@ -261,7 +432,16 @@
       1024
     ],
     "color": "#8e674c",
-    "hash": "2f15cc2acc70799d"
+    "hash": "2f15cc2acc70799d",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/linea-black-front": {
     "width": 1024,
@@ -272,7 +452,16 @@
       1024
     ],
     "color": "#978172",
-    "hash": "36c6d30365b24d26"
+    "hash": "36c6d30365b24d26",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/linea-black-side": {
     "width": 1024,
@@ -283,7 +472,16 @@
       1024
     ],
     "color": "#8f7a6b",
-    "hash": "e8aa072101a74015"
+    "hash": "e8aa072101a74015",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/linea-ivory-back": {
     "width": 1024,
@@ -294,7 +492,16 @@
       1024
     ],
     "color": "#a28b7a",
-    "hash": "f9d53cac28383b5c"
+    "hash": "f9d53cac28383b5c",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/linea-ivory-front": {
     "width": 1024,
@@ -305,7 +512,16 @@
       1024
     ],
     "color": "#a9917f",
-    "hash": "49962f151464b904"
+    "hash": "49962f151464b904",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/mira-black-back": {
     "width": 1024,
@@ -316,7 +532,16 @@
       1024
     ],
     "color": "#a6978d",
-    "hash": "eda3c926490402c9"
+    "hash": "eda3c926490402c9",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/mira-black-detail": {
     "width": 1024,
@@ -327,7 +552,16 @@
       1024
     ],
     "color": "#635650",
-    "hash": "c3de3196b5d0407d"
+    "hash": "c3de3196b5d0407d",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/mira-black-front": {
     "width": 1024,
@@ -338,7 +572,16 @@
       1024
     ],
     "color": "#a8978d",
-    "hash": "0ded8fdacb6d7652"
+    "hash": "0ded8fdacb6d7652",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/mira-black-side": {
     "width": 1024,
@@ -349,7 +592,16 @@
       1024
     ],
     "color": "#af9e94",
-    "hash": "6e773ea2ea6c1da2"
+    "hash": "6e773ea2ea6c1da2",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/mira-ivory-back": {
     "width": 1024,
@@ -360,7 +612,16 @@
       1024
     ],
     "color": "#c8b5a9",
-    "hash": "ebeba177f526448d"
+    "hash": "ebeba177f526448d",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/mira-ivory-front": {
     "width": 1024,
@@ -371,7 +632,16 @@
       1024
     ],
     "color": "#c9b6aa",
-    "hash": "537e36052ca06ad3"
+    "hash": "537e36052ca06ad3",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/noor-black-back": {
     "width": 1024,
@@ -382,7 +652,16 @@
       1024
     ],
     "color": "#988c86",
-    "hash": "4c280da0bcf43ed7"
+    "hash": "4c280da0bcf43ed7",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/noor-black-detail": {
     "width": 1024,
@@ -393,7 +672,16 @@
       1024
     ],
     "color": "#453d3b",
-    "hash": "813c1095196e6405"
+    "hash": "813c1095196e6405",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/noor-black-front": {
     "width": 1024,
@@ -404,7 +692,16 @@
       1024
     ],
     "color": "#978c85",
-    "hash": "ba7cdf8ec22a4166"
+    "hash": "ba7cdf8ec22a4166",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/noor-black-side": {
     "width": 1024,
@@ -415,7 +712,16 @@
       1024
     ],
     "color": "#9d918b",
-    "hash": "d8116273945d5d60"
+    "hash": "d8116273945d5d60",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/noor-champagne-back": {
     "width": 1024,
@@ -426,7 +732,16 @@
       1024
     ],
     "color": "#b0a298",
-    "hash": "2b2743af1acebd29"
+    "hash": "2b2743af1acebd29",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/noor-champagne-front": {
     "width": 1024,
@@ -437,7 +752,16 @@
       1024
     ],
     "color": "#ad9e95",
-    "hash": "d90b2097abb90576"
+    "hash": "d90b2097abb90576",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/odessa-black-back": {
     "width": 1024,
@@ -448,7 +772,16 @@
       1024
     ],
     "color": "#9e8775",
-    "hash": "5184069aba63fa0b"
+    "hash": "5184069aba63fa0b",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/odessa-black-front": {
     "width": 1024,
@@ -459,7 +792,16 @@
       1024
     ],
     "color": "#9f8976",
-    "hash": "da747056212d10ba"
+    "hash": "da747056212d10ba",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/odessa-ivory-back": {
     "width": 1024,
@@ -470,7 +812,16 @@
       1024
     ],
     "color": "#a58f7c",
-    "hash": "bb6a590d59e04b0f"
+    "hash": "bb6a590d59e04b0f",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/odessa-ivory-detail": {
     "width": 1024,
@@ -481,7 +832,16 @@
       1024
     ],
     "color": "#ccad93",
-    "hash": "719fd8f9e2fec487"
+    "hash": "719fd8f9e2fec487",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/odessa-ivory-front": {
     "width": 1024,
@@ -492,7 +852,16 @@
       1024
     ],
     "color": "#a58f7d",
-    "hash": "558ccddae821ed6a"
+    "hash": "558ccddae821ed6a",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/odessa-ivory-side": {
     "width": 1024,
@@ -503,7 +872,16 @@
       1024
     ],
     "color": "#a89380",
-    "hash": "b8665ae842c4a2c1"
+    "hash": "b8665ae842c4a2c1",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/saskia-black-back": {
     "width": 1024,
@@ -514,7 +892,16 @@
       1024
     ],
     "color": "#a1928a",
-    "hash": "ac6d645da8b1d37e"
+    "hash": "ac6d645da8b1d37e",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/saskia-black-front": {
     "width": 1024,
@@ -525,7 +912,16 @@
       1024
     ],
     "color": "#a89991",
-    "hash": "6886e59db2bc465f"
+    "hash": "6886e59db2bc465f",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/saskia-graphite-back": {
     "width": 1024,
@@ -536,7 +932,16 @@
       1024
     ],
     "color": "#a0918b",
-    "hash": "f5c9d2c0c9598124"
+    "hash": "f5c9d2c0c9598124",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/saskia-graphite-detail": {
     "width": 1024,
@@ -547,7 +952,16 @@
       1024
     ],
     "color": "#918885",
-    "hash": "53efebc9c3ea2265"
+    "hash": "53efebc9c3ea2265",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/saskia-graphite-front": {
     "width": 1024,
@@ -558,7 +972,16 @@
       1024
     ],
     "color": "#a3958d",
-    "hash": "c7235a4d9f2dc78b"
+    "hash": "c7235a4d9f2dc78b",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/saskia-graphite-side": {
     "width": 1024,
@@ -569,7 +992,16 @@
       1024
     ],
     "color": "#a79791",
-    "hash": "9707d8a7bb936346"
+    "hash": "9707d8a7bb936346",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/sola-black-back": {
     "width": 1024,
@@ -580,7 +1012,16 @@
       1024
     ],
     "color": "#aa9990",
-    "hash": "c099b96aaa0255ce"
+    "hash": "c099b96aaa0255ce",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/sola-black-detail": {
     "width": 1024,
@@ -591,7 +1032,16 @@
       1024
     ],
     "color": "#766c67",
-    "hash": "2ac345383c915a6e"
+    "hash": "2ac345383c915a6e",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/sola-black-front": {
     "width": 1024,
@@ -602,7 +1052,16 @@
       1024
     ],
     "color": "#a7988f",
-    "hash": "463d333eeec1de5f"
+    "hash": "463d333eeec1de5f",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/sola-black-side": {
     "width": 1024,
@@ -613,7 +1072,16 @@
       1024
     ],
     "color": "#ab9c94",
-    "hash": "c689dc432eed0967"
+    "hash": "c689dc432eed0967",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/sola-champagne-back": {
     "width": 1024,
@@ -624,7 +1092,16 @@
       1024
     ],
     "color": "#c4aea1",
-    "hash": "0e3846261d8339b2"
+    "hash": "0e3846261d8339b2",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/sola-champagne-front": {
     "width": 1024,
@@ -635,7 +1112,16 @@
       1024
     ],
     "color": "#c0aba0",
-    "hash": "2e6115b02d83ae0f"
+    "hash": "2e6115b02d83ae0f",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/thalia-black-back": {
     "width": 1024,
@@ -646,7 +1132,16 @@
       1024
     ],
     "color": "#ad9e95",
-    "hash": "98b2d1ce8cc9380b"
+    "hash": "98b2d1ce8cc9380b",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/thalia-black-front": {
     "width": 1024,
@@ -657,7 +1152,16 @@
       1024
     ],
     "color": "#ad9c92",
-    "hash": "3f4516b86d88da1f"
+    "hash": "3f4516b86d88da1f",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/thalia-champagne-back": {
     "width": 1024,
@@ -668,7 +1172,16 @@
       1024
     ],
     "color": "#c0ad9e",
-    "hash": "849ed97f043dc91a"
+    "hash": "849ed97f043dc91a",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/thalia-champagne-detail": {
     "width": 1024,
@@ -679,7 +1192,16 @@
       1024
     ],
     "color": "#cda887",
-    "hash": "e254a272999ebcd7"
+    "hash": "e254a272999ebcd7",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/thalia-champagne-front": {
     "width": 1024,
@@ -690,7 +1212,16 @@
       1024
     ],
     "color": "#bdac9e",
-    "hash": "c1aff64c53d4f818"
+    "hash": "c1aff64c53d4f818",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/thalia-champagne-side": {
     "width": 1024,
@@ -701,7 +1232,16 @@
       1024
     ],
     "color": "#c4b2a5",
-    "hash": "457625b1aa817fa5"
+    "hash": "457625b1aa817fa5",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/vesna-black-back": {
     "width": 1024,
@@ -712,7 +1252,16 @@
       1024
     ],
     "color": "#a6988f",
-    "hash": "268c91a0129c5d9a"
+    "hash": "268c91a0129c5d9a",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/vesna-black-detail": {
     "width": 1024,
@@ -723,7 +1272,16 @@
       1024
     ],
     "color": "#6b6360",
-    "hash": "cb6d4070286acc8f"
+    "hash": "cb6d4070286acc8f",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/vesna-black-front": {
     "width": 1024,
@@ -734,7 +1292,16 @@
       1024
     ],
     "color": "#a4968d",
-    "hash": "62b3f56d5c7ee58b"
+    "hash": "62b3f56d5c7ee58b",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/vesna-black-side": {
     "width": 1024,
@@ -745,7 +1312,16 @@
       1024
     ],
     "color": "#a69991",
-    "hash": "cc47dab20a472bd9"
+    "hash": "cc47dab20a472bd9",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/vesna-graphite-back": {
     "width": 1024,
@@ -756,7 +1332,16 @@
       1024
     ],
     "color": "#afa096",
-    "hash": "ac7351862922944b"
+    "hash": "ac7351862922944b",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/vesna-graphite-front": {
     "width": 1024,
@@ -767,7 +1352,16 @@
       1024
     ],
     "color": "#ad9f97",
-    "hash": "4900c201a11bf9be"
+    "hash": "4900c201a11bf9be",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/wren-champagne-back": {
     "width": 1024,
@@ -778,7 +1372,16 @@
       1024
     ],
     "color": "#ad9d92",
-    "hash": "0dd672f6137eedc8"
+    "hash": "0dd672f6137eedc8",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/wren-champagne-front": {
     "width": 1024,
@@ -789,7 +1392,16 @@
       1024
     ],
     "color": "#a7978d",
-    "hash": "42a2cd7febc50057"
+    "hash": "42a2cd7febc50057",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/wren-ivory-back": {
     "width": 1024,
@@ -800,7 +1412,16 @@
       1024
     ],
     "color": "#a6988f",
-    "hash": "542e1de1b65c3309"
+    "hash": "542e1de1b65c3309",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/wren-ivory-detail": {
     "width": 1024,
@@ -811,7 +1432,16 @@
       1024
     ],
     "color": "#bda895",
-    "hash": "ca034de2b3e67330"
+    "hash": "ca034de2b3e67330",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/wren-ivory-front": {
     "width": 1024,
@@ -822,7 +1452,16 @@
       1024
     ],
     "color": "#a2948a",
-    "hash": "d83bfc2f11e59472"
+    "hash": "d83bfc2f11e59472",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   },
   "products/wren-ivory-side": {
     "width": 1024,
@@ -833,6 +1472,15 @@
       1024
     ],
     "color": "#a5978d",
-    "hash": "fa4508a09749f544"
+    "hash": "fa4508a09749f544",
+    "full": {
+      "width": 1024,
+      "height": 1536,
+      "widths": [
+        640,
+        960,
+        1024
+      ]
+    }
   }
 }

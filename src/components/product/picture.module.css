@@ -13,6 +13,10 @@
   aspect-ratio: 4 / 5;
 }
 
+.full {
+  aspect-ratio: 2 / 3;
+}
+
 .cover {
   aspect-ratio: 3 / 2;
 }
