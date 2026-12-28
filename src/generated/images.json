@@ -615,6 +615,28 @@
     "color": "#ab9c94",
     "hash": "c689dc432eed0967"
   },
+  "products/sola-champagne-back": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "color": "#c4aea1",
+    "hash": "0e3846261d8339b2"
+  },
+  "products/sola-champagne-front": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "color": "#c0aba0",
+    "hash": "2e6115b02d83ae0f"
+  },
   "products/thalia-black-back": {
     "width": 1024,
     "height": 1280,
