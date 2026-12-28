@@ -169,7 +169,7 @@ test("a full line is not added to, and stale lines are dropped", async ({ page }
   await expect(bagButton(page, 10)).toBeVisible();
 });
 
-test("exactly $150 has not passed the threshold", async ({ page }) => {
+test("exactly $150 has free shipping", async ({ page }) => {
   await storeBag(page, [
     { slug: "sola", colour: "black", size: "m", qty: 1 },
     { slug: "odessa", colour: "ivory", size: "m", qty: 1 },
@@ -179,7 +179,7 @@ test("exactly $150 has not passed the threshold", async ({ page }) => {
   await openPage(page, "/products/mira");
   await bagButton(page, 2).click();
   await expect(drawer(page).getByText("Subtotal $150")).toBeVisible();
-  await expect(drawer(page).getByText("Free shipping over $150.")).toBeVisible();
+  await expect(drawer(page).getByText("You have free shipping.")).toBeVisible();
 });
 
 test("the size guide opens, traps focus, closes with Esc and returns focus", async ({ page }) => {

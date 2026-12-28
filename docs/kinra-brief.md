@@ -6,7 +6,7 @@ Type direction (decided in Phase 1 by a samples page): a light, high-contrast di
 Voice: calm, confident, short sentences.
 References (principles only, never copy): a yoga site (full-bleed rounded hero with a floating nav pill, light serif headline over the photo, small glass info card, glass chips at the bottom, three image cards); a lamp store (dark warm hero, glass buttons, product callout card with a thin connector line, uneven-size best-seller carousel, alternating image and text rows, a text band, FAQ with an image, giant footer wordmark); a fashion store product page (large gallery with a progress bar and thumbnails, size pills with disabled states, collapsible details, rating breakdown, review cards, "you might also like").
 Glass buttons and cards: only over photographs, with a dark scrim behind the text; solid or outlined buttons everywhere else.
-Catalogue (USD, sizes XS to XL, free shipping over $150 otherwise $10, 30-day returns, free size exchange; working product names the owner may change; first colourway listed is the primary one):
+Catalogue (USD, sizes XS to XL, free shipping on orders of $150 or more, otherwise $10, 30-day returns, free size exchange; working product names the owner may change; first colourway listed is the primary one):
 1 Leggings: Mira high-waist full length $98 (Black, Ivory); Sola 7/8 $92 (Black, Champagne); Vesna flare $104 (Black, Graphite)
 2 Tops and bras: Linea sports bra $64 (Black, Ivory); Odessa crop tank $58 (Ivory, Black); Calla long-sleeve $78 (Champagne, Black)
 3 Sets: Ione bra and legging set $148 (Black, Ivory); Thalia zip crop and short set $138 (Champagne, Black); Elara bra and legging set $158 (Graphite, Ivory)

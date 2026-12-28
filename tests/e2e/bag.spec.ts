@@ -19,10 +19,13 @@ test.describe("bag", { tag: "@smoke" }, () => {
     expect(subtotal([{ price: 98_00, qty: 2 }, { price: 58_00, qty: 1 }])).toBe(254_00);
     expect(shipping(0)).toBe(0);
     expect(shipping(98_00)).toBe(10_00);
-    // "Over $150": exactly $150 still pays (Sola and Odessa together).
-    expect([149_99, 150_00, 150_01].map(shipping)).toEqual([10_00, 10_00, 0]);
-    expect([149_99, 150_00, 150_01].map(hasFreeShipping)).toEqual([false, false, true]);
-    expect([0, 98_00, 150_00, 200_00].map(freeShippingRemainder)).toEqual([150_00, 52_00, 0, 0]);
+    // Free from exactly $150 (Sola and Odessa together).
+    expect([149_99, 150_00, 150_01].map(shipping)).toEqual([10_00, 0, 0]);
+    expect([149_99, 150_00, 150_01].map(hasFreeShipping)).toEqual([false, true, true]);
+    expect([0, 98_00, 149_99, 150_00, 200_00].map(freeShippingRemainder)).toEqual([150_00, 52_00, 1, 0, 0]);
+    const priceOf = (slug: string) => products.find((p) => p.slug === slug)!.price * 100;
+    const together = subtotal([{ price: priceOf("sola"), qty: 1 }, { price: priceOf("odessa"), qty: 1 }]);
+    expect([together, shipping(together)]).toEqual([150_00, 0]);
     expect([98_00, 98_50, 5].map(formatMoney)).toEqual(["$98", "$98.50", "$0.05"]);
   });
 

@@ -86,7 +86,7 @@ for (const size of [phone, desktop]) {
     await button.click();
     await expect(drawer.getByRole("heading", { name: "Your bag" })).toBeVisible();
     await expect(drawer.getByText("Your bag is empty.")).toBeVisible();
-    await expect(drawer.getByText("Free shipping over $150.")).toBeVisible();
+    await expect(drawer.getByText("Free shipping on orders of $150 or more.")).toBeVisible();
     await expectNoViolations(page);
     // Full width on phones: the page's own width, which leaves out this Chrome's scrollbar.
     const pageWidth = await page.evaluate(() => document.body.getBoundingClientRect().width);
@@ -188,7 +188,7 @@ test("/favourites and /cart are empty", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Your bag" })).toBeVisible();
   const main = page.getByRole("main");
   await expect(main.getByText("Your bag is empty.")).toBeVisible();
-  await expect(main.getByText("Free shipping over $150.")).toBeVisible();
+  await expect(main.getByText("Free shipping on orders of $150 or more.")).toBeVisible();
   await expect(main.getByRole("link", { name: "Continue shopping" })).toHaveAttribute("href", "/collections");
 });
 

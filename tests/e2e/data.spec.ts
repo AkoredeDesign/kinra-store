@@ -69,7 +69,7 @@ test.describe("data", { tag: "@smoke" }, () => {
       });
     }
     expect([80, 84, 114].map(toInches)).toEqual([31.5, 33, 45]);
-    expect(SHIPPING_POLICY).toEqual(["Free shipping over $150, otherwise $10.", "30-day returns.", "Free size exchange."]);
+    expect(SHIPPING_POLICY).toEqual(["Free shipping on orders of $150 or more, otherwise $10.", "30-day returns.", "Free size exchange."]);
   });
 
   test("no banned words in any copy", () => {

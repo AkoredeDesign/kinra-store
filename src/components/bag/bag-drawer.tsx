@@ -10,7 +10,6 @@ import { lineKey, MAX_QTY, type BagItem, type BagLine } from "@/lib/bag";
 import { formatMoney, freeShippingRemainder, hasFreeShipping, subtotal } from "@/lib/bag-math";
 import { filterLabels } from "@/lib/filters";
 import { productHref } from "@/lib/product-href";
-import { FREE_SHIPPING_NOTE } from "@/lib/site";
 import styles from "./bag-drawer.module.css";
 import { BagEmpty } from "./bag-empty";
 import { useBag } from "./bag-provider";
@@ -108,9 +107,7 @@ export function BagDrawer() {
 
 function shippingNote(total: number): string {
   if (hasFreeShipping(total)) return "You have free shipping.";
-  const away = freeShippingRemainder(total);
-  // Exactly $150: nothing is left to the threshold, but it has to be passed.
-  return away > 0 ? `You are ${formatMoney(away)} away from free shipping.` : FREE_SHIPPING_NOTE;
+  return `You are ${formatMoney(freeShippingRemainder(total))} away from free shipping.`;
 }
 
 interface LineProps {
