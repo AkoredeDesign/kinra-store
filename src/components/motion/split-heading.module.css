@@ -20,3 +20,18 @@
     transition-delay: calc(var(--index) * var(--motion-stagger-max));
   }
 }
+
+/* An entrance waits for the fonts out of sight. The failsafe is in CSS, so it
+   shows the heading even if the script never arrives. It only undoes this. */
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .waiting {
+    opacity: 0;
+    animation: undo 1ms var(--motion-entrance-failsafe) forwards;
+  }
+}
+
+@keyframes undo {
+  to {
+    opacity: 1;
+  }
+}

@@ -13,6 +13,8 @@ export const motionTokens = {
   "--motion-duration-hero": "1400ms",
   "--motion-stagger-min": "80ms",
   "--motion-stagger-max": "100ms",
+  /** A heading still waiting for the fonts by then is shown. */
+  "--motion-entrance-failsafe": "3000ms",
   "--motion-ease-out": "cubic-bezier(0.16, 1, 0.3, 1)",
   "--motion-ease-in-out": "cubic-bezier(0.65, 0, 0.35, 1)",
 } as const;

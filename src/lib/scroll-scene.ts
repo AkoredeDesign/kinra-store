@@ -5,32 +5,60 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
    only for what CSS cannot do in every browser: scroll-linked movement. */
 gsap.registerPlugin(ScrollTrigger);
 
+const MOTION_OK = "(prefers-reduced-motion: no-preference)";
+
 /**
  * Moves `target` in step with the scroll while `trigger` crosses the screen.
  * `from` and `to` are read again whenever sizes change. Does nothing under
- * reduced motion. Returns the cleanup, which also removes the transform.
+ * reduced motion, or where `only` does not match. Returns the cleanup, which
+ * also removes the transform.
  */
-export function scrollLinked(trigger: Element, target: Element, axis: "x" | "y", from: () => number, to: () => number): () => void {
+export function scrollLinked(
+  trigger: Element,
+  target: Element,
+  axis: "x" | "y",
+  from: () => number,
+  to: () => number,
+  { start = "top bottom", only }: { start?: string; only?: string } = {},
+): () => void {
   const media = gsap.matchMedia();
-  media.add("(prefers-reduced-motion: no-preference)", () => {
+  media.add([MOTION_OK, only].filter(Boolean).join(" and "), () => {
     gsap.fromTo(
       target,
       { [axis]: from },
       {
         [axis]: to,
         ease: "none",
-        scrollTrigger: { trigger, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+        scrollTrigger: { trigger, start, end: "bottom top", scrub: true, invalidateOnRefresh: true },
       },
     );
   });
 
-  // Text widths, and the page height, change when the web fonts arrive.
+  return withFontRefresh(() => media.revert());
+}
+
+/**
+ * Reports how far the page has scrolled through `trigger`, 0 to 1: from its top
+ * at the top of the screen to its bottom at the bottom. Only where `only`
+ * matches, and never under reduced motion. Returns the cleanup.
+ */
+export function scrollProgress(trigger: Element, only: string, report: (progress: number) => void): () => void {
+  const media = gsap.matchMedia();
+  media.add(`${MOTION_OK} and ${only}`, () => {
+    const update = (self: ScrollTrigger) => report(self.progress);
+    ScrollTrigger.create({ trigger, start: "top top", end: "bottom bottom", onUpdate: update, onRefresh: update });
+  });
+  return withFontRefresh(() => media.revert());
+}
+
+/** Text widths, and the page height, change when the web fonts arrive. */
+function withFontRefresh(cleanup: () => void): () => void {
   let active = true;
   void document.fonts.ready.then(() => {
     if (active) ScrollTrigger.refresh();
   });
   return () => {
     active = false;
-    media.revert();
+    cleanup();
   };
 }
