@@ -57,7 +57,7 @@ export function Hero() {
         </div>
         <div className={styles.text}>
           <SplitHeading as="h1" entrance text="Move beautifully." className={`display-1 ${styles.headline}`} />
-          <p className={styles.line}>Seamless activewear in four quiet colours.</p>
+          <p className={styles.line}>Activewear in four quiet colours.</p>
           <div className={styles.buttons}>
             <ButtonLink href="/collections">Shop all</ButtonLink>
             <ButtonLink href="/collections/sets" variant="outline">

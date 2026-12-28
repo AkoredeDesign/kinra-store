@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { collections } from "../../src/data/collections";
 import { products, sizes } from "../../src/data/products";
@@ -23,7 +24,7 @@ const BRIEF = [
 
 // Also as the start of a longer word (perfectly, breathability), except "eco".
 const BANNED =
-  /\b(?:sustainab|eco\b|recycl|organic|anti-?bacterial|quick-?dry|moisture|wicking|breathab|compression|clinical|proven|best|perfect|award)\w*/gi;
+  /\b(?:sustainab|eco\b|recycl|organic|anti-?bacterial|quick-?dry|moisture|wicking|breathab|compression|clinical|proven|best|perfect|award|seamless)\w*/gi;
 
 test.describe("data", { tag: "@smoke" }, () => {
   test("the 12 products match the brief, primary colourway first", () => {
@@ -74,8 +75,12 @@ test.describe("data", { tag: "@smoke" }, () => {
 
   test("no banned words in any copy", () => {
     // The check itself works.
-    expect("Eco, perfectly breathable, BESTSELLER, anti-bacterial".match(BANNED)).toHaveLength(5);
+    expect("Eco, perfectly breathable, BESTSELLER, anti-bacterial, seamlessly".match(BANNED)).toHaveLength(6);
     expect("second, become, recommend".match(BANNED)).toBeNull();
     expect(JSON.stringify({ products, collections, reviews, SIZE_GUIDE_INTRO, SIZE_GUIDE_LABEL, SHIPPING_POLICY, FREE_SHIPPING_NOTE }).match(BANNED) ?? []).toEqual([]);
+    // The copy, metadata and alt text written in the components and pages.
+    const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f));
+    expect(files.length).toBeGreaterThan(20);
+    for (const file of files) expect(readFileSync(`src/${file}`, "utf8").match(BANNED) ?? [], file).toEqual([]);
   });
 });
