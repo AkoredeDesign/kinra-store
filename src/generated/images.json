@@ -43,6 +43,28 @@
     "color": "#a69283",
     "hash": "230289390f549c9d"
   },
+  "hero/desktop": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      768,
+      1280,
+      1536
+    ],
+    "color": "#cabcae",
+    "hash": "76c0799c1b4b9da9"
+  },
+  "hero/mobile": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      828,
+      1024
+    ],
+    "color": "#c5b8ac",
+    "hash": "5ea46842ad148067"
+  },
   "products/calla-black-back": {
     "width": 1024,
     "height": 1280,
