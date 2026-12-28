@@ -132,7 +132,8 @@
   }
 
   .text {
-    width: 45%;
+    /* With the padding of the panel, inside its left 45%. */
+    width: calc(45% - var(--space-5));
     gap: var(--space-3);
   }
 
