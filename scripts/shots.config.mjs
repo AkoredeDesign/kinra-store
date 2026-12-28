@@ -3,12 +3,19 @@
 // element (even if taller than the screen) instead of the viewport.
 // click: the accessible name of a button to press first.
 // hover: a selector to point at first.
+// bag: true starts with the pieces in sampleBag.
 export const sizes = {
   phone: { width: 390, height: 844 },
   tablet: { width: 768, height: 1024 },
   laptop: { width: 1280, height: 800 },
   desktop: { width: 1440, height: 900 },
 };
+
+/** Stored under the key in src/lib/bag.ts. */
+export const sampleBag = [
+  { slug: "mira", colour: "black", size: "m", qty: 1 },
+  { slug: "odessa", colour: "ivory", size: "s", qty: 2 },
+];
 
 /** Sets of pages that are a 404 in production. */
 export const devSets = [];
@@ -26,6 +33,14 @@ export const shots = {
     { name: "bag-open", path: "/", size: "desktop", click: "Bag" },
     { name: "footer", path: "/", size: "desktop", selector: "footer" },
     { name: "footer", path: "/", size: "phone", selector: "footer" },
+  ],
+  "phase-2b": [
+    { name: "product", path: "/products/mira", size: "desktop" },
+    { name: "product", path: "/products/mira", size: "phone" },
+    { name: "quick-add", path: "/collections/leggings", size: "desktop", click: "Quick add: Mira high-waist full length, Black" },
+    { name: "drawer", path: "/products/mira", size: "desktop", bag: true, click: "Bag, 3 items" },
+    { name: "drawer", path: "/products/mira", size: "phone", bag: true, click: "Bag, 3 items" },
+    { name: "reviews", path: "/products/mira", size: "desktop", selector: "section[aria-labelledby=reviews-title]" },
   ],
   "phase-2a": [
     { name: "collections", path: "/collections", size: "desktop" },

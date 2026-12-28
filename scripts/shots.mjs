@@ -6,7 +6,8 @@
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { startProdServer } from "./lib/prod-server.mjs";
-import { devSets, shots, sizes } from "./shots.config.mjs";
+import { BAG_STORAGE_KEY } from "../src/lib/bag.ts";
+import { devSets, sampleBag, shots, sizes } from "./shots.config.mjs";
 
 const args = process.argv.slice(2);
 const name = args.find((a) => !a.startsWith("--"));
@@ -31,6 +32,7 @@ try {
   for (const shot of set) {
     const size = sizes[shot.size];
     const page = await browser.newPage({ viewport: size, isMobile: shot.size === "phone", hasTouch: shot.size === "phone" });
+    if (shot.bag) await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [BAG_STORAGE_KEY, JSON.stringify(sampleBag)]);
     // The development server compiles the page on the first visit.
     const response = await page.goto(server.url + shot.path, { waitUntil: "networkidle", timeout: dev ? 120_000 : 30_000 });
     if (!response?.ok()) throw new Error(`${shot.path} answered ${response?.status()}`);
@@ -46,6 +48,11 @@ try {
     if (shot.hover) {
       await page.locator(shot.hover).hover();
       await page.waitForTimeout(1000);
+    }
+    if (shot.selector) {
+      // Lets a reveal finish.
+      await page.locator(shot.selector).first().scrollIntoViewIfNeeded();
+      await page.waitForTimeout(1200);
     }
     const file = `${dir}/${shot.name}-${size.width}x${size.height}${step ? `-${step}` : ""}.png`;
     await (shot.selector ? page.locator(shot.selector).first() : page).screenshot({ path: file });

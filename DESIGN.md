@@ -64,7 +64,10 @@ Semantic tokens are written `--color-<name>`.
 
 - **Header**: a fixed pill, at most 1100 px wide, inside the hero panel. `SiteShell tone="dark"` starts as glass and turns solid soft white once the element marked `data-hero-panel` has scrolled past; `tone="light"` is always solid. Below 900 px the links move into a full-screen black menu.
 - **Overlays** (menu, search, bag): a modal `<dialog>` (`src/components/ui/overlay.tsx`). Esc, the close button or the scrim closes it, focus returns to the button that opened it, and scrolling is locked while the scrollbar keeps its room.
-- **Bag drawer**: from the right, 440 px, full width on phones.
+- **Bag drawer**: from the right, 440 px, full width on phones. The title and the summary stay, the lines scroll between them.
+- **Sheets**: from the bottom edge, `.sheet` in `src/components/ui/overlay.module.css` (filters, quick-add, the size guide on phones).
+- **Product page**: whole 2:3 photos (`ProductImage variant="full"`) in two columns from 1024 px, one from 768 px, a swipe row below; the info column is sticky from 768 px. Below 768 px a bar with "Add to bag" shows while the main button and the footer are off screen.
+- **Quick-add**: a sibling of the card's link, never inside it. Glass over a soft gradient scrim: a button on hover or focus with a mouse, a round "+" on touch.
 - **Collection banner**: `--banner-inset` (28 px, 16 on phones) from the page edges, with `--color-glass-scrim` at full strength behind the text.
 - **Hero panel**: `--panel-inset` from the page edges, `--radius-hero` (28 px).
 - **Footer**: black with rounded top corners: newsletter (nothing sent or stored), three link columns, concept notice, Ecom Elevate links, giant wordmark.
