@@ -9,6 +9,7 @@ The same names and values in `src/styles/tokens.css` (CSS) and `src/lib/motion.t
 | Token | Value | Use |
 | --- | --- | --- |
 | `--motion-duration-ui` | 200 ms | Anything the user acts on: size select, add to bag, bag open |
+| `--motion-duration-hover` | 300 ms | The second photo on a product card, on hover |
 | `--motion-duration-base` | 700 ms | Reveals |
 | `--motion-duration-slow` | 1000 ms | Large image reveals, headings |
 | `--motion-duration-hero` | 1400 ms | Hero settle |

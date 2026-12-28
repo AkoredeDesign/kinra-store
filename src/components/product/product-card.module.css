@@ -1,0 +1,53 @@
+.card {
+  display: grid;
+  gap: var(--space-2);
+  border-radius: var(--radius-card);
+  text-decoration: none;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius-card);
+}
+
+/* Not even downloaded without a pointer that hovers. */
+.second {
+  display: none;
+}
+
+.name {
+  font-weight: 500;
+  line-height: var(--leading-heading);
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.dots {
+  display: flex;
+  gap: var(--space-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .second {
+    position: absolute;
+    inset: 0;
+    display: block;
+    opacity: 0;
+    transition: opacity var(--motion-duration-hover) var(--motion-ease-out);
+  }
+
+  .card:hover .second,
+  .card:focus-visible .second {
+    opacity: 1;
+  }
+}

@@ -19,6 +19,8 @@ All values live in `src/styles/tokens.css`. Components use semantic tokens only;
 | champagne | #D9C3A5 | `accent`, `focus-inverse` |
 | muted-inverse | #A8A29A | `text-muted-inverse` |
 
+Garment dots use `--color-swatch-*` and missing photos `--color-placeholder`; neither is for anything else.
+
 Semantic tokens are written `--color-<name>`.
 
 ## Colour rules
@@ -63,6 +65,7 @@ Semantic tokens are written `--color-<name>`.
 - **Header**: a fixed pill, at most 1100 px wide, inside the hero panel. `SiteShell tone="dark"` starts as glass and turns solid soft white once the element marked `data-hero-panel` has scrolled past; `tone="light"` is always solid. Below 900 px the links move into a full-screen black menu.
 - **Overlays** (menu, search, bag): a modal `<dialog>` (`src/components/ui/overlay.tsx`). Esc, the close button or the scrim closes it, focus returns to the button that opened it, and scrolling is locked while the scrollbar keeps its room.
 - **Bag drawer**: from the right, 440 px, full width on phones.
+- **Collection banner**: `--banner-inset` (28 px, 16 on phones) from the page edges, with `--color-glass-scrim` at full strength behind the text.
 - **Hero panel**: `--panel-inset` from the page edges, `--radius-hero` (28 px).
 - **Footer**: black with rounded top corners: newsletter (nothing sent or stored), three link columns, concept notice, Ecom Elevate links, giant wordmark.
 - **Buttons**: `Button` and `ButtonLink`, solid or outline, `inverse` on black.

@@ -50,6 +50,12 @@ export const CloseIcon = () => (
   </Icon>
 );
 
+export const ChevronIcon = () => (
+  <Icon>
+    <path d="m6 9.5 6 6 6-6" />
+  </Icon>
+);
+
 export const InstagramIcon = () => (
   <Icon>
     <rect x="3.5" y="3.5" width="17" height="17" rx="5" />

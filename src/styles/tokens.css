@@ -46,6 +46,15 @@
   --color-control: var(--palette-ink-500);
   --color-control-inverse: var(--palette-muted-inverse);
 
+  /* Garment colours, for the dots only. Not --color-accent: the champagne fabric is deeper. */
+  --color-swatch-black: #1B1B1D;
+  --color-swatch-ivory: #F1EADB;
+  --color-swatch-champagne: #D6B98F;
+  --color-swatch-graphite: #4B4B4F;
+
+  /* Where a photo does not exist yet: the grey of the studio walls. */
+  --color-placeholder: #CBC5BC;
+
   /* Spacing: 4 px base */
   --space-1: 4px;
   --space-2: 8px;
@@ -65,6 +74,7 @@
   /* Shell: the hero panel sits --panel-inset from the page edges, and the
      header pill floats inside it. */
   --panel-inset: clamp(8px, 1.1vw, 16px);
+  --banner-inset: clamp(16px, 4vw, 28px);
   --header-width: 1100px;
   --header-height: 56px;
   --header-top: calc(var(--panel-inset) + var(--space-3));
@@ -113,6 +123,7 @@
 
   /* Motion: same names and values as src/lib/motion.ts (checked). */
   --motion-duration-ui: 200ms;
+  --motion-duration-hover: 300ms;
   --motion-duration-base: 700ms;
   --motion-duration-slow: 1000ms;
   --motion-duration-hero: 1400ms;

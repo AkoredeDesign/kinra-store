@@ -6,6 +6,8 @@
 export const motionTokens = {
   /** Anything the user acts on: size select, add to bag, bag open. */
   "--motion-duration-ui": "200ms",
+  /** The second photo on a product card. */
+  "--motion-duration-hover": "300ms",
   "--motion-duration-base": "700ms",
   "--motion-duration-slow": "1000ms",
   "--motion-duration-hero": "1400ms",

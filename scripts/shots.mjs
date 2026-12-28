@@ -43,6 +43,10 @@ try {
       await page.getByRole("button", { name: shot.click, exact: true }).click();
       await page.waitForTimeout(1000);
     }
+    if (shot.hover) {
+      await page.locator(shot.hover).hover();
+      await page.waitForTimeout(1000);
+    }
     const file = `${dir}/${shot.name}-${size.width}x${size.height}${step ? `-${step}` : ""}.png`;
     await (shot.selector ? page.locator(shot.selector).first() : page).screenshot({ path: file });
     console.log(file);

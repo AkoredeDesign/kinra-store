@@ -21,7 +21,7 @@ Kinra is a concept store for women's activewear by Ecom Elevate: a custom Next.j
 - Headings are left-aligned by default. Centred text only where `measure:cls` shows 0 at 320, 390 and 1440, because centred text shifts when the web font arrives.
 - The site address lives only in `src/lib/site-url.ts`; the concept notice only in `src/lib/site.ts`.
 - Noindex two ways: root metadata and the `X-Robots-Tag` header (`next.config.ts`). `src/app/robots.ts` allows crawling on purpose: a crawler that obeys Disallow never sees the noindex.
-- If `src/proxy.ts` is added, it must never rewrite real files under `/products`, `/collections`, `/materials` or `/activities` to a 404 (a bug on Halden).
+- `src/proxy.ts` gives unknown `/collections/<slug>` addresses a real 404, which Cache Components pages cannot. It must never rewrite real files under `/products`, `/collections`, `/materials` or `/activities` to a 404 (a bug on Halden).
 
 ## Commands
 
@@ -31,6 +31,7 @@ Tests, shots and measurements use the existing production build and the installe
 | --- | --- |
 | `npm run dev`, `build`, `lint`, `typecheck` | As named. |
 | `npm run check:tokens` | Raw colours outside `tokens.css`, the display font outside `typography.css`, motion token drift, contrast pairs at AA. |
+| `npm run images:prepare` | `image-source/` to AVIF and WebP in `public/` and `src/generated/images.json`; lists missing and misnamed photos. |
 | `npm run test:smoke` | Tests tagged `@smoke`. |
 | `npm run test:area -- <name>` | `tests/e2e/<name>.spec.ts`. |
 | `npm run test:full` | Every test, one worker. |

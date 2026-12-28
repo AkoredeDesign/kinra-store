@@ -1,0 +1,60 @@
+/* Reaches past the page gutter to sit --banner-inset from the page edges. */
+.banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  height: 440px;
+  margin-inline: calc(var(--banner-inset) - var(--page-gutter));
+  border-radius: var(--radius-hero);
+  color: var(--color-text-inverse);
+}
+
+.banner .cover {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-position: 50% 0;
+}
+
+/* The scrim is at full strength behind all of the text. */
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--color-glass-scrim) 50%, transparent 85%);
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-3);
+  max-width: 30rem;
+  padding: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .banner {
+    height: 380px;
+  }
+
+  .banner::after {
+    /* Eased, so that no edge shows on a plain wall. */
+    background: linear-gradient(
+      to right,
+      var(--color-glass-scrim) 42%,
+      color-mix(in srgb, var(--color-glass-scrim) 88%, transparent) 46%,
+      color-mix(in srgb, var(--color-glass-scrim) 50%, transparent) 54%,
+      color-mix(in srgb, var(--color-glass-scrim) 12%, transparent) 64%,
+      transparent 72%
+    );
+  }
+
+  .text {
+    width: 42%;
+    max-width: none;
+    padding: var(--space-7);
+    padding-right: 0;
+  }
+}

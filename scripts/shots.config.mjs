@@ -2,6 +2,7 @@
 // size: phone | tablet | laptop | desktop. selector: capture that whole
 // element (even if taller than the screen) instead of the viewport.
 // click: the accessible name of a button to press first.
+// hover: a selector to point at first.
 export const sizes = {
   phone: { width: 390, height: 844 },
   tablet: { width: 768, height: 1024 },
@@ -25,5 +26,13 @@ export const shots = {
     { name: "bag-open", path: "/", size: "desktop", click: "Bag" },
     { name: "footer", path: "/", size: "desktop", selector: "footer" },
     { name: "footer", path: "/", size: "phone", selector: "footer" },
+  ],
+  "phase-2a": [
+    { name: "collections", path: "/collections", size: "desktop" },
+    { name: "leggings", path: "/collections/leggings", size: "desktop" },
+    { name: "leggings", path: "/collections/leggings", size: "phone" },
+    { name: "filter-sheet", path: "/collections/leggings?colour=black", size: "phone", click: "Filters (1)" },
+    { name: "card-hover", path: "/collections/sets", size: "desktop", hover: 'a[href="/products/ione"]' },
+    { name: "empty", path: "/collections/leggings?activity=run&colour=graphite", size: "desktop" },
   ],
 };

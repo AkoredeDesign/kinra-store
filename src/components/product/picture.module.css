@@ -1,0 +1,22 @@
+.picture {
+  display: contents;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.product {
+  aspect-ratio: 4 / 5;
+}
+
+.cover {
+  aspect-ratio: 3 / 2;
+}
+
+.placeholder {
+  background: var(--color-placeholder);
+}

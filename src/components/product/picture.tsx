@@ -1,0 +1,48 @@
+import { findImage, srcSet } from "@/lib/images";
+import styles from "./picture.module.css";
+
+interface PictureProps {
+  /** Key in src/generated/images.json. */
+  image: string;
+  /** Empty when the text beside it already names it. */
+  alt: string;
+  sizes: string;
+  /** Only for the image that is on screen first. */
+  priority?: boolean;
+  className?: string;
+}
+
+function Picture({ image, alt, sizes, priority, className = "", ratio }: PictureProps & { ratio: string }) {
+  const found = findImage(image);
+  const classes = `${styles.image} ${ratio} ${className}`;
+  if (!found) {
+    return <span className={`${classes} ${styles.placeholder}`} data-placeholder={image} {...(alt ? { role: "img", "aria-label": alt } : {})} />;
+  }
+  return (
+    <picture className={styles.picture}>
+      <source type="image/avif" srcSet={srcSet(image, found, "avif")} sizes={sizes} />
+      <source type="image/webp" srcSet={srcSet(image, found, "webp")} sizes={sizes} />
+      <img
+        className={classes}
+        width={found.width}
+        height={found.height}
+        alt={alt}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
+        decoding="async"
+        style={{ backgroundColor: found.color }}
+        src={`/${image}-${found.widths[0]}.webp`}
+      />
+    </picture>
+  );
+}
+
+/** A 4:5 product photo, or a plain panel of the same shape until it exists. */
+export function ProductImage(props: PictureProps) {
+  return <Picture {...props} ratio={styles.product!} />;
+}
+
+/** A 3:2 collection cover, or a plain panel of the same shape until it exists. */
+export function CoverImage(props: PictureProps) {
+  return <Picture {...props} ratio={styles.cover!} />;
+}

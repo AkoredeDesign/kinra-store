@@ -1,0 +1,24 @@
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-pill);
+}
+
+.black {
+  background: var(--color-swatch-black);
+}
+
+.ivory {
+  background: var(--color-swatch-ivory);
+}
+
+.champagne {
+  background: var(--color-swatch-champagne);
+}
+
+.graphite {
+  background: var(--color-swatch-graphite);
+}

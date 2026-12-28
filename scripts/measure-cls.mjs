@@ -1,6 +1,7 @@
 // npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,390x844] [--dev]
 // Layout shift on Slow 4G with the cache off: load plus a full scroll, by
-// default 3 runs at 320x640, 390x844 and 1440x900, on the existing build.
+// default 3 runs at 320x640, 390x844 and 1440x900, on the existing build. The
+// sizes run side by side, each in its own context with its own slow network.
 // --dev uses the development server, for pages that are a 404 in production.
 // A run that is not 0 prints which elements shifted. Exits 1 over the limit
 // (0 below 768 wide, under 0.001 from there up).
@@ -66,17 +67,19 @@ let browser;
 try {
   browser = await chromium.launch({ channel: "chrome" });
   for (const path of paths) {
-    for (const [width, height] of sizes) {
-      const values = [];
-      for (let run = 1; run <= runs; run += 1) {
-        const shifts = await measure(browser, server.url + path, width, height);
-        const cls = shifts.reduce((sum, s) => sum + s.value, 0);
-        values.push(cls);
-        if (width < 768 ? cls > 0 : cls >= 0.001) failed = true;
-        for (const shift of shifts) console.log(`  run ${run}: ${shift.text}`);
-      }
-      console.log(`${path} ${width}x${height}: ${values.map((v) => (v === 0 ? "0" : v.toFixed(5))).join(", ")}`);
-    }
+    await Promise.all(
+      sizes.map(async ([width, height]) => {
+        const values = [];
+        for (let run = 1; run <= runs; run += 1) {
+          const shifts = await measure(browser, server.url + path, width, height);
+          const cls = shifts.reduce((sum, s) => sum + s.value, 0);
+          values.push(cls);
+          if (width < 768 ? cls > 0 : cls >= 0.001) failed = true;
+          for (const shift of shifts) console.log(`  ${width}x${height} run ${run}: ${shift.text}`);
+        }
+        console.log(`${path} ${width}x${height}: ${values.map((v) => (v === 0 ? "0" : v.toFixed(5))).join(", ")}`);
+      }),
+    );
   }
 } finally {
   await browser?.close();

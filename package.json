@@ -13,6 +13,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "check:tokens": "node scripts/check-tokens.mjs",
+    "images:prepare": "node scripts/prepare-images.mjs",
     "test:smoke": "playwright test --grep @smoke",
     "test:area": "node scripts/test-area.mjs",
     "test:full": "playwright test",

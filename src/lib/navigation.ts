@@ -39,7 +39,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
 ];
 
 /**
- * Passed to every link above. Most of these pages arrive in Phases 2 and 5, and
+ * Passed to every link above. The content pages arrive in Phase 5, and
  * prefetching a missing page logs a 404. Delete it once they all exist.
  */
 export const PREFETCH_NAV = false;
