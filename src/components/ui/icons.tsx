@@ -56,6 +56,18 @@ export const ChevronIcon = () => (
   </Icon>
 );
 
+export const PlusIcon = () => (
+  <Icon>
+    <path d="M12 5.5v13M5.5 12h13" />
+  </Icon>
+);
+
+export const MinusIcon = () => (
+  <Icon>
+    <path d="M5.5 12h13" />
+  </Icon>
+);
+
 export const InstagramIcon = () => (
   <Icon>
     <rect x="3.5" y="3.5" width="17" height="17" rx="5" />

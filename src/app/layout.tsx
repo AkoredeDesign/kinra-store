@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { BagDrawer } from "@/components/bag/bag-drawer";
 import { BagProvider } from "@/components/bag/bag-provider";
+import { buildBagCatalogue } from "@/lib/bag-catalogue";
 import { CONCEPT_NOTICE, SITE_NAME } from "@/lib/site";
 import { SITE_URL } from "@/lib/site-url";
 import { fontVariables } from "./fonts";
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables}>
       <body>
-        <BagProvider>
+        <BagProvider catalogue={buildBagCatalogue()}>
           {children}
           <BagDrawer />
         </BagProvider>

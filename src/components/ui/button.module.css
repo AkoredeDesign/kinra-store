@@ -41,3 +41,11 @@
     color: var(--on-fill);
   }
 }
+
+/* Still focusable, so that the reason beside it can be reached. */
+.button[aria-disabled="true"] {
+  --fill: var(--color-text-muted);
+  background: var(--fill);
+  color: var(--on-fill);
+  cursor: not-allowed;
+}

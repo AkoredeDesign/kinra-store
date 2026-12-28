@@ -71,23 +71,7 @@
 }
 
 .sheet {
-  composes: overlay from "../ui/overlay.module.css";
-  inset: auto 0 0;
-  width: 100%;
-  border-radius: var(--radius-hero) var(--radius-hero) 0 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-  transform: translateY(100%);
-}
-
-.sheet[open] {
-  transform: none;
-}
-
-@starting-style {
-  .sheet[open] {
-    transform: translateY(100%);
-  }
+  composes: sheet from "../ui/overlay.module.css";
 }
 
 /* The title and the button stay; the groups scroll between them. */

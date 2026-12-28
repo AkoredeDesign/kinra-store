@@ -24,16 +24,143 @@
   }
 }
 
+/* The title and the summary stay; the lines scroll between them. */
 .inner {
-  display: grid;
-  align-content: start;
-  gap: var(--space-7);
-  min-height: 100%;
-  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+
+/* Focused only by script, after a line has gone. */
+.title:focus {
+  outline: none;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-5) var(--space-5);
+}
+
+.lines {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* Not display: contents, which would give each <source> a cell of the grid. */
+.picture {
+  display: block;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  background: var(--color-placeholder);
+  object-fit: cover;
+}
+
+.details {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+}
+
+.nameRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  line-height: var(--leading-heading);
+}
+
+.name {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-pill);
+}
+
+.stepper button[aria-disabled="true"] {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.stepper button[aria-disabled="true"] svg {
+  opacity: 0.4;
+}
+
+.qty {
+  min-width: 2ch;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.remove {
+  min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+
+.summary {
+  display: grid;
+  flex: none;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .name:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
 }

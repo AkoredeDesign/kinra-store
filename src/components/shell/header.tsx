@@ -80,7 +80,7 @@ export function Header({ tone }: { tone: HeaderTone }) {
             onClick={opener(bag.open)}
           >
             <BagIcon />
-            {bag.count > 0 && <span className={styles.badge}>{bag.count}</span>}
+            {bag.count > 0 && <span className={styles.badge}>{bag.count > 99 ? "99+" : bag.count}</span>}
           </button>
           <button
             type="button"
