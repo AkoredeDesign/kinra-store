@@ -97,9 +97,15 @@ for (const size of [phone, desktop]) {
     await expect(button).toBeFocused();
 
     await button.click();
-    await drawer.getByRole("button", { name: "Continue shopping" }).click();
+    await drawer.getByRole("button", { name: "Close bag" }).click();
     await expect(drawer).toBeHidden();
     await expect(button).toBeFocused();
+
+    await button.click();
+    await expect(drawer.locator('a[href="/cart"]')).toHaveCount(0);
+    await drawer.getByRole("link", { name: "Shop collections" }).click();
+    await expect(page).toHaveURL(/\/collections$/);
+    await expect(drawer).toBeHidden();
   });
 }
 

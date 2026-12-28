@@ -13,7 +13,7 @@ async function openPage(page: Page, path: string, size = desktop) {
 }
 const cards = (page: Page) => page.getByRole("list", { name: "Products" }).getByRole("link");
 const count = (page: Page) => page.getByRole("main").getByRole("status");
-const slugs = (page: Page) => cards(page).evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")!.replace("/products/", "")));
+const slugs = (page: Page) => cards(page).evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")!.replace(/^\/products\/|\?.*$/g, "")));
 const prices = async (page: Page) => (await cards(page).getByText(/^\$\d+$/).allTextContents()).map((t) => Number(t.slice(1)));
 
 /** Waits for running transitions, so axe reads the final colours. */
@@ -48,7 +48,7 @@ test("each collection shows its own 3, and an unknown one is a 404", async ({ pa
 
 test("filters in the address are already applied in the server's answer", async ({ page, request }) => {
   const html = await (await request.get("/collections?activity=run&colour=champagne")).text();
-  for (const { slug } of products) expect(html.includes(`href="/products/${slug}"`), slug).toBe(["sola", "thalia", "noor"].includes(slug));
+  for (const { slug } of products) expect(new RegExp(`href="/products/${slug}["?]`).test(html), slug).toBe(["sola", "thalia", "noor"].includes(slug));
 
   await openPage(page, "/collections/leggings?activity=run");
   expect(await slugs(page)).toEqual(["sola"]);
@@ -68,6 +68,7 @@ test("filters in the address are already applied in the server's answer", async 
 test("a card shows the colourway that was asked for", async ({ page }) => {
   await openPage(page, "/collections/leggings?colour=ivory");
   await expect(cards(page).locator("img").first()).toHaveAttribute("src", /mira-ivory-front/);
+  await expect(cards(page).first()).toHaveAttribute("href", "/products/mira?colour=ivory");
 });
 
 test("filters by activity, colour and size with the popovers", async ({ page }) => {

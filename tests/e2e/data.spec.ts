@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 import { collections } from "../../src/data/collections";
 import { products, sizes } from "../../src/data/products";
 import { reviews, REVIEWS_LABEL } from "../../src/data/reviews";
+import { SIZE_GUIDE_INTRO, SIZE_GUIDE_LABEL, sizeGuide, toInches } from "../../src/data/size-guide";
+import { FREE_SHIPPING_NOTE, SHIPPING_POLICY } from "../../src/lib/site";
 
 /** docs/kinra-brief.md, typed out again on purpose. */
 const BRIEF = [
@@ -57,10 +59,23 @@ test.describe("data", { tag: "@smoke" }, () => {
     }
   });
 
+  test("the size guide covers every size, and the shipping text is the brief's", () => {
+    expect(SIZE_GUIDE_LABEL).toBe("Guide only. Concept store.");
+    expect(sizeGuide.map((row) => row.size)).toEqual(sizes);
+    for (const part of ["bust", "waist", "hips"] as const) {
+      sizeGuide.forEach((row, i) => {
+        expect(row[part][0], `${row.size} ${part}`).toBeLessThan(row[part][1]);
+        if (i > 0) expect(row[part][0], `${row.size} ${part}`).toBe(sizeGuide[i - 1]![part][1]);
+      });
+    }
+    expect([80, 84, 114].map(toInches)).toEqual([31.5, 33, 45]);
+    expect(SHIPPING_POLICY).toEqual(["Free shipping over $150, otherwise $10.", "30-day returns.", "Free size exchange."]);
+  });
+
   test("no banned words in any copy", () => {
     // The check itself works.
     expect("Eco, perfectly breathable, BESTSELLER, anti-bacterial".match(BANNED)).toHaveLength(5);
     expect("second, become, recommend".match(BANNED)).toBeNull();
-    expect(JSON.stringify({ products, collections, reviews }).match(BANNED) ?? []).toEqual([]);
+    expect(JSON.stringify({ products, collections, reviews, SIZE_GUIDE_INTRO, SIZE_GUIDE_LABEL, SHIPPING_POLICY, FREE_SHIPPING_NOTE }).match(BANNED) ?? []).toEqual([]);
   });
 });

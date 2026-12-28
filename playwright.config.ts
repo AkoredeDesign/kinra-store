@@ -6,7 +6,7 @@ import { defineConfig } from "@playwright/test";
  * the installed Google Chrome. One worker: this laptop runs out of memory
  * with two.
  */
-const port = 3310;
+const port = Number(process.env.E2E_PORT ?? 3310);
 if (!existsSync(".next/BUILD_ID")) {
   throw new Error("No production build found. Run `npm run build` first.");
 }
