@@ -1,0 +1,175 @@
+/* Two layouts. Phones and upright tablets: the phone photo, with the text on
+   the clear floor below her feet and the chips under the panel. Wide screens:
+   the desktop photo, with the text in the left 45%. */
+.hero {
+  --chips-room: calc(var(--tap-target) + var(--space-3));
+  padding: var(--panel-inset);
+  padding-bottom: calc(var(--panel-inset) + var(--chips-room));
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: calc(max(560px, 100svh) - 2 * var(--panel-inset));
+  padding: calc(var(--header-top) + var(--header-height) + var(--space-3)) clamp(16px, 3.4vw, 48px) var(--space-5);
+  border-radius: var(--radius-hero);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  border-radius: inherit;
+}
+
+.drift {
+  height: 100%;
+}
+
+/* Never faded in: it is the LCP. It grows from its top edge, so her head stays clear. */
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transform-origin: 50% 0;
+  animation: settle var(--motion-duration-hero) var(--motion-ease-out);
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+/* Only where the panel's shape puts the text over her: see the end of the file. */
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.text {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* Narrower than the whole headline, so it always breaks after "Move", whichever font is showing. */
+.headline {
+  max-width: 7em;
+}
+
+/* Clear of the headline's descender. */
+.line {
+  padding-top: var(--space-1);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.chips {
+  position: absolute;
+  top: calc(100% + var(--space-3));
+  left: 0;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--color-text);
+    background: var(--color-text);
+    color: var(--color-text-inverse);
+  }
+}
+
+@media (max-height: 699.98px) {
+  .line {
+    display: none;
+  }
+}
+
+/* Upright tablets: one line. */
+@media (min-width: 600px) {
+  .headline {
+    max-width: none;
+  }
+}
+
+/* The same condition as WIDE in hero.tsx. */
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .hero {
+    padding-bottom: var(--panel-inset);
+  }
+
+  .panel {
+    align-content: center;
+  }
+
+  .image {
+    object-position: 100% 0;
+    transform-origin: 100% 0;
+  }
+
+  .text {
+    width: 45%;
+    gap: var(--space-3);
+  }
+
+  .headline {
+    max-width: 7em;
+  }
+
+  .line {
+    display: block;
+    font-size: var(--text-lg);
+  }
+
+  .chips {
+    position: static;
+    flex-wrap: wrap;
+    margin-top: var(--space-3);
+  }
+
+  .chip {
+    padding-inline: var(--space-4);
+    border-color: var(--color-glass-light-border);
+    background: var(--color-glass-light-scrim);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 27/20) {
+  .media::after {
+    display: block;
+    background: linear-gradient(to right, var(--color-glass-light-scrim) 45%, transparent 62%);
+  }
+}
+
+@media (min-aspect-ratio: 31/40) and (max-aspect-ratio: 999/1000), (max-width: 767.98px) and (min-aspect-ratio: 31/40) {
+  .media::after {
+    display: block;
+    background: linear-gradient(to top, var(--color-glass-light-scrim) 260px, transparent 360px);
+  }
+}

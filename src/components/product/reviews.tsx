@@ -6,6 +6,22 @@ import { ReviewList } from "./review-list";
 import styles from "./reviews.module.css";
 import { Stars } from "./stars";
 
+export function ReviewText({ review: { author, rating, title, body, size, fit } }: { review: Review }) {
+  return (
+    <article className={styles.review}>
+      <p className={styles.rating}>
+        <Stars rating={rating} />
+        <span className="visually-hidden">{rating} out of 5</span>
+      </p>
+      <h3 className="title-2">{title}</h3>
+      <p>{body}</p>
+      <p className={`body-sm ${styles.muted}`}>
+        {author} Size {filterLabels.size[size]}, {fit}.
+      </p>
+    </article>
+  );
+}
+
 export function Reviews({ reviews }: { reviews: Review[] }) {
   if (!reviews.length) return null;
   const { average, fit } = summarise(reviews);
@@ -27,18 +43,8 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
         </p>
       </div>
       <ReviewList>
-        {reviews.map(({ author, rating, title, body, size, fit: reviewFit }) => (
-          <article key={`${author} ${title}`} className={styles.review}>
-            <p className={styles.rating}>
-              <Stars rating={rating} />
-              <span className="visually-hidden">{rating} out of 5</span>
-            </p>
-            <h3 className="title-2">{title}</h3>
-            <p>{body}</p>
-            <p className={`body-sm ${styles.muted}`}>
-              {author} Size {filterLabels.size[size]}, {reviewFit}.
-            </p>
-          </article>
+        {reviews.map((review) => (
+          <ReviewText key={`${review.author} ${review.title}`} review={review} />
         ))}
       </ReviewList>
     </section>

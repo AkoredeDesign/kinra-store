@@ -1,0 +1,43 @@
+.tile {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-hero);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+/* The scrim is at full strength behind all of the text, however many lines it
+   takes, and fades out in the room above it. Eased, so that no edge shows. */
+.text {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: 88px var(--space-5) var(--space-5);
+  background: linear-gradient(
+    to top,
+    var(--color-glass-scrim) calc(100% - 80px),
+    color-mix(in srgb, var(--color-glass-scrim) 50%, transparent) calc(100% - 44px),
+    color-mix(in srgb, var(--color-glass-scrim) 12%, transparent) calc(100% - 16px),
+    transparent
+  );
+}
+
+@media (hover: hover) {
+  .photo {
+    transition: transform var(--motion-duration-slow) var(--motion-ease-out);
+  }
+
+  .tile:hover .photo {
+    transform: scale(1.04);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .tile:hover .photo {
+    transform: none;
+  }
+}

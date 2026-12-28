@@ -7,6 +7,19 @@
   border-radius: var(--radius-pill);
 }
 
+.large {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+}
+
+@media (min-width: 768px) {
+  .large {
+    aspect-ratio: 3 / 2;
+  }
+}
+
 .black {
   background: var(--color-swatch-black);
 }

@@ -39,13 +39,13 @@ function Picture({ image, alt, sizes, priority, className = "", ratio, full }: P
   );
 }
 
-/** A product photo, or a plain panel of the same shape until it exists: the 4:5 card crop, or the "full" 2:3 photo. */
+/** A product or activity photo, or a plain panel of the same shape until it exists: the 4:5 crop, or the "full" 2:3 product photo. */
 export function ProductImage({ variant = "card", ...props }: PictureProps & { variant?: "card" | "full" }) {
   const full = variant === "full";
   return <Picture {...props} full={full} ratio={full ? styles.full! : styles.product!} />;
 }
 
-/** A 3:2 collection cover, or a plain panel of the same shape until it exists. */
+/** A 3:2 collection cover or detail photo, or a plain panel of the same shape until it exists. */
 export function CoverImage(props: PictureProps) {
   return <Picture {...props} ratio={styles.cover!} />;
 }

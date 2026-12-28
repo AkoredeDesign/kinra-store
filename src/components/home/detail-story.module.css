@@ -1,0 +1,116 @@
+/* overflow stays visible: clipping here would switch off the sticky stage. */
+.track {
+  margin-inline: var(--panel-inset);
+  border-radius: var(--radius-hero);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.stage {
+  display: grid;
+  gap: var(--space-6);
+  max-width: calc(var(--container-width) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding: var(--space-8) calc(var(--page-gutter) - var(--panel-inset) + var(--space-2));
+}
+
+.list {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.item {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.photo {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.name {
+  font-weight: 500;
+}
+
+.line {
+  display: none;
+}
+
+/* The same condition as PINNED in detail-story.tsx. */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .track {
+    height: 300svh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    grid-template-rows: 1fr repeat(5, auto) 1fr;
+    gap: 0 var(--space-8);
+    height: 100svh;
+    padding-block: calc(var(--header-top) + var(--header-height) + var(--space-4)) var(--space-5);
+  }
+
+  .title {
+    grid-row: 2;
+    /* Breaks after "Details,". */
+    max-width: 4.4em;
+    margin-bottom: var(--space-6);
+  }
+
+  .list,
+  .item {
+    display: contents;
+  }
+
+  /* All three lie on one another. Each later one covers those before it, so
+     the frame is never empty. */
+  .photo {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    justify-self: end;
+    width: min(100%, (100svh - 180px) * 1.5);
+    opacity: 0;
+    transform: scale(1.03);
+    transition:
+      opacity var(--motion-duration-base) var(--motion-ease-in-out),
+      transform var(--motion-duration-base) var(--motion-ease-out);
+  }
+
+  .item[data-shown="true"] .photo {
+    opacity: 1;
+    transform: none;
+  }
+
+  .caption {
+    grid-column: 1;
+    grid-row: calc(var(--index) + 3);
+    padding-block: var(--space-3);
+    color: var(--color-text-muted-inverse);
+    font-size: var(--text-lg);
+  }
+
+  .item[data-active="true"] .caption {
+    color: var(--color-text-inverse);
+  }
+
+  .line {
+    grid-column: 1;
+    grid-row: 6;
+    display: block;
+    height: 2px;
+    margin-top: var(--space-5);
+    background: var(--color-border-inverse);
+  }
+
+  .bar {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+}

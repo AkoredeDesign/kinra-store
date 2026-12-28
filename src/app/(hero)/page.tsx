@@ -1,21 +1,35 @@
 import type { Metadata } from "next";
+import { Hero } from "@/components/home/hero";
+import { Activities, Closing, Collections, Colours, Details, Featured, SampleReviews } from "@/components/home/sections";
+import styles from "@/components/home/sections.module.css";
+import { ScrollBand } from "@/components/motion/scroll-band";
+import { filterLabels } from "@/lib/filters";
+import { pageMetadata } from "@/lib/metadata";
 import { CONCEPT_NOTICE, SITE_NAME } from "@/lib/site";
-import styles from "./page.module.css";
 
-// Relative URLs resolve against metadataBase (src/lib/site-url.ts).
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  openGraph: { title: SITE_NAME, description: CONCEPT_NOTICE, siteName: SITE_NAME, url: "/", type: "website" },
+  ...pageMetadata({
+    title: SITE_NAME,
+    description: `Women's activewear in four quiet colours. ${CONCEPT_NOTICE}`,
+    path: "/",
+    image: { url: "/hero/desktop-1280.webp", width: 1280, height: 853, alt: "A woman in a black sports bra and leggings, in a bright cream room" },
+  }),
+  // Without the "| Kinra" of the other pages.
+  title: { absolute: SITE_NAME },
 };
 
-/** Placeholder until Phase 3: tests the display font and the glass header. */
 export default function HomePage() {
   return (
-    <section className={styles.panel} data-hero-panel data-surface="dark">
-      <h1 className="display-1">
-        Move <br />
-        beautifully.
-      </h1>
-    </section>
+    <div className={styles.page}>
+      <Hero />
+      <ScrollBand words={Object.values(filterLabels.activity)} />
+      <Collections />
+      <Activities />
+      <Featured />
+      <Details />
+      <Colours />
+      <SampleReviews />
+      <Closing />
+    </div>
   );
 }
