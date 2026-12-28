@@ -3,6 +3,9 @@
 // element (even if taller than the screen) instead of the viewport.
 // click: the accessible name of a button to press first.
 // hover: a selector to point at first.
+// with: a second selector, captured together with selector.
+// scrollTo: scroll to an element first, and past it by `past` screens.
+// clip: capture only this part of the viewport.
 // bag: true starts with the pieces in sampleBag.
 export const sizes = {
   phone: { width: 390, height: 844 },
@@ -33,6 +36,14 @@ export const shots = {
     { name: "bag-open", path: "/", size: "desktop", click: "Bag" },
     { name: "footer", path: "/", size: "desktop", selector: "footer" },
     { name: "footer", path: "/", size: "phone", selector: "footer" },
+  ],
+  "phase-3": [
+    { name: "home-top", path: "/", size: "desktop" },
+    { name: "home-top", path: "/", size: "phone" },
+    { name: "collections-activities", path: "/", size: "desktop", selector: "section[aria-labelledby=collections-title]", with: "section[aria-labelledby=activities-title]" },
+    { name: "detail-story", path: "/", size: "desktop", scrollTo: "section[aria-labelledby=details-title]", past: 1 },
+    { name: "mid-page", path: "/", size: "phone", scrollTo: "section[aria-labelledby=featured-title]", past: -0.15 },
+    { name: "header-glass-light", path: "/", size: "desktop", clip: { x: 0, y: 0, width: 1440, height: 130 } },
   ],
   "phase-2b": [
     { name: "product", path: "/products/mira", size: "desktop" },

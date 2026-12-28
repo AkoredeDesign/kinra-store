@@ -54,8 +54,26 @@ try {
       await page.locator(shot.selector).first().scrollIntoViewIfNeeded();
       await page.waitForTimeout(1200);
     }
+    if (shot.scrollTo) {
+      const top = await page.locator(shot.scrollTo).evaluate((node) => node.getBoundingClientRect().top + scrollY);
+      // Half a screen at a time, so that every reveal and lazy photo on the way starts.
+      for (let y = 0; y < top; y += size.height / 2) {
+        await page.evaluate((to) => scrollTo(0, to), y);
+        await page.waitForTimeout(100);
+      }
+      await page.evaluate((to) => scrollTo(0, to), top + shot.past * size.height);
+      await page.waitForTimeout(1500);
+    }
     const file = `${dir}/${shot.name}-${size.width}x${size.height}${step ? `-${step}` : ""}.png`;
-    await (shot.selector ? page.locator(shot.selector).first() : page).screenshot({ path: file });
+    if (shot.with) {
+      await page.locator(shot.with).scrollIntoViewIfNeeded();
+      await page.waitForTimeout(1500);
+      const [first, second] = [await page.locator(shot.selector).boundingBox(), await page.locator(shot.with).boundingBox()];
+      const scrolled = await page.evaluate(() => scrollY);
+      const clip = { x: 0, y: first.y + scrolled, width: size.width, height: second.y + second.height - first.y };
+      await page.screenshot({ path: file, fullPage: true, clip });
+    } else if (shot.selector) await page.locator(shot.selector).first().screenshot({ path: file });
+    else await page.screenshot({ path: file, clip: shot.clip });
     console.log(file);
     await page.close();
   }
