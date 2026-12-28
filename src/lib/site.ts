@@ -4,3 +4,6 @@ export const SITE_NAME = "Kinra";
 export const CONCEPT_NOTICE = "Concept store by Ecom Elevate. No real orders.";
 
 export const FREE_SHIPPING_NOTE = "Free shipping over $150.";
+
+/** docs/kinra-brief.md. The sums are in src/lib/bag-math.ts. */
+export const SHIPPING_POLICY = ["Free shipping over $150, otherwise $10.", "30-day returns.", "Free size exchange."];

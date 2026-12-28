@@ -37,4 +37,6 @@ export const motionLimits = {
   parallaxPx: 64,
   /** If the browser has not reported on an observed element by then, it is shown. */
   revealFailsafeMs: 3000,
+  /** How long the button says "Added" before the bag opens. */
+  addedLabelMs: 1500,
 } as const;

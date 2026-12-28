@@ -1,0 +1,66 @@
+.gallery {
+  position: relative;
+  min-width: 0;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--radius-card);
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: none;
+  overflow: hidden;
+  width: 100%;
+  border-radius: var(--radius-card);
+  scroll-snap-align: start;
+}
+
+.room {
+  aspect-ratio: 2 / 3;
+  background: var(--color-bg-alt);
+}
+
+.counter {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-glass-scrim);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--color-text-inverse);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .track {
+    display: grid;
+    gap: var(--space-4);
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .counter {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

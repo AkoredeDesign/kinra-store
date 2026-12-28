@@ -77,3 +77,11 @@ input {
     animation: none !important;
   }
 }
+
+/* The phone add-to-bag bar must not hide what the keyboard moves to
+   (src/components/product/buy-box.tsx). */
+@media (max-width: 767.98px) {
+  html:has([data-sticky-bar="shown"]) {
+    scroll-padding-bottom: 96px;
+  }
+}

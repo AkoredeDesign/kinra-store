@@ -1,0 +1,65 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--color-border);
+}
+
+.summary {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.average {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.listing {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.list {
+  width: 100%;
+}
+
+.list li {
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.list li:first-child {
+  padding-top: 0;
+}
+
+/* Focused only by script, after the button has gone. */
+.list li:focus {
+  outline: none;
+}
+
+.review {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 40rem;
+}
+
+.rating {
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-7);
+  }
+}

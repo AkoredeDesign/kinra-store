@@ -1,0 +1,19 @@
+.stars {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 90px;
+  height: 18px;
+  color: var(--color-text);
+}
+
+.filled {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+}
+
+.row {
+  display: block;
+  max-width: none;
+}
