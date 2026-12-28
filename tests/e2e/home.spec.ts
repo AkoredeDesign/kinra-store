@@ -82,7 +82,7 @@ function luminance([r, g, b]: number[]): number {
 }
 
 /**
- * The contrast of each text or icon with the darkest single pixel really drawn
+ * The contrast of each text or icon with the worst single pixel really drawn
  * behind it: the text is made transparent and its place photographed.
  */
 async function worstContrast(page: Page, targets: Locator): Promise<{ text: string; ratio: number }[]> {
@@ -110,10 +110,13 @@ async function worstContrast(page: Page, targets: Locator): Promise<{ text: stri
       .map(async ({ text, color, clip }) => {
         const area = { left: Math.floor(clip.x), top: Math.floor(clip.y), width: Math.ceil(clip.width), height: Math.ceil(clip.height) };
         const pixels = await sharp(shot).extract(area).removeAlpha().raw().toBuffer();
-        let darkest = 1;
-        for (let i = 0; i < pixels.length; i += 3) darkest = Math.min(darkest, luminance([pixels[i]!, pixels[i + 1]!, pixels[i + 2]!]));
         const ink = luminance(color.match(/\d+/g)!.map(Number));
-        return { text, ratio: (Math.max(ink, darkest) + 0.05) / (Math.min(ink, darkest) + 0.05) };
+        let ratio = 21;
+        for (let i = 0; i < pixels.length; i += 3) {
+          const behind = luminance([pixels[i]!, pixels[i + 1]!, pixels[i + 2]!]);
+          ratio = Math.min(ratio, (Math.max(ink, behind) + 0.05) / (Math.min(ink, behind) + 0.05));
+        }
+        return { text, ratio };
       }),
   );
 }
@@ -128,10 +131,10 @@ test("one h1, and the hero links", async ({ page }) => {
     // Beside the text on desktop, right below the panel on phones.
     const [panel, chips] = [await hero.boundingBox(), await hero.getByRole("list").boundingBox()];
     expect(chips!.y > panel!.y + panel!.height).toBe(size === phone);
-    await expect(hero.getByText("Seamless activewear in four quiet colours.")).toBeVisible();
+    await expect(hero.getByText("Activewear in four quiet colours.")).toBeVisible();
   }
   await openHome(page, { width: 320, height: 640 });
-  await expect(page.getByText("Seamless activewear in four quiet colours.")).toBeHidden();
+  await expect(page.getByText("Activewear in four quiet colours.")).toBeHidden();
 });
 
 test("the hero image is opaque from the start, preloaded, and the LCP", async ({ page }) => {
@@ -235,6 +238,49 @@ test("the detail story changes with the scroll on desktop, and stacks on phones"
   expect(boxes[1]!.y).toBeGreaterThan(boxes[0]!.y + boxes[0]!.height);
   expect(boxes[2]!.y).toBeGreaterThan(boxes[1]!.y + boxes[1]!.height);
   for (const photo of await photos.all()) await expect(photo).toHaveCSS("opacity", "1");
+});
+
+for (const size of [phone, desktop]) {
+  test(`the activity cards and detail captions are readable at ${size.width}`, async ({ page }) => {
+    await openHome(page, size);
+    await scrollThrough(page);
+    await page.waitForLoadState("networkidle");
+    const cards = main(page).getByRole("list", { name: "Activities", exact: true }).getByRole("link");
+    const captions = page.getByRole("region", { name: "Details, up close." }).locator("li > p");
+    const results = [];
+    for (const target of [...(await cards.all()), ...(await captions.all())]) {
+      await target.evaluate((node) => node.scrollIntoView({ block: "center" }));
+      const photo = target.locator("img");
+      if (await photo.count()) await expect.poll(() => photo.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
+      await page.waitForTimeout(500);
+      // On a card: the pill and the name.
+      results.push(...(await worstContrast(page, (await photo.count()) ? target.locator("span > span") : target)));
+    }
+    console.log(`${size.width}: ${results.map(({ text, ratio }) => `${text} ${ratio.toFixed(1)}`).join(" | ")}`);
+    expect(results).toHaveLength(9);
+    for (const { text, ratio } of results) expect(ratio, text).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
+test("the stage shows three different photos", async ({ page }) => {
+  await openHome(page);
+  const story = page.getByRole("region", { name: "Details, up close." });
+  const photos = story.locator("li > div");
+  const top = await story.evaluate((node) => node.getBoundingClientRect().top + scrollY);
+  const seen: Buffer[] = [];
+  for (const [index, screens] of [0, 1, 1.9].entries()) {
+    await page.evaluate((y) => scrollTo(0, y), top + screens * desktop.height);
+    await expect(story.locator("li").nth(index)).toHaveAttribute("data-active", "true");
+    await expect(photos.nth(index)).toHaveCSS("opacity", "1");
+    await expect.poll(() => photos.nth(index).locator("img").evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
+    const box = (await photos.nth(index).boundingBox())!;
+    seen.push(await sharp(await page.screenshot({ clip: box })).resize(60, 40, { fit: "fill" }).removeAlpha().raw().toBuffer());
+  }
+  for (const [a, b] of [[0, 1], [1, 2], [0, 2]] as const) {
+    const difference = seen[a]!.reduce((sum, value, i) => sum + Math.abs(value - seen[b]![i]!), 0) / seen[a]!.length;
+    console.log(`photo ${a + 1} and ${b + 1}: mean difference ${difference.toFixed(0)} of 255`);
+    expect(difference).toBeGreaterThan(15);
+  }
 });
 
 test("sample reviews and the closing band", async ({ page }) => {

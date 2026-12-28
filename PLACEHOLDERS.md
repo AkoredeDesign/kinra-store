@@ -4,7 +4,6 @@ What is not final yet.
 
 | What | Where | Replaced in |
 | --- | --- | --- |
-| Activity photos (`activities/run`, `studio`, `train`) and detail photos (`details/waistband`, `seam`, `rib-knit`): plain panels on the home page | `image-source/` | when the photos arrive |
 | Links to pages that do not exist yet, not prefetched | `src/lib/navigation.ts` | Phase 5 |
 | Sample reviews, availability and size guide measurements | `src/data/` | stay sample data |
 | Checkout button in the bag drawer, disabled | `src/components/bag/bag-drawer.tsx` | Phase 4 |
