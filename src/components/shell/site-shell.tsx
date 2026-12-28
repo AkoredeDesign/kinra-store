@@ -4,9 +4,9 @@ import { Header, type HeaderTone } from "./header";
 import styles from "./site-shell.module.css";
 
 /**
- * Header, main and footer. "dark" is for pages that open with a dark panel
- * marked data-hero-panel, which the header floats over; "light" is for the rest
- * and keeps the content clear of the header.
+ * Header, main and footer. "dark" and "glass-light" are for pages that open
+ * with a panel marked data-hero-panel, which the header floats over; "light" is
+ * for the rest and keeps the content clear of the header.
  */
 export function SiteShell({ tone, children }: { tone: HeaderTone; children: ReactNode }) {
   return (

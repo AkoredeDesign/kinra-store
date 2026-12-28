@@ -38,6 +38,10 @@
   --color-glass-scrim: rgb(10 10 10 / 0.6);
   --color-glass-border: rgb(255 255 255 / 0.24);
   --glass-blur: 16px;
+  /* The light glass, for bright photographs. It keeps black text at AA, even
+     over a pure black photo. */
+  --color-glass-light-scrim: rgb(246 244 240 / 0.6);
+  --color-glass-light-border: rgb(10 10 10 / 0.14);
 
   /* Behind the bag drawer and the search overlay. */
   --color-scrim: rgb(10 10 10 / 0.5);
@@ -129,6 +133,7 @@
   --motion-duration-hero: 1400ms;
   --motion-stagger-min: 80ms;
   --motion-stagger-max: 100ms;
+  --motion-entrance-failsafe: 3000ms;
   --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }

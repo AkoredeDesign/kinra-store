@@ -1,6 +1,6 @@
 import { SiteShell } from "@/components/shell/site-shell";
 
-/** Pages that open with a dark panel under the glass header. */
+/** Pages that open with a bright photo under the light glass header. */
 export default function HeroLayout({ children }: LayoutProps<"/">) {
-  return <SiteShell tone="dark">{children}</SiteShell>;
+  return <SiteShell tone="glass-light">{children}</SiteShell>;
 }

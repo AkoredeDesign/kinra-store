@@ -10,7 +10,8 @@ import styles from "./header.module.css";
 import { MobileMenu } from "./mobile-menu";
 import { SearchOverlay } from "./search-overlay";
 
-export type HeaderTone = "dark" | "light";
+/** "dark" and "glass-light" are glass over a dark or a bright first panel; "light" is always solid. */
+export type HeaderTone = "dark" | "glass-light" | "light";
 
 /** True once the [data-hero-panel] has scrolled up past the header. */
 function usePastPanel(tone: HeaderTone) {
@@ -18,7 +19,7 @@ function usePastPanel(tone: HeaderTone) {
   const [past, setPast] = useState(false);
   useEffect(() => {
     const panel = document.querySelector("[data-hero-panel]");
-    if (tone !== "dark" || !ref.current || !panel) return;
+    if (tone === "light" || !ref.current || !panel) return;
     const bottom = Math.round(ref.current.getBoundingClientRect().bottom);
     const observer = new IntersectionObserver((entries) => setPast(!entries.at(-1)?.isIntersecting), {
       rootMargin: `-${bottom}px 0px 0px 0px`,
@@ -44,7 +45,7 @@ export function Header({ tone }: { tone: HeaderTone }) {
 
   return (
     <>
-      <header ref={ref} className={styles.pill} data-solid={solid} data-surface={solid ? undefined : "dark"}>
+      <header ref={ref} className={styles.pill} data-tone={tone} data-solid={solid} data-surface={tone === "dark" && !solid ? "dark" : undefined}>
         <Link href="/" className={`wordmark-nav ${styles.home}`} aria-label="Kinra, home">
           KINRA
         </Link>

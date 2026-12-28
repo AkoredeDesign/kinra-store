@@ -42,6 +42,12 @@
   transition: opacity var(--motion-duration-ui) var(--motion-ease-out);
 }
 
+.pill[data-tone="glass-light"]::before {
+  border-color: var(--color-glass-light-border);
+  background: var(--color-glass-light-scrim);
+}
+
+.pill[data-tone="glass-light"],
 .pill[data-solid="true"] {
   color: var(--color-text);
 }

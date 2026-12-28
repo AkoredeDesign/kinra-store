@@ -87,6 +87,9 @@ for (const [fg, bg] of PAIRS) report(`${fg} on ${bg}`, contrast(parse(resolve(fg
 // Worst case for glass: the scrim over a pure white photo.
 const glass = over(parse(resolve("--color-glass-scrim")), parse(resolve("--palette-white")));
 report("--color-text-inverse on --color-glass-scrim over white", contrast(parse(resolve("--color-text-inverse")), glass));
+// And for the light glass: over a pure black photo.
+const lightGlass = over(parse(resolve("--color-glass-light-scrim")), parse(resolve("--palette-black")));
+report("--color-text on --color-glass-light-scrim over black", contrast(parse(resolve("--color-text")), lightGlass));
 
 if (problems.length) {
   console.error(`\ncheck:tokens found ${problems.length} problem(s):\n  ${problems.join("\n  ")}`);
