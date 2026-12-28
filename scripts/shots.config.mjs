@@ -45,6 +45,11 @@ export const shots = {
     { name: "mid-page", path: "/", size: "phone", scrollTo: "section[aria-labelledby=featured-title]", past: -0.15 },
     { name: "header-glass-light", path: "/", size: "desktop", clip: { x: 0, y: 0, width: 1440, height: 130 } },
   ],
+  "phase-3b": [
+    { name: "activities", path: "/", size: "desktop", selector: "section[aria-labelledby=activities-title]" },
+    { name: "detail-story", path: "/", size: "desktop", scrollTo: "section[aria-labelledby=details-title]", past: 1 },
+    { name: "activities", path: "/", size: "phone", selector: "section[aria-labelledby=activities-title]", scrollTo: "section[aria-labelledby=activities-title]", past: 0 },
+  ],
   "phase-2b": [
     { name: "product", path: "/products/mira", size: "desktop" },
     { name: "product", path: "/products/mira", size: "phone" },
