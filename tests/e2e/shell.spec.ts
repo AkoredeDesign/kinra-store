@@ -52,6 +52,7 @@ test("header links", async ({ page }) => {
 test("the header turns solid after the first panel, without moving", async ({ page }) => {
   await openPage(page, desktop);
   const header = page.getByRole("banner");
+  await expect(header).toHaveAttribute("data-tone", "glass-light");
   await expect(header).toHaveAttribute("data-solid", "false");
   const before = await header.boundingBox();
   await page.evaluate(() => window.scrollTo(0, window.innerHeight));
