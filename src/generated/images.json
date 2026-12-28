@@ -1,4 +1,37 @@
 {
+  "activities/run": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "color": "#bfb9b6",
+    "hash": "6859c8627f60adab"
+  },
+  "activities/studio": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "color": "#d4c1b1",
+    "hash": "435e4dc41542c582"
+  },
+  "activities/train": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "color": "#9b948f",
+    "hash": "a920ef2912017582"
+  },
   "collections/layers": {
     "width": 1536,
     "height": 1024,
@@ -42,6 +75,39 @@
     ],
     "color": "#a69283",
     "hash": "230289390f549c9d"
+  },
+  "details/rib-knit": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      768,
+      1280,
+      1536
+    ],
+    "color": "#ddd4c9",
+    "hash": "ab9f9c6c3dba4f9c"
+  },
+  "details/seam": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      768,
+      1280,
+      1536
+    ],
+    "color": "#767371",
+    "hash": "5e675c1650623f6a"
+  },
+  "details/waistband": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      768,
+      1280,
+      1536
+    ],
+    "color": "#887d76",
+    "hash": "bf47ad55e010b8ef"
   },
   "hero/desktop": {
     "width": 1536,
