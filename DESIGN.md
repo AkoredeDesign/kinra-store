@@ -27,7 +27,7 @@ Semantic tokens are written `--color-<name>`.
 
 - Champagne is never text on white or soft white. Use it for fills, lines, icons, and large text on black only.
 - Text on a champagne fill is black (`--color-on-accent`).
-- Light sections, with a dark hero and footer. No dark mode and no toggle.
+- Light sections, with a bright hero, one black section (the detail story) and a black footer. No dark mode and no toggle.
 - On dark sections the focus ring uses `--color-focus-inverse`.
 - `border` and `border-inverse` are decorative hairlines. They are too faint to be the only sign of a control's edge: inputs use `control` and `control-inverse`.
 - `scrim` goes behind the bag drawer and the search overlay.
@@ -37,8 +37,9 @@ Semantic tokens are written `--color-<name>`.
 ## Glass
 
 - Only over photographs. Everywhere else, buttons are solid or outlined.
-- Always the dark scrim `--color-glass-scrim` behind the text, with `--glass-blur` and `--color-glass-border`. The scrim alone keeps white text at AA over a pure white photo, so text stays readable without blur support.
-- Text on glass is `--color-text-inverse`. Muted or champagne text on glass is not covered by the check.
+- Dark glass: the scrim `--color-glass-scrim` behind the text, with `--glass-blur` and `--color-glass-border`. The scrim alone keeps white text at AA over a pure white photo, so text stays readable without blur support.
+- Light glass, only over the bright hero: `--color-glass-light-scrim` and `--color-glass-light-border`, with `--color-text`. The scrim alone keeps black text at AA over a pure black photo.
+- Text on dark glass is `--color-text-inverse`. Muted or champagne text on glass is not covered by the check.
 
 ## Shape and space
 
@@ -62,13 +63,15 @@ Semantic tokens are written `--color-<name>`.
 
 ## Shell
 
-- **Header**: a fixed pill, at most 1100 px wide, inside the hero panel. `SiteShell tone="dark"` starts as glass and turns solid soft white once the element marked `data-hero-panel` has scrolled past; `tone="light"` is always solid. Below 900 px the links move into a full-screen black menu.
+- **Header**: a fixed pill, at most 1100 px wide, inside the hero panel. `SiteShell tone="glass-light"` (home) and `tone="dark"` start as glass and turn solid soft white once the element marked `data-hero-panel` has scrolled past; `tone="light"` is always solid. Below 900 px the links move into a full-screen black menu.
 - **Overlays** (menu, search, bag): a modal `<dialog>` (`src/components/ui/overlay.tsx`). Esc, the close button or the scrim closes it, focus returns to the button that opened it, and scrolling is locked while the scrollbar keeps its room.
 - **Bag drawer**: from the right, 440 px, full width on phones. The title and the summary stay, the lines scroll between them.
 - **Sheets**: from the bottom edge, `.sheet` in `src/components/ui/overlay.module.css` (filters, quick-add, the size guide on phones).
 - **Product page**: whole 2:3 photos (`ProductImage variant="full"`) in two columns from 1024 px, one from 768 px, a swipe row below; the info column is sticky from 768 px. Below 768 px a bar with "Add to bag" shows while the main button and the footer are off screen.
 - **Quick-add**: a sibling of the card's link, never inside it. Glass over a soft gradient scrim: a button on hover or focus with a mouse, a round "+" on touch.
 - **Collection banner**: `--banner-inset` (28 px, 16 on phones) from the page edges, with `--color-glass-scrim` at full strength behind the text.
-- **Hero panel**: `--panel-inset` from the page edges, `--radius-hero` (28 px).
+- **Hero panel**: `--panel-inset` from the page edges, `--radius-hero` (28 px), one screen high and at least 560 px. Wide: the desktop photo from its top right, text in the left 45%. Phones and upright tablets: the phone photo from its top, text on the floor below her feet, chips under the panel.
+- **Photo tile** (`src/components/home/photo-tile.tsx`): a photo that is a link, name in `display-3` over a dark scrim that is at full strength behind all of the text.
+- **Detail story**: from 1024 px a sticky stage in a track of three screens; below that, and under reduced motion, photos with captions.
 - **Footer**: black with rounded top corners: newsletter (nothing sent or stored), three link columns, concept notice, Ecom Elevate links, giant wordmark.
 - **Buttons**: `Button` and `ButtonLink`, solid or outline, `inverse` on black.

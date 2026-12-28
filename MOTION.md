@@ -14,6 +14,7 @@ The same names and values in `src/styles/tokens.css` (CSS) and `src/lib/motion.t
 | `--motion-duration-slow` | 1000 ms | Large image reveals, headings |
 | `--motion-duration-hero` | 1400 ms | Hero settle |
 | `--motion-stagger-min`, `--motion-stagger-max` | 80 to 100 ms | Between siblings, lines or words |
+| `--motion-entrance-failsafe` | 3000 ms | Not a movement: a heading still waiting for the fonts by then is shown |
 | `--motion-ease-out` | cubic-bezier(0.16, 1, 0.3, 1) | Entrances, feedback |
 | `--motion-ease-in-out` | cubic-bezier(0.65, 0, 0.35, 1) | Moves between two resting states |
 
@@ -44,7 +45,11 @@ In `src/components/motion`, shown on `/dev/motion` (development only). All keep 
 | `ScrollBand` | Slides a row of large words from right to left while the page scrolls. The words wrap instead under reduced motion or without JavaScript. | GSAP |
 | `Parallax` | Drifts an image inside its frame: 24 px in all on phones (under 768 px), 64 px above. | GSAP |
 
-- `Reveal` and `SplitHeading` hide only what is still below the screen, so nothing on screen flashes out and back. They therefore do nothing on content visible at load: the hero needs its own entrance (Phase 3).
+- `Reveal` and `SplitHeading` hide only what is still below the screen, so nothing on screen flashes out and back. They therefore do nothing on content visible at load.
+- `SplitHeading entrance` is for the hero headline: out of sight from the first paint, it rises once the fonts are ready. Its failsafe is a CSS animation, so it works even if no script arrives.
+- `Parallax atTop={media query}` is for the hero photo: it starts uncropped where it is, and falls behind as the page scrolls. Not on phones.
+- The hero photo settles from 1.06 to 1 in CSS, from its top edge.
+- The detail story: `scrollProgress` in `src/lib/scroll-scene.ts` says which photo is active; CSS sticky holds the stage and CSS transitions fade each photo in over the last.
 - Failsafe: the browser reports on an observed element at once. If it has not within 3 s, the hidden state is removed. Nothing else is timed.
 - GSAP only for scroll-linked movement, which CSS cannot yet do in every browser. ScrollTrigger is registered in `src/lib/scroll-scene.ts`, whose `scrollLinked` returns its own cleanup. Import GSAP from nowhere else.
 - Overlays open and close with CSS (`@starting-style`) in `--motion-duration-ui`. Older browsers show them without the movement.
