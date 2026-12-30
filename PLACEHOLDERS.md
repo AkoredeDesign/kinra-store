@@ -10,7 +10,7 @@ What is not final yet.
 | `/cart` always says the bag is empty; nothing links to it | `src/app/(plain)/cart/page.tsx` | Phase 4 |
 | Empty favourites page | `src/app/(plain)/favourites/page.tsx` | Phase 4 |
 | Search overlay that does not search | `src/components/shell/search-overlay.tsx` | Phase 4 |
-| Default Next.js 404 page | none yet | Phase 5 |
+| Plain 404 page: a heading, a line and a button | `src/app/not-found.tsx` | Phase 5 |
 | Favicon and share card (none) | `src/app/` | Phase 7 |
 
 A missing photo shows a plain panel at the exact ratio in `docs/image-spec.md`. `npm run images:prepare` lists what is missing.

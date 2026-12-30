@@ -36,9 +36,10 @@ Semantic tokens are written `--color-<name>`.
 
 ## Glass
 
-- Only over photographs. Everywhere else, buttons are solid or outlined.
+- Only over photographs. Everywhere else, buttons are `light`, `dark` or `solid`.
 - Dark glass: the scrim `--color-glass-scrim` behind the text, with `--glass-blur` and `--color-glass-border`. The scrim alone keeps white text at AA over a pure white photo, so text stays readable without blur support.
 - Light glass, only over the bright hero: `--color-glass-light-scrim` and `--color-glass-light-border`, with `--color-text`. The scrim alone keeps black text at AA over a pure black photo.
+- Glass buttons: a 12% white fill (`--color-glass-fill`) with a 40% white border, only over `--color-glass-scrim-strong`: the fill lightens the scrim, and the stronger one keeps white text at AA over a pure white photo.
 - Text on dark glass is `--color-text-inverse`. Muted or champagne text on glass is not covered by the check.
 
 ## Shape and space
@@ -67,11 +68,30 @@ Semantic tokens are written `--color-<name>`.
 - **Overlays** (menu, search, bag): a modal `<dialog>` (`src/components/ui/overlay.tsx`). Esc, the close button or the scrim closes it, focus returns to the button that opened it, and scrolling is locked while the scrollbar keeps its room.
 - **Bag drawer**: from the right, 440 px, full width on phones. The title and the summary stay, the lines scroll between them.
 - **Sheets**: from the bottom edge, `.sheet` in `src/components/ui/overlay.module.css` (filters, quick-add, the size guide on phones).
-- **Product page**: whole 2:3 photos (`ProductImage variant="full"`) in two columns from 1024 px, one from 768 px, a swipe row below; the info column is sticky from 768 px. Below 768 px a bar with "Add to bag" shows while the main button and the footer are off screen.
-- **Quick-add**: a sibling of the card's link, never inside it. Glass over a soft gradient scrim: a button on hover or focus with a mouse, a round "+" on touch.
+- **Product page**: the gallery on the left and the info column on the right from 768 px, both sticky; stacked below. Below 768 px a bar with "Add to bag" shows while the main button and the footer are off screen and the photos have left the lower two thirds of the screen, so it never covers the thumbnails.
+- **Product gallery** (`src/components/product/gallery-stage.tsx`): one stage, 28 px radius, with the whole 2:3 photo. From 768 px it is as tall as the screen less 120 px, and its width follows. The views are thumbnails (64 px, 2:3, 14 px radius) on a soft scrim at the bottom; the chosen one has a 2 px white border and is 10% larger. One thin segment per view across the top, the active one filled. Swipe, thumbnails and the arrow keys all move it. A new colour starts at its first view.
+- **Quick-add**: a sibling of the card's link, never inside it. A round 44 px glass button with a bag, bottom right, on a soft corner of scrim. With a mouse the sizes open above it; on touch, in a sheet.
+- **The Edit** (home, after the scroll band; never "best sellers", which is a sales claim): "The Edit" in `display-2` and a "Shop all" button, one line of text with the round previous (grey) and next (champagne) buttons, then six cards. The card at the left edge is at full size, the next at 86%, the rest at 72%, bottoms aligned: four fill the row from 1200 px, three from 1024 px, two from 600 px; on phones one and part of the next, by swipe. Each is a 4:5 photo, 28 px radius, with a dark glass panel for name, price and the bag button.
+- **Scroll band**: black, the full width of the page, the activities in white capitals with "/" between them.
 - **Collection banner**: `--banner-inset` (28 px, 16 on phones) from the page edges, with `--color-glass-scrim` at full strength behind the text.
 - **Hero panel**: `--panel-inset` from the page edges, `--radius-hero` (28 px), one screen high and at least 560 px. Wide: the desktop photo from its top right, text in the left 45%. Phones and upright tablets: the phone photo from its top, text on the floor below her feet, chips under the panel.
 - **Photo tile** (`src/components/home/photo-tile.tsx`): a photo that is a link, name in `display-3` over a dark scrim that is at full strength behind all of the text.
 - **Detail story**: from 1024 px a sticky stage in a track of three screens; below that, and under reduced motion, photos with captions.
 - **Footer**: black with rounded top corners: newsletter (nothing sent or stored), three link columns, concept notice, Ecom Elevate links, giant wordmark.
-- **Buttons**: `Button` and `ButtonLink`, solid or outline, `inverse` on black.
+
+## Button
+
+`src/components/ui/Button.tsx`, for every link or button that looks like a button: a pill with a thin border, a small label in capitals, and a round icon at the right.
+
+| Variant | Where | Look |
+| --- | --- | --- |
+| `light` (default) | White and cream | Ink border and label, ink circle, soft-white arrow |
+| `dark` | Black | White border, label and circle, ink arrow |
+| `glass` | Only over a photo with `--color-glass-scrim-strong` | 12% white fill, blur, 40% white border, white label and circle, ink arrow |
+| `solid` | The main action | Ink pill, white label and circle, ink icon |
+
+- Label: DM Sans 500, 13 px, 0.08em tracking. 52 px high, 8 px around the circle, 24 px before the label; the circle is 36 px. Below 380 px: 48 px high with a 30 px circle, so that two fit side by side.
+- `icon="bag"` for Add to bag. `href` makes it a link. `disabled` uses `aria-disabled`, at 40% opacity.
+- Hover, over 450 ms: the arrow leaves to the top right as another enters from the bottom left, the circle grows to 1.06, the border darkens. No slide under reduced motion.
+- `ButtonFace` is the look alone, for inside a tile that is itself a link.
+- Not buttons: size and colour chips, filter chips with the popover and "Filters" triggers, activity chips, quantity steppers, header and close icons, carousel arrows, and text links ("Size guide", "Remove", "Clear all").

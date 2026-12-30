@@ -1,6 +1,6 @@
 # Kinra: motion
 
-Slow where it is decoration, quick where the user acts.
+Slow, steady and smooth. Every movement is long enough to be seen, and starts gently.
 
 ## Tokens
 
@@ -8,50 +8,57 @@ The same names and values in `src/styles/tokens.css` (CSS) and `src/lib/motion.t
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--motion-duration-ui` | 200 ms | Anything the user acts on: size select, add to bag, bag open |
-| `--motion-duration-hover` | 300 ms | The second photo on a product card, on hover |
-| `--motion-duration-base` | 700 ms | Reveals |
-| `--motion-duration-slow` | 1000 ms | Large image reveals, headings |
-| `--motion-duration-hero` | 1400 ms | Hero settle |
-| `--motion-stagger-min`, `--motion-stagger-max` | 80 to 100 ms | Between siblings, lines or words |
-| `--motion-entrance-failsafe` | 3000 ms | Not a movement: a heading still waiting for the fonts by then is shown |
-| `--motion-ease-out` | cubic-bezier(0.16, 1, 0.3, 1) | Entrances, feedback |
-| `--motion-ease-in-out` | cubic-bezier(0.65, 0, 0.35, 1) | Moves between two resting states |
+| `--motion-duration-ui` | 450 ms | Buttons, chips, the hovers of controls |
+| `--motion-duration-panel` | 600 ms | Drawer, sheets, dialogs, menu, accordions |
+| `--motion-duration-step` | 800 ms | The cards of The Edit changing size |
+| `--motion-duration-slide` | 900 ms | One card along in The Edit, the gallery's crossfade, the second photo of a card |
+| `--motion-duration-story` | 1200 ms | The detail story's crossfade |
+| `--motion-duration-reveal` | 1400 ms | Reveals |
+| `--motion-duration-zoom` | 1400 ms | A photo growing under the pointer |
+| `--motion-duration-heading` | 1600 ms | Each line of a heading |
+| `--motion-duration-image` | 1800 ms | Photos opening from their mask |
+| `--motion-duration-hero` | 2400 ms | The hero photo and the collection banner settling |
+| `--motion-stagger` | 140 ms | Between siblings and lines |
+| `--motion-entrance-failsafe` | 6000 ms | Not a movement: whatever still waits to enter by then is shown |
+| `--motion-ease` | cubic-bezier(0.33, 0, 0.2, 1) | Everything |
+
+In `motionLimits` (script only): parallax 8% of the frame's height, scroll band scrub 1 s, Lenis lerp 0.08, 150 ms before the first screen enters, "Added" for 1.5 s.
 
 ## Rules
 
-1. Decoration is slow (700 to 1400 ms). Where the user acts, about 200 ms.
-2. Animate transform and opacity only. Two exceptions: accordion height and SVG stroke draw.
-3. Every reveal plays once, the first time the element enters the screen.
-4. The hero image is never faded in from opacity 0: it is the LCP. It may scale or slide.
-5. Nothing loops: no endless CSS or JavaScript animation, no marquee loop. A band of text may slide only while the user scrolls. So no pause control is needed.
-6. A timed failsafe may only undo hidden states (opacity, transform, visibility), never change layout. On Halden, one that switched layout on a slow network caused a 0.8 layout shift.
+1. Decoration takes 1400 to 2400 ms, panels 600 ms, controls 450 ms. One easing for all.
+2. Animate transform, scale, opacity and clip-path only. Exceptions: accordion height, the width of the glass panel in The Edit (its text never moves) and SVG stroke draw.
+3. Every reveal plays once: on the first screen 150 ms after the fonts are ready, further down when the top of the element passes 88% of the screen.
+4. The LCP photo is never faded or masked: the hero, the collection banner, the first photo of the product gallery. It may settle from a slightly larger scale.
+5. Nothing loops: no endless CSS or JavaScript animation, no marquee loop, no autoplay. A band of text may slide only while the user scrolls. So no pause control is needed.
+6. A timed failsafe may only undo hidden states (opacity, transform, mask), never change layout. On Halden, one that switched layout on a slow network caused a 0.8 layout shift.
 7. Reduced motion: everything is shown, with no movement.
-8. No JavaScript: all content is visible. Hidden starting states are added by script only.
-9. Phones: parallax is capped at 24 px (`motionLimits.phoneParallaxMaxPx`), and there is no pointer tilt.
-10. Native scrolling only. No smooth-scroll library.
-11. GSAP ScrollTrigger for scroll scenes. Pinned stories use CSS sticky, not GSAP pin.
-12. Headings are split into words or lines only after the fonts have loaded, so no line break moves.
-13. Reserve space for everything that moves, so layout shift stays at 0.
+8. No JavaScript: all content is visible. CSS hides starting states only under `(scripting: enabled)`.
+9. Parallax and smooth scrolling only with a mouse or trackpad; parallax only from 1024 px.
+10. GSAP ScrollTrigger for scroll scenes. Pinned stories use CSS sticky, not GSAP pin.
+11. Headings are split into lines only after the fonts have loaded, and only while they move, so no line break moves.
+12. Reserve space for everything that moves, so layout shift stays at 0.
 
 ## Helpers
 
-In `src/components/motion`, shown on `/dev/motion` (development only). All keep to rules 2, 3, 5, 7 and 8, and hold the layout still.
+In `src/components/motion`, shown on `/dev/motion` (development only).
 
 | Helper | What it does | Made with |
 | --- | --- | --- |
-| `Reveal` | Fades and lifts its content in once, over the base duration. `index` staggers siblings. | CSS transition |
-| `SplitHeading` | Raises a heading line by line from behind a mask, once. Goes back to plain text when done, or when the width changes. | CSS transition |
-| `ScrollBand` | Slides a row of large words from right to left while the page scrolls. The words wrap instead under reduced motion or without JavaScript. | GSAP |
-| `Parallax` | Drifts an image inside its frame: 24 px in all on phones (under 768 px), 64 px above. | GSAP |
+| `Reveal` | Fades its content in and lifts it 48 px, once. `index` staggers siblings; `group` lets the children enter in turn. Anything inside marked `data-reveal-image` also opens from a soft mask (28 px radius) while its photo settles from 1.12. | CSS |
+| `SplitHeading` | Raises a heading line by line from behind a mask, once, then goes back to plain text. | CSS |
+| `ScrollBand` | A black band with a row of large words that slides from right to left while the page scrolls. The words wrap instead under reduced motion or without JavaScript. | GSAP |
+| `Parallax` | Drifts a photo inside its frame. `atTop` for the hero: it starts uncropped where it is and falls behind. `data-parallax-scene` on a section makes the section set the pace (the pinned detail story). | GSAP |
+| `SmoothScroll` | Smooths the wheel. | Lenis |
 
-- `Reveal` and `SplitHeading` hide only what is still below the screen, so nothing on screen flashes out and back. They therefore do nothing on content visible at load.
-- `SplitHeading entrance` is for the hero headline: out of sight from the first paint, it rises once the fonts are ready. Its failsafe is a CSS animation, so it works even if no script arrives.
-- `Parallax atTop={media query}` is for the hero photo: it starts uncropped where it is, and falls behind as the page scrolls. Not on phones.
-- The hero photo settles from 1.06 to 1 in CSS, from its top edge.
-- The detail story: `scrollProgress` in `src/lib/scroll-scene.ts` says which photo is active; CSS sticky holds the stage and CSS transitions fade each photo in over the last.
-- Failsafe: the browser reports on an observed element at once. If it has not within 3 s, the hidden state is removed. Nothing else is timed.
-- GSAP only for scroll-linked movement, which CSS cannot yet do in every browser. ScrollTrigger is registered in `src/lib/scroll-scene.ts`, whose `scrollLinked` returns its own cleanup. Import GSAP from nowhere else.
-- Overlays open and close with CSS (`@starting-style`) in `--motion-duration-ui`. Older browsers show them without the movement.
+- **States**: `data-reveal` is `wait` in the server's HTML, so nothing flashes; `hidden` once the script has taken over; `shown` while it plays; `done` after, with no styles left. In `wait` the failsafe is a CSS animation, so it works even if no script arrives. In `hidden` it is a timer for a browser that never reports on the element (`src/lib/in-view.ts`).
+- **The Edit**: every place in the row is as large as the active card, so its height and scroll positions never change. The cards step down inside their places with transforms (100%, 86%, 72%). The buttons move the row with a script tween (`src/lib/tween.ts`) and switch snapping off while it runs.
+- **Product gallery**: a native row that snaps. A thumbnail jumps along it, and the old photo is held on top and fades away, so the stage is never empty.
+- **Detail story**: `scrollProgress` in `src/lib/scroll-scene.ts` says which photo is active; CSS sticky holds the stage and CSS transitions fade each photo in over the last.
+- **Lenis** (`src/lib/smooth-scroll.ts`): fetched only where it runs. It moves the real scroll position, and its frame loop stops when nothing scrolls. An open overlay holds it. A key, a press or the back button ends a glide, so the keyboard, anchors and focus are never fought. Sideways swipes are left to the browser.
+- GSAP only for scroll-linked movement, which CSS cannot yet do in every browser. Import it only through `src/lib/scroll-scene.ts`.
+- Overlays open and close with CSS (`@starting-style`). Older browsers show them without the movement; so do accordions without `interpolate-size`.
 
 Known from Halden: GSAP ScrollTrigger 3.15.1 keeps an empty animation-frame loop and a 250 ms scroll check while it is enabled. They move nothing, so they do not break rule 5, but a "nothing loops" test must allow for them.
+
+Tests run with motion off, except `tests/e2e/motion.spec.ts` and the few in `home.spec.ts` that say "with motion".
