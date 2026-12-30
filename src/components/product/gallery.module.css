@@ -1,66 +1,111 @@
-.gallery {
+/* One stage with a whole 2:3 photo. Its width comes from the box it is in
+   (.gallery in product-page.module.css), so its room is known from the start. */
+.stage {
   position: relative;
-  min-width: 0;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-hero);
+  background: var(--color-bg-alt);
 }
 
 .track {
-  position: relative;
   display: flex;
-  gap: var(--space-2);
+  height: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  border-radius: var(--radius-card);
 }
 
 .track::-webkit-scrollbar {
   display: none;
 }
 
+/* The stage would cut a ring around the track. */
+.track:focus-visible {
+  outline: none;
+}
+
+.frame:has(.track:focus-visible) .stage {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
 .slide {
   flex: none;
-  overflow: hidden;
   width: 100%;
-  border-radius: var(--radius-card);
   scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
-.room {
-  aspect-ratio: 2 / 3;
-  background: var(--color-bg-alt);
+.photo {
+  position: relative;
 }
 
-.counter {
+.segments {
   position: absolute;
-  right: var(--space-3);
-  bottom: var(--space-3);
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--color-glass-border);
+  inset: 0 0 auto;
+  display: flex;
+  gap: 6px;
+  padding: var(--space-4) var(--space-5) var(--space-6);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-glass-scrim) 70%, transparent), transparent);
+  pointer-events: none;
+}
+
+.segment {
+  flex: 1;
+  height: 2px;
   border-radius: var(--radius-pill);
-  background: var(--color-glass-scrim);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
-  color: var(--color-text-inverse);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--color-text-inverse) 35%, transparent);
 }
 
-@media (min-width: 768px) {
-  .track {
-    display: grid;
-    gap: var(--space-4);
-    overflow: visible;
-    border-radius: 0;
-  }
-
-  .counter {
-    display: none;
-  }
+.segment::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-text-inverse);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--motion-duration-ui) var(--motion-ease);
 }
 
-@media (min-width: 1024px) {
-  .track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.segment[data-active="true"]::after {
+  transform: none;
+}
+
+.thumbs {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--space-8) var(--space-4) var(--space-4);
+  background: linear-gradient(to top, var(--color-glass-scrim), transparent);
+  pointer-events: none;
+}
+
+.thumb {
+  flex: 0 1 64px;
+  overflow: hidden;
+  min-width: 0;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  box-shadow: 0 0 0 1px var(--color-glass-fill-border);
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 50% 100%;
+  transition:
+    transform var(--motion-duration-ui) var(--motion-ease),
+    box-shadow var(--motion-duration-ui) var(--motion-ease);
+}
+
+.thumb[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--color-text-inverse);
+  transform: scale(1.1);
 }

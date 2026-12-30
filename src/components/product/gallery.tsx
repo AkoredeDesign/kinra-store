@@ -2,43 +2,29 @@ import { productImageKey, viewsOf } from "@/data/products";
 import type { Colourway, Product, View } from "@/data/types";
 import { filterLabels } from "@/lib/filters";
 import styles from "./gallery.module.css";
-import { GalleryTrack } from "./gallery-track";
+import { GalleryStage } from "./gallery-stage";
 import { ProductImage } from "./picture";
 
-/** Two columns beside the 400px info column, one beside the 300px one, the whole width on phones. */
-const SIZES = "(min-width: 1456px) 448px, (min-width: 1024px) 28vw, (min-width: 768px) 55vw, 92vw";
+/** As wide as .gallery in product-page.module.css. */
+const SIZES = "(min-width: 1024px) calc(66.7vh - 80px), (min-width: 768px) 55vw, 92vw";
 const viewNames: Record<View, string> = { front: "front view", back: "back view", side: "side view", detail: "close-up" };
 
-/** A two-column grid of whole photos on a desktop; on a phone, a row to swipe through. */
+/** One large photo of the chosen colourway, with its other views as thumbnails on it. */
 export function Gallery({ product, colourway: { colour } }: { product: Product; colourway: Colourway }) {
   const label = `${product.name} in ${filterLabels.colour[colour]}`;
-  const views = viewsOf(product, colour);
-  return (
-    // A new colourway starts again at its first photo.
-    <GalleryTrack key={colour} label={`Photos of ${label}`} count={views.length}>
-      {views.map((view, i) => (
-        <li key={view} className={styles.slide}>
-          <ProductImage
-            variant="full"
-            image={productImageKey(product.slug, colour, view)}
-            alt={`${label}, ${viewNames[view]}`}
-            sizes={SIZES}
-            priority={i === 0}
-          />
-        </li>
-      ))}
-    </GalleryTrack>
-  );
+  const views = viewsOf(product, colour).map((view, i) => {
+    const image = productImageKey(product.slug, colour, view);
+    return {
+      name: viewNames[view],
+      photo: <ProductImage variant="full" image={image} alt={`${label}, ${viewNames[view]}`} sizes={SIZES} priority={i === 0} />,
+      thumb: <ProductImage variant="full" image={image} alt="" sizes="64px" />,
+    };
+  });
+  // A new colourway starts again at its first photo.
+  return <GalleryStage key={colour} label={`Photos of ${label}`} views={views} />;
 }
 
-/** Plain panels: every colourway has at least two photos. */
+/** A plain panel of the same size. */
 export function GalleryFallback() {
-  return (
-    <div className={styles.gallery} aria-hidden="true">
-      <div className={styles.track}>
-        <div className={`${styles.slide} ${styles.room}`} />
-        <div className={`${styles.slide} ${styles.room}`} />
-      </div>
-    </div>
-  );
+  return <div className={styles.stage} aria-hidden="true" />;
 }

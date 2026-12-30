@@ -11,6 +11,7 @@
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--space-5);
+  --stage-height: max(360px, 100svh - 120px);
 }
 
 .info {
@@ -28,26 +29,46 @@
   visibility: hidden;
 }
 
+.gallery {
+  width: 100%;
+}
+
 /* From here the photos and the buy box stand side by side. */
 @media (min-width: 768px) {
   .top {
     grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    align-items: start;
     gap: var(--space-6);
     /* What follows stays below the first screen however many photos the
        colourway has, so the swap from the fallback never moves it into view. */
     min-height: 100svh;
   }
 
+  /* The whole photo fits the screen; its width follows from its 2:3. */
+  .gallery {
+    position: sticky;
+    top: calc(100svh - var(--stage-height) - var(--space-4));
+    width: min(100%, var(--stage-height) * 2 / 3);
+  }
+
   .info {
     position: sticky;
     top: calc(var(--header-top) + var(--header-height) + var(--space-5));
-    align-self: start;
   }
 }
 
 @media (min-width: 1024px) {
   .top {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
-    gap: var(--space-7);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-9);
+  }
+
+  .gallery {
+    width: calc(var(--stage-height) * 2 / 3);
+    max-width: 56vw;
+  }
+
+  .info {
+    max-width: 560px;
   }
 }

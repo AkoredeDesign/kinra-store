@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { startTransition, useEffect, useId, useOptimistic, useRef, useState } from "react";
 import { useBag } from "@/components/bag/bag-provider";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import type { Colour, Colourway, Size } from "@/data/types";
 import { MAX_QTY } from "@/lib/bag";
 import { filterLabels } from "@/lib/filters";
@@ -22,25 +22,35 @@ interface BuyBoxProps {
   sizes: Size[];
 }
 
-/** True while neither the main button nor the footer is on screen. */
+/**
+ * True while neither the main button nor the footer is on screen, and the
+ * photos have left the lower two thirds of it: so while the stage is mostly in
+ * view, and whenever the bar could cover its thumbnails, there is no bar.
+ */
 function useStickyBar() {
   const button = useRef<HTMLButtonElement>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
     const footer = document.querySelector("footer");
+    const gallery = document.querySelector("[data-gallery]");
     if (!button.current) return;
     const onScreen = new Set<Element>();
-    const observer = new IntersectionObserver((entries) => {
+    if (gallery) onScreen.add(gallery);
+    function report(entries: IntersectionObserverEntry[]) {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) onScreen.add(target);
         else onScreen.delete(target);
       }
       setShown(onScreen.size === 0);
-    });
+    }
+    const observer = new IntersectionObserver(report);
     observer.observe(button.current);
     if (footer) observer.observe(footer);
+    const lower = new IntersectionObserver(report, { rootMargin: "-33% 0px 0px 0px" });
+    if (gallery) lower.observe(gallery);
     return () => {
       observer.disconnect();
+      lower.disconnect();
       setShown(false);
     };
   }, []);
@@ -169,14 +179,14 @@ export function BuyBox({ slug, price, colourways, colour: applied, sizes }: BuyB
       </div>
 
       <div className={styles.add}>
-        <Button ref={button} aria-describedby={`${id}-message`} onClick={(event) => addToBag(event.currentTarget)}>
+        <Button ref={button} variant="solid" icon="bag" aria-describedby={`${id}-message`} onClick={(event) => addToBag(event.currentTarget)}>
           <span aria-live="polite">{label}</span>
         </Button>
       </div>
 
       <div className={styles.bar} data-sticky-bar={shown ? "shown" : "hidden"}>
         <span className="title-2">${price}</span>
-        <Button aria-describedby={`${id}-message`} onClick={(event) => addToBag(event.currentTarget)}>
+        <Button variant="solid" icon="bag" aria-describedby={`${id}-message`} onClick={(event) => addToBag(event.currentTarget)}>
           <span aria-live="polite">{label}</span>
         </Button>
       </div>

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Reveal } from "@/components/motion/reveal";
+import { SplitHeading } from "@/components/motion/split-heading";
 import { sizes } from "@/data/products";
 import { reviews } from "@/data/reviews";
 import type { Colourway, Product } from "@/data/types";
@@ -26,16 +27,23 @@ export function ProductPage({ product, searchParams }: { product: Product; searc
   return (
     <div className={styles.page}>
       <div className={styles.top}>
-        <Suspense fallback={<GalleryFallback />}>
-          {searchParams.then((params) => (
-            <Gallery product={product} colourway={readColourway(product, params)} />
-          ))}
-        </Suspense>
+        {/* The phone's Add to bag bar watches this box: see buy-box.tsx. */}
+        <div className={styles.gallery} data-gallery>
+          <Suspense fallback={<GalleryFallback />}>
+            {searchParams.then((params) => (
+              <Gallery product={product} colourway={readColourway(product, params)} />
+            ))}
+          </Suspense>
+        </div>
         <div className={styles.info}>
           <div className={styles.intro}>
-            <h1 className="display-3">{name}</h1>
-            <p className="title-2">${price}</p>
-            <p>{description}</p>
+            <SplitHeading as="h1" text={name} className="display-3" />
+            <Reveal as="p" index={1} className="title-2">
+              ${price}
+            </Reveal>
+            <Reveal as="p" index={2}>
+              {description}
+            </Reveal>
           </div>
           {/* The same buy box, unseen, takes exactly the same room. */}
           <Suspense
