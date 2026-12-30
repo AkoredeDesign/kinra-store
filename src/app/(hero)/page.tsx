@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { Band } from "@/components/home/band";
 import { Hero } from "@/components/home/hero";
 import { Activities, Closing, Collections, Colours, Details, SampleReviews } from "@/components/home/sections";
 import { TheEdit } from "@/components/home/the-edit";
 import styles from "@/components/home/sections.module.css";
-import { ScrollBand } from "@/components/motion/scroll-band";
 import { filterLabels } from "@/lib/filters";
 import { pageMetadata } from "@/lib/metadata";
 import { CONCEPT_NOTICE, SITE_NAME } from "@/lib/site";
@@ -22,9 +22,11 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className={styles.page}>
-      <Hero />
-      <ScrollBand words={Object.values(filterLabels.activity)} />
-      <TheEdit />
+      <div>
+        <Hero />
+        <Band words={Object.values(filterLabels.activity)} />
+        <TheEdit />
+      </div>
       <Collections />
       <Activities />
       <Details />

@@ -1,0 +1,65 @@
+/* Close under the hero, and close above The Edit. */
+.band {
+  display: flex;
+  overflow: hidden;
+  margin-bottom: var(--space-7);
+  padding-block: var(--space-2);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* At least as wide as the band, so that the two always fill it. */
+.copy {
+  display: flex;
+  flex: none;
+  justify-content: space-around;
+  min-width: 100%;
+}
+
+.word::after {
+  content: "/";
+  margin-inline: 0.35em;
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copy {
+    animation: slide var(--motion-duration-band) linear infinite;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .band:hover .copy {
+    animation-play-state: paused;
+  }
+}
+
+@media (min-width: 768px) {
+  .band {
+    padding-block: var(--space-3);
+  }
+}
+
+/* The words once, in the middle. */
+@media (prefers-reduced-motion: reduce) {
+  .band {
+    justify-content: center;
+  }
+
+  .copy + .copy,
+  .set + .set {
+    display: none;
+  }
+
+  .word:last-child::after {
+    content: none;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}

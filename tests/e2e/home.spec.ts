@@ -311,6 +311,97 @@ test("The Edit: six cards after the band, each a link with the bag button beside
   expect(end!.y + end!.height).toBeLessThan(start!.y);
 });
 
+const band = (page: Page) => page.locator("[data-band]");
+const overflowOf = (page: Page) => page.evaluate(() => Math.floor(document.documentElement.scrollWidth - document.body.getBoundingClientRect().width));
+
+test("the band: close under the hero and above The Edit, still and centred without motion", async ({ page }) => {
+  for (const [width, height, most] of [[320, 640, 120], [390, 844, 120], [768, 1024, 160], [1440, 900, 160]] as const) {
+    await openHome(page, { width, height });
+    await expect(band(page)).toHaveAttribute("aria-hidden", "true");
+    const [row, title, panel] = [await band(page).boundingBox(), await page.locator("#edit-title").boundingBox(), await page.locator("[data-hero-panel]").boundingBox()];
+    console.log(`${width}: ${Math.round(title!.y - row!.y)} px from the end of the hero section to The Edit, ${Math.round(title!.y - panel!.y - panel!.height)} px from its panel`);
+    expect(title!.y - row!.y).toBeLessThanOrEqual(most);
+    const copies = band(page).locator("> div");
+    await expect(copies.first()).toHaveCSS("animation-name", "none");
+    await expect(copies.nth(1)).toBeHidden();
+    const words = (await copies.first().locator("> span").first().boundingBox())!;
+    expect(Math.abs(words.x + words.width / 2 - row!.x - row!.width / 2)).toBeLessThan(1.5);
+    expect(await overflowOf(page), `overflow at ${width}`).toBeLessThanOrEqual(0);
+  }
+});
+
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("the band slides to the left by itself, fills the width, and stops under the pointer", async ({ page }) => {
+    await page.addInitScript(() => {
+      const store = window as unknown as { shifted: number };
+      store.shifted = 0;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as (PerformanceEntry & { value: number })[]) store.shifted += entry.value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1440, 900], [2560, 1200]] as const) {
+      await openHome(page, { width, height });
+      await page.evaluate(() => document.fonts.ready);
+      await band(page).evaluate((node) => scrollTo(0, node.getBoundingClientRect().top + scrollY - innerHeight / 2));
+      const copies = band(page).locator("> div");
+      await expect(copies).toHaveCount(2);
+      await expect(copies.nth(1)).toHaveAttribute("aria-hidden", "true");
+      const state = () =>
+        copies.evaluateAll((nodes) => nodes.map((n) => ({ x: n.getBoundingClientRect().x, width: n.getBoundingClientRect().width, duration: n.getAnimations()[0]?.effect?.getTiming().duration })));
+      const before = await state();
+      expect(before.map((c) => c.duration)).toEqual([40000, 40000]);
+      await page.waitForTimeout(500);
+      const after = await state();
+      for (const i of [0, 1]) expect(after[i]!.x).toBeLessThan(before[i]!.x);
+      // One copy is never narrower than the band, and the other follows without a gap.
+      expect(after[0]!.width).toBeGreaterThanOrEqual((await band(page).boundingBox())!.width - 1);
+      expect(Math.abs(after[1]!.x - after[0]!.x - after[0]!.width)).toBeLessThan(1);
+      expect(await overflowOf(page), `overflow at ${width}`).toBeLessThanOrEqual(0);
+      expect(await page.evaluate(() => (window as unknown as { shifted: number }).shifted), `layout shift at ${width}`).toBe(0);
+    }
+    await expect(band(page).locator("> div").first()).toHaveCSS("animation-play-state", "running");
+    await band(page).hover();
+    await expect(band(page).locator("> div").first()).toHaveCSS("animation-play-state", "paused");
+  });
+});
+
+for (const width of [320, 390]) {
+  test(`The Edit on a phone ${width} wide: the bag button is inside the glass panel, beside the whole name`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+    const touch = await context.newPage();
+    await touch.goto("/");
+    await touch.evaluate(() => document.fonts.ready);
+    const cards = edit(touch).getByRole("listitem");
+    const scroller = edit(touch).getByRole("list").locator("xpath=..");
+    for (const i of EDIT.keys()) {
+      await scroller.evaluate((node, to) => node.scrollTo({ left: to * 10000, behavior: "instant" }), 0);
+      const step = await cards.evaluateAll((nodes) => (nodes[1] as HTMLElement).offsetLeft - (nodes[0] as HTMLElement).offsetLeft);
+      await scroller.evaluate((node, to) => node.scrollTo({ left: to, behavior: "instant" }), i * step);
+      await expect(cards.nth(i)).toHaveAttribute("data-active", "true");
+      const panel = (await cards.nth(i).locator("a > span").nth(1).boundingBox())!;
+      const button = (await cards.nth(i).getByRole("button", { name: /^Quick add/ }).boundingBox())!;
+      expect(button.width).toBe(44);
+      expect(button.height).toBe(44);
+      expect(button.y).toBeGreaterThan(panel.y);
+      expect(button.y + button.height).toBeLessThan(panel.y + panel.height);
+      expect(panel.x + panel.width - button.x - button.width).toBeCloseTo(12, 0);
+      expect(Math.abs(button.y + button.height / 2 - panel.y - panel.height / 2)).toBeLessThan(1);
+      const name = await cards.nth(i).locator("a > span").nth(1).locator("> span").first().evaluate((node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const { right, height } = range.getBoundingClientRect();
+        return { right, lines: Math.round(height / Number.parseFloat(getComputedStyle(node).lineHeight)), overflow: getComputedStyle(node).textOverflow };
+      });
+      expect(name.right).toBeLessThanOrEqual(button.x);
+      expect(name.lines).toBeLessThanOrEqual(2);
+      expect(name.overflow).toBe("clip");
+    }
+    await context.close();
+  });
+}
+
 test("The Edit: the buttons move the active card, which stays at the left edge and largest", async ({ page }) => {
   for (const width of [1440, 1024, 768]) {
     await openHome(page, { width, height: 900 });

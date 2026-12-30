@@ -19,6 +19,8 @@ export const motionTokens = {
   "--motion-duration-heading": "1600ms",
   "--motion-duration-image": "1800ms",
   "--motion-duration-hero": "2400ms",
+  /** The band under the hero, one copy of its words along. */
+  "--motion-duration-band": "40000ms",
   "--motion-stagger": "140ms",
   /** Anything still waiting to enter by then is shown. */
   "--motion-entrance-failsafe": "6000ms",
