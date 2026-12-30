@@ -179,6 +179,29 @@ test("footer links, social links and concept notice", async ({ page }) => {
   await expect(footer.getByText(CONCEPT_NOTICE)).toBeVisible();
 });
 
+for (const size of [phone, desktop]) {
+  test(`the page ends with the footer at ${size.width}`, async ({ page }) => {
+    for (const path of ["/", "/collections", "/collections/leggings", "/products/mira", "/cart"]) {
+      await openPage(page, size, path);
+      await page.evaluate(() => document.fonts.ready);
+      const end = () =>
+        page.evaluate(() => {
+          scrollTo(0, document.documentElement.scrollHeight);
+          const total = document.documentElement.scrollHeight;
+          return { left: total - scrollY - innerHeight, below: total - scrollY - document.querySelector("footer")!.getBoundingClientRect().bottom };
+        });
+      // Until the page has stopped growing.
+      await expect.poll(async () => Math.abs((await end()).left), { message: path }).toBeLessThanOrEqual(1);
+      await page.waitForLoadState("networkidle");
+      const { left, below } = await end();
+      expect(Math.abs(left), `${path}: left to scroll`).toBeLessThanOrEqual(1);
+      expect(Math.abs(below), `${path}: below the footer`).toBeLessThanOrEqual(1);
+      // The bar for Add to bag is gone here, and keeps no room.
+      if (path === "/products/mira") await expect(page.locator("[data-sticky-bar]").last()).toBeHidden();
+    }
+  });
+}
+
 test("/favourites and /cart are empty", async ({ page }) => {
   await openPage(page, desktop, "/favourites");
   await expect(page.getByRole("heading", { level: 1, name: "Favourites" })).toBeVisible();

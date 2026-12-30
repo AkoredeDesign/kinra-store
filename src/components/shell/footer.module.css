@@ -63,10 +63,12 @@
 }
 
 /* The wordmark is sized from this width alone, so a late font cannot move it.
-   The fallback is a little wider than Jost and is clipped. */
+   The fallback is a little wider than Jost and is clipped. So is the height:
+   the font's own box is taller than the line, and would hang out below the
+   footer and lengthen the page. The letters fit inside the line. */
 .giant {
   container-type: inline-size;
-  overflow-x: clip;
+  overflow: hidden;
 }
 
 @media (hover: hover) {
