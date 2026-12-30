@@ -137,14 +137,14 @@
   --motion-duration-panel: 600ms;
   --motion-duration-step: 800ms;
   --motion-duration-slide: 900ms;
-  --motion-duration-story: 1200ms;
-  --motion-duration-reveal: 1400ms;
-  --motion-duration-zoom: 1400ms;
-  --motion-duration-heading: 1600ms;
-  --motion-duration-image: 1800ms;
-  --motion-duration-hero: 2400ms;
+  --motion-duration-story: 900ms;
+  --motion-duration-reveal: 1000ms;
+  --motion-duration-zoom: 1000ms;
+  --motion-duration-heading: 1100ms;
+  --motion-duration-image: 1300ms;
+  --motion-duration-hero: 1600ms;
   --motion-duration-band: 40000ms;
-  --motion-stagger: 140ms;
-  --motion-entrance-failsafe: 6000ms;
+  --motion-stagger: 100ms;
+  --motion-entrance-failsafe: 3000ms;
   --motion-ease: cubic-bezier(0.33, 0, 0.2, 1);
 }

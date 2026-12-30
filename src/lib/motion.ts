@@ -12,18 +12,18 @@ export const motionTokens = {
   "--motion-duration-step": "800ms",
   /** One card along in The Edit, the gallery's crossfade, the second photo of a card. */
   "--motion-duration-slide": "900ms",
-  "--motion-duration-story": "1200ms",
-  "--motion-duration-reveal": "1400ms",
+  "--motion-duration-story": "900ms",
+  "--motion-duration-reveal": "1000ms",
   /** A photo growing under the pointer. */
-  "--motion-duration-zoom": "1400ms",
-  "--motion-duration-heading": "1600ms",
-  "--motion-duration-image": "1800ms",
-  "--motion-duration-hero": "2400ms",
+  "--motion-duration-zoom": "1000ms",
+  "--motion-duration-heading": "1100ms",
+  "--motion-duration-image": "1300ms",
+  "--motion-duration-hero": "1600ms",
   /** The band under the hero, one copy of its words along. */
   "--motion-duration-band": "40000ms",
-  "--motion-stagger": "140ms",
+  "--motion-stagger": "100ms",
   /** Anything still waiting to enter by then is shown. */
-  "--motion-entrance-failsafe": "6000ms",
+  "--motion-entrance-failsafe": "3000ms",
   "--motion-ease": "cubic-bezier(0.33, 0, 0.2, 1)",
 } as const;
 
@@ -44,9 +44,9 @@ export const motionLimits = {
   /** How long the scroll band takes to catch up with the scroll, in seconds. */
   scrubSeconds: 1,
   /** Lenis: the share of the remaining way covered per frame. */
-  scrollLerp: 0.08,
+  scrollLerp: 0.14,
   /** Content on the first screen waits this long after the fonts are ready. */
-  entranceDelayMs: 150,
+  entranceDelayMs: 60,
   /** How long the button says "Added" before the bag opens. */
   addedLabelMs: 1500,
 } as const;
