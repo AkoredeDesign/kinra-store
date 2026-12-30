@@ -71,7 +71,8 @@ async function scrollThrough(page: Page) {
 }
 
 async function expectNoViolations(page: Page) {
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null))));
+  // All but the band, which never ends.
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => null))));
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
 }
@@ -218,7 +219,7 @@ test("collections, activities, colours", async ({ page }) => {
 test.describe("with motion", () => {
   test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
-  test("the detail story changes with the scroll on desktop, and stacks on phones", async ({ page }) => {
+  test("the detail story changes with the scroll on desktop", async ({ page }) => {
     await openHome(page);
     const story = page.getByRole("region", { name: "Details, up close." });
     const items = story.getByRole("listitem");
@@ -235,13 +236,85 @@ test.describe("with motion", () => {
       expect(Math.round((await story.locator("> div").boundingBox())!.y)).toBe(0);
       await expect(photos.nth(index)).toBeInViewport({ ratio: 1 });
     }
-
-    await openHome(page, phone);
-    const boxes = await Promise.all([0, 1, 2].map((i) => photos.nth(i).boundingBox()));
-    expect(boxes[1]!.y).toBeGreaterThan(boxes[0]!.y + boxes[0]!.height);
-    expect(boxes[2]!.y).toBeGreaterThan(boxes[1]!.y + boxes[1]!.height);
-    for (const photo of await photos.all()) await expect(photo).toHaveCSS("opacity", "1");
   });
+
+  test("the detail story on a phone: a pinned stage below the header, one photo and caption at a time", async ({ browser }) => {
+    test.setTimeout(60_000);
+    for (const size of [phone, { width: 320, height: 640 }]) {
+      const context = await browser.newContext({ viewport: size, isMobile: true, hasTouch: true, reducedMotion: "no-preference" });
+      const touch = await context.newPage();
+      await touch.addInitScript(() => {
+        const store = window as unknown as { shifted: number };
+        store.shifted = 0;
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries() as (PerformanceEntry & { value: number })[]) store.shifted += entry.value;
+        }).observe({ type: "layout-shift", buffered: true });
+      });
+      await touch.goto("/");
+      await touch.evaluate(() => document.fonts.ready);
+      const story = touch.getByRole("region", { name: "Details, up close." });
+      const stage = story.locator("> div");
+      const items = story.getByRole("listitem");
+      const [photos, captions] = [items.locator("> div"), items.locator("> p")];
+      const bar = story.locator("span[aria-hidden] > span");
+      const active = () => items.evaluateAll((nodes) => nodes.map((n) => n.getAttribute("data-active")).join());
+      const header = (await touch.getByRole("banner").boundingBox())!;
+      const { top, pinned } = await story.evaluate((node) => {
+        const inner = node.firstElementChild!;
+        const start = node.getBoundingClientRect().top + scrollY - Number.parseFloat(getComputedStyle(inner).top);
+        return { top: start, pinned: node.clientHeight - inner.clientHeight };
+      });
+
+      // Never an empty frame, also before the stage is reached.
+      await touch.evaluate((y) => scrollTo(0, y), top - size.height / 2);
+      const opacities = await photos.first().locator("img").evaluate((node) => {
+        const values = [];
+        for (let at: Element | null = node; at; at = at.parentElement) values.push(getComputedStyle(at).opacity);
+        return values;
+      });
+      expect(new Set(opacities)).toEqual(new Set(["1"]));
+
+      const widths: number[] = [];
+      for (const [progress, index] of [[0.05, 0], [0.5, 1], [0.95, 2]] as const) {
+        await touch.evaluate((y) => scrollTo(0, y), top + progress * pinned);
+        await expect.poll(active).toBe([0, 1, 2].map((i) => String(i === index)).join());
+        await expect(photos.nth(index)).toHaveCSS("opacity", "1");
+        for (const i of [0, 1, 2]) await expect(captions.nth(i)).toHaveCSS("opacity", i === index ? "1" : "0");
+        await expect(captions.nth(index)).toHaveCSS("transform", "none");
+        const box = (await stage.boundingBox())!;
+        expect(Math.abs(box.y - header.y - header.height - 12)).toBeLessThan(1);
+        expect(box.y + box.height).toBeLessThanOrEqual(size.height);
+        // Everything in the stage is inside it.
+        for (const part of [story.getByRole("heading"), photos.nth(index), captions.nth(index), bar.locator("xpath=..")]) {
+          const inner = (await part.boundingBox())!;
+          expect(inner.y).toBeGreaterThanOrEqual(box.y);
+          expect(inner.y + inner.height).toBeLessThanOrEqual(box.y + box.height + 0.5);
+        }
+        widths.push((await bar.boundingBox())!.width);
+      }
+      expect(widths[1]).toBeGreaterThan(widths[0]!);
+      expect(widths[2]).toBeGreaterThan(widths[1]!);
+      if (size === phone) {
+        const frame = (await photos.first().boundingBox())!;
+        expect(frame.width / frame.height).toBeCloseTo(0.8, 1);
+        const lines = await story.getByRole("heading").evaluate((node) => node.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(node).lineHeight));
+        expect(Math.round(lines)).toBe(1);
+      }
+      expect(await overflowOf(touch), `overflow at ${size.width}`).toBeLessThanOrEqual(0);
+      await expectNoViolations(touch);
+      expect(await touch.evaluate(() => (window as unknown as { shifted: number }).shifted)).toBe(0);
+      await context.close();
+    }
+  });
+});
+
+test("the detail story stacks under reduced motion, also on phones", async ({ page }) => {
+  await openHome(page, phone);
+  const photos = page.getByRole("region", { name: "Details, up close." }).locator("li > div");
+  const boxes = await Promise.all([0, 1, 2].map((i) => photos.nth(i).boundingBox()));
+  expect(boxes[1]!.y).toBeGreaterThan(boxes[0]!.y + boxes[0]!.height);
+  expect(boxes[2]!.y).toBeGreaterThan(boxes[1]!.y + boxes[1]!.height);
+  for (const photo of await photos.all()) await expect(photo).toHaveCSS("opacity", "1");
 });
 
 for (const size of [phone, desktop]) {

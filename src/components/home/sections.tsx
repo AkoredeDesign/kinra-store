@@ -19,9 +19,9 @@ const ACTIVITIES: Activity[] = ["run", "studio", "train"];
 const REVIEWED = ["mira", "calla", "noor"];
 
 const DETAILS = [
-  { image: "details/waistband", name: "Waistband", text: "smooth and wide, it sits flat." },
-  { image: "details/seam", name: "Seams", text: "clean and flat." },
-  { image: "details/rib-knit", name: "Rib knit", text: "a fine vertical rib." },
+  { image: "details/waistband", name: "Waistband", text: "smooth and wide, it sits flat.", focus: "100% 50%" },
+  { image: "details/seam", name: "Seams", text: "clean and flat.", focus: "78% 50%" },
+  { image: "details/rib-knit", name: "Rib knit", text: "a fine vertical rib.", focus: "92% 50%" },
 ];
 
 function find(slug: string): Product {
@@ -87,12 +87,14 @@ export function Details() {
   return (
     <DetailStory
       title="Details, up close."
-      details={DETAILS.map(({ image, name, text }) => ({
+      details={DETAILS.map(({ image, name, text, focus }) => ({
         name,
         text,
+        focus,
         photo: (
           <Parallax className={styles.cover}>
-            <CoverImage image={image} alt="" sizes="(min-width: 1024px) 62vw, 92vw" />
+            {/* Phones draw it 4:5, so the photo is almost twice as wide as its frame. */}
+            <CoverImage image={image} alt="" sizes="(min-width: 1024px) 62vw, (min-width: 768px) 92vw, 165vw" />
           </Parallax>
         ),
       }))}

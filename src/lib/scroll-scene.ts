@@ -1,11 +1,9 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { onSmoothScroll } from "./smooth-scroll";
 
 /* The one place ScrollTrigger is registered. Import GSAP from here only, and
    only for what CSS cannot do in every browser: scroll-linked movement. */
 gsap.registerPlugin(ScrollTrigger);
-onSmoothScroll(() => ScrollTrigger.update());
 
 const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 
@@ -43,32 +41,37 @@ export function scrollLinked(
       },
     );
   });
-
-  return withFontRefresh(() => media.revert());
+  refreshAfterFonts();
+  return () => media.revert();
 }
 
 /**
- * Reports how far the page has scrolled through `trigger`, 0 to 1: from its top
- * at the top of the screen to its bottom at the bottom. Only where `only`
- * matches, and never under reduced motion. Returns the cleanup.
+ * Reports how far the page has scrolled through `trigger`, 0 to 1: from where
+ * the sticky `stage` in it sticks to where the bottom of `trigger` reaches the
+ * bottom of the screen. Only where one of `only` matches, and never under
+ * reduced motion. Returns the cleanup.
  */
-export function scrollProgress(trigger: Element, only: string, report: (progress: number) => void): () => void {
+export function scrollProgress(trigger: Element, stage: Element, only: string[], report: (progress: number) => void): () => void {
   const media = gsap.matchMedia();
-  media.add(`${MOTION_OK} and ${only}`, () => {
+  media.add(only.map((query) => `${MOTION_OK} and ${query}`).join(", "), () => {
     const update = (self: ScrollTrigger) => report(self.progress);
-    ScrollTrigger.create({ trigger, start: "top top", end: "bottom bottom", onUpdate: update, onRefresh: update });
+    const start = () => `top ${Number.parseFloat(getComputedStyle(stage).top) || 0}px`;
+    ScrollTrigger.create({ trigger, start, end: "bottom bottom", onUpdate: update, onRefresh: update });
   });
-  return withFontRefresh(() => media.revert());
+  refreshAfterFonts();
+  return () => media.revert();
 }
 
-/** Text widths, and the page height, change when the web fonts arrive. */
-function withFontRefresh(cleanup: () => void): () => void {
-  let active = true;
+let refreshQueued = false;
+
+/** Text widths, and the page height, change when the web fonts arrive. One refresh for all the scenes of a page. */
+function refreshAfterFonts() {
+  if (refreshQueued) return;
+  refreshQueued = true;
   void document.fonts.ready.then(() => {
-    if (active) ScrollTrigger.refresh();
+    requestAnimationFrame(() => {
+      refreshQueued = false;
+      ScrollTrigger.refresh();
+    });
   });
-  return () => {
-    active = false;
-    cleanup();
-  };
 }

@@ -29,10 +29,6 @@
   border-radius: var(--radius-card);
 }
 
-.mask {
-  --reveal-radius: var(--radius-card);
-}
-
 .name {
   font-weight: 500;
 }
@@ -41,14 +37,55 @@
   display: none;
 }
 
-/* The same condition as PINNED in detail-story.tsx. */
+/* Pinned, on wide screens and on phones: the same conditions as PINNED in
+   detail-story.tsx. What the two layouts share. */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled),
+  (max-width: 767.98px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .stage {
+    position: sticky;
+  }
+
+  .list,
+  .item {
+    display: contents;
+  }
+
+  /* All three lie on one another. Each later one covers those before it, so
+     the frame is never empty. */
+  .photo {
+    opacity: 0;
+    transform: scale(1.03);
+    transition:
+      opacity var(--motion-duration-story) var(--motion-ease),
+      transform var(--motion-duration-story) var(--motion-ease);
+  }
+
+  .item[data-shown="true"] .photo {
+    opacity: 1;
+    transform: none;
+  }
+
+  .line {
+    display: block;
+    height: 2px;
+    background: var(--color-border-inverse);
+  }
+
+  .bar {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+}
+
 @media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .track {
     height: 300svh;
   }
 
   .stage {
-    position: sticky;
     top: 0;
     grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
     grid-template-rows: 1fr repeat(5, auto) 1fr;
@@ -64,29 +101,12 @@
     margin-bottom: var(--space-6);
   }
 
-  .list,
-  .item {
-    display: contents;
-  }
-
-  /* All three lie on one another. Each later one covers those before it, so
-     the frame is never empty. */
   .photo {
     grid-column: 2;
     grid-row: 1 / -1;
     align-self: center;
     justify-self: end;
     width: min(100%, (100svh - 180px) * 1.5);
-    opacity: 0;
-    transform: scale(1.03);
-    transition:
-      opacity var(--motion-duration-story) var(--motion-ease),
-      transform var(--motion-duration-story) var(--motion-ease);
-  }
-
-  .item[data-shown="true"] .photo {
-    opacity: 1;
-    transform: none;
   }
 
   .caption {
@@ -104,17 +124,76 @@
   .line {
     grid-column: 1;
     grid-row: 6;
-    display: block;
-    height: 2px;
     margin-top: var(--space-5);
-    background: var(--color-border-inverse);
+  }
+}
+
+/* svh throughout, so that nothing jumps when the toolbar of a phone hides. */
+@media (max-width: 767.98px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .track {
+    height: 240svh;
   }
 
-  .bar {
-    display: block;
+  /* Clear of the floating header. */
+  .stage {
+    --side: calc(var(--page-gutter) - var(--panel-inset));
+    --stage-top: calc(var(--header-top) + var(--header-height) + var(--space-3));
+    top: var(--stage-top);
+    grid-template-columns: minmax(0, 1fr);
+    /* The photo is 4:5 of the width, or less tall where the screen is short. */
+    grid-template-rows: auto minmax(0, calc((100vw - 2 * var(--panel-inset) - 2 * var(--side)) * 1.25)) auto auto;
+    align-content: center;
+    gap: var(--space-4);
+    height: calc(100svh - var(--stage-top) - var(--panel-inset));
+    padding: var(--space-4) var(--side);
+  }
+
+  .photo {
+    grid-area: 2 / 1;
     height: 100%;
-    background: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
+  }
+
+  .photo > *,
+  .mask,
+  .photo .mask > * {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  /* The frame is never empty here, not even before it is reached: no entrance. */
+  .photo > *,
+  .mask,
+  .mask img {
+    opacity: 1 !important;
+    transform: none !important;
+    scale: none !important;
+    animation: none !important;
+  }
+
+  .mask img {
+    object-position: var(--focus);
+  }
+
+  /* In one place, which is as tall as the longest. The old one is gone before
+     the new one is readable. */
+  .caption {
+    grid-area: 3 / 1;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity calc(var(--motion-duration-ui) / 2) var(--motion-ease),
+      transform 0s calc(var(--motion-duration-ui) / 2);
+  }
+
+  .item[data-active="true"] .caption {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--motion-duration-panel) var(--motion-ease) calc(var(--motion-duration-ui) / 3),
+      transform var(--motion-duration-panel) var(--motion-ease) calc(var(--motion-duration-ui) / 3);
+  }
+
+  .line {
+    grid-area: 4 / 1;
   }
 }
