@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { footerColumns, mainLinks } from "../../src/lib/navigation";
 import { CONCEPT_NOTICE } from "../../src/lib/site";
 
-const PAGES = ["/", "/favourites", "/cart"];
+const PAGES = ["/", "/favourites", "/cart", "/no-such-page"];
 const phone = { width: 390, height: 844 };
 const desktop = { width: 1440, height: 900 };
 
@@ -191,6 +191,14 @@ test("/favourites and /cart are empty", async ({ page }) => {
   await expect(main.getByText("Your bag is empty.")).toBeVisible();
   await expect(main.getByText("Free shipping on orders of $150 or more.")).toBeVisible();
   await expect(main.getByRole("link", { name: "Continue shopping" })).toHaveAttribute("href", "/collections");
+});
+
+test("an unknown address is a 404 with a way back", async ({ page }) => {
+  for (const path of ["/no-such-page", "/products/no-such-product"]) {
+    expect((await page.goto(path))?.status(), path).toBe(404);
+    await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: "Shop all" })).toHaveAttribute("href", "/collections");
+  }
 });
 
 test("reduced motion: everything shows, at once", async ({ page }) => {

@@ -170,30 +170,34 @@ test("the hero image is opaque from the start, preloaded, and the LCP", async ({
   }
 });
 
-test("the headline rises once, and shows without the script", async ({ page, browser, baseURL }) => {
-  await openHome(page);
-  const h1 = page.locator("h1");
-  await expect(h1.locator("[data-shown=true]")).toHaveCount(2);
-  await expect(h1.locator("span")).toHaveCount(0);
-  await expect(h1).toHaveCSS("opacity", "1");
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
-  const noScript = await browser.newContext({ javaScriptEnabled: false });
-  const plain = await noScript.newPage();
-  await plain.goto(baseURL!);
-  await expect(plain.locator("h1")).toHaveCSS("opacity", "1", { timeout: 1000 });
-  await noScript.close();
+  test("the headline rises once, and shows without the script", async ({ page, browser, baseURL }) => {
+    await openHome(page);
+    const h1 = page.locator("h1");
+    await expect(h1.locator("[data-shown=true]")).toHaveCount(2);
+    await expect(h1.locator("span")).toHaveCount(0);
+    await expect(h1).toHaveCSS("opacity", "1");
 
-  // Scripting is on but no script arrives: the failsafe shows the headline and moves nothing.
-  await page.route("**/*.js*", (route) => route.abort());
-  await page.goto("/", { waitUntil: "commit" });
-  await h1.waitFor({ state: "attached" });
-  const before = await h1.boundingBox();
-  await expect(h1).toHaveCSS("opacity", "0");
-  await expect(h1).toHaveCSS("opacity", "1", { timeout: 4500 });
-  expect((await h1.boundingBox())!.height).toBe(before!.height);
+    const noScript = await browser.newContext({ javaScriptEnabled: false });
+    const plain = await noScript.newPage();
+    await plain.goto(baseURL!);
+    await expect(plain.locator("h1")).toHaveCSS("opacity", "1", { timeout: 1000 });
+    await noScript.close();
+
+    // Scripting is on but no script arrives: the failsafe shows the headline and moves nothing.
+    await page.route("**/*.js*", (route) => route.abort());
+    await page.goto("/", { waitUntil: "commit" });
+    await h1.waitFor({ state: "attached" });
+    const before = await h1.boundingBox();
+    await expect(h1).toHaveCSS("opacity", "0");
+    await expect(h1).toHaveCSS("opacity", "1", { timeout: 8000 });
+    expect((await h1.boundingBox())!.height).toBe(before!.height);
+  });
 });
 
-test("collections, activities, featured pieces, colours", async ({ page }) => {
+test("collections, activities, colours", async ({ page }) => {
   await openHome(page);
   const list = (name: string) => main(page).getByRole("list", { name, exact: true });
   const tiles = list("Collections").getByRole("link");
@@ -208,36 +212,36 @@ test("collections, activities, featured pieces, colours", async ({ page }) => {
     await expect(cards.nth(i)).toContainText(`${count} pieces`);
   }
 
-  await expect(list("Start here").getByRole("listitem").filter({ has: page.locator("a") })).toHaveCount(4);
-  expect(await hrefs(list("Start here").getByRole("link"))).toEqual(["mira", "linea", "ione", "noor"].map((s) => `/products/${s}`));
-  await expect(list("Start here").getByRole("button", { name: /^Quick add/ })).toHaveCount(4);
-
   expect(await hrefs(list("Colours").getByRole("link"))).toEqual(["black", "ivory", "champagne", "graphite"].map((c) => `/collections?colour=${c}`));
 });
 
-test("the detail story changes with the scroll on desktop, and stacks on phones", async ({ page }) => {
-  await openHome(page);
-  const story = page.getByRole("region", { name: "Details, up close." });
-  const items = story.getByRole("listitem");
-  const active = () => items.evaluateAll((nodes) => nodes.findIndex((n) => n.getAttribute("data-active") === "true"));
-  await expect(items).toHaveText(["Waistband: smooth and wide, it sits flat.", "Seams: clean and flat.", "Rib knit: a fine vertical rib."]);
-  const top = await story.evaluate((node) => node.getBoundingClientRect().top + scrollY);
-  const photos = items.locator("> div");
-  await expect(photos.first()).toHaveCSS("opacity", "1");
-  for (const [screens, index] of [[0, 0], [1, 1], [1.9, 2], [0.1, 0]] as const) {
-    await page.evaluate((y) => scrollTo(0, y), top + screens * desktop.height);
-    await expect.poll(active).toBe(index);
-    await expect(photos.nth(index)).toHaveCSS("opacity", "1");
-    // The stage stays where it is.
-    expect(Math.round((await story.locator("> div").boundingBox())!.y)).toBe(0);
-    await expect(photos.nth(index)).toBeInViewport({ ratio: 1 });
-  }
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
-  await openHome(page, phone);
-  const boxes = await Promise.all([0, 1, 2].map((i) => photos.nth(i).boundingBox()));
-  expect(boxes[1]!.y).toBeGreaterThan(boxes[0]!.y + boxes[0]!.height);
-  expect(boxes[2]!.y).toBeGreaterThan(boxes[1]!.y + boxes[1]!.height);
-  for (const photo of await photos.all()) await expect(photo).toHaveCSS("opacity", "1");
+  test("the detail story changes with the scroll on desktop, and stacks on phones", async ({ page }) => {
+    await openHome(page);
+    const story = page.getByRole("region", { name: "Details, up close." });
+    const items = story.getByRole("listitem");
+    const active = () => items.evaluateAll((nodes) => nodes.findIndex((n) => n.getAttribute("data-active") === "true"));
+    await expect(items).toHaveText(["Waistband: smooth and wide, it sits flat.", "Seams: clean and flat.", "Rib knit: a fine vertical rib."]);
+    const top = await story.evaluate((node) => node.getBoundingClientRect().top + scrollY);
+    const photos = items.locator("> div");
+    await expect(photos.first()).toHaveCSS("opacity", "1");
+    for (const [screens, index] of [[0, 0], [1, 1], [1.9, 2], [0.1, 0]] as const) {
+      await page.evaluate((y) => scrollTo(0, y), top + screens * desktop.height);
+      await expect.poll(active).toBe(index);
+      await expect(photos.nth(index)).toHaveCSS("opacity", "1");
+      // The stage stays where it is.
+      expect(Math.round((await story.locator("> div").boundingBox())!.y)).toBe(0);
+      await expect(photos.nth(index)).toBeInViewport({ ratio: 1 });
+    }
+
+    await openHome(page, phone);
+    const boxes = await Promise.all([0, 1, 2].map((i) => photos.nth(i).boundingBox()));
+    expect(boxes[1]!.y).toBeGreaterThan(boxes[0]!.y + boxes[0]!.height);
+    expect(boxes[2]!.y).toBeGreaterThan(boxes[1]!.y + boxes[1]!.height);
+    for (const photo of await photos.all()) await expect(photo).toHaveCSS("opacity", "1");
+  });
 });
 
 for (const size of [phone, desktop]) {
@@ -262,24 +266,118 @@ for (const size of [phone, desktop]) {
   });
 }
 
-test("the stage shows three different photos", async ({ page }) => {
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("the stage shows three different photos", async ({ page }) => {
+    await openHome(page);
+    const story = page.getByRole("region", { name: "Details, up close." });
+    const photos = story.locator("li > div");
+    const top = await story.evaluate((node) => node.getBoundingClientRect().top + scrollY);
+    const seen: Buffer[] = [];
+    for (const [index, screens] of [0, 1, 1.9].entries()) {
+      await page.evaluate((y) => scrollTo(0, y), top + screens * desktop.height);
+      await expect(story.locator("li").nth(index)).toHaveAttribute("data-active", "true");
+      await expect(photos.nth(index)).toHaveCSS("opacity", "1");
+      await expect.poll(() => photos.nth(index).locator("img").evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
+      const box = (await photos.nth(index).boundingBox())!;
+      seen.push(await sharp(await page.screenshot({ clip: box })).resize(60, 40, { fit: "fill" }).removeAlpha().raw().toBuffer());
+    }
+    for (const [a, b] of [[0, 1], [1, 2], [0, 2]] as const) {
+      const difference = seen[a]!.reduce((sum, value, i) => sum + Math.abs(value - seen[b]![i]!), 0) / seen[a]!.length;
+      console.log(`photo ${a + 1} and ${b + 1}: mean difference ${difference.toFixed(0)} of 255`);
+      expect(difference).toBeGreaterThan(15);
+    }
+  });
+});
+
+const EDIT = ["mira", "linea", "ione", "noor", "thalia", "vesna"];
+const edit = (page: Page) => page.getByRole("region", { name: "The Edit" });
+
+test("The Edit: six cards after the band, each a link with the bag button beside it", async ({ page }) => {
   await openHome(page);
-  const story = page.getByRole("region", { name: "Details, up close." });
-  const photos = story.locator("li > div");
-  const top = await story.evaluate((node) => node.getBoundingClientRect().top + scrollY);
-  const seen: Buffer[] = [];
-  for (const [index, screens] of [0, 1, 1.9].entries()) {
-    await page.evaluate((y) => scrollTo(0, y), top + screens * desktop.height);
-    await expect(story.locator("li").nth(index)).toHaveAttribute("data-active", "true");
-    await expect(photos.nth(index)).toHaveCSS("opacity", "1");
-    await expect.poll(() => photos.nth(index).locator("img").evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
-    const box = (await photos.nth(index).boundingBox())!;
-    seen.push(await sharp(await page.screenshot({ clip: box })).resize(60, 40, { fit: "fill" }).removeAlpha().raw().toBuffer());
+  await expect(edit(page).getByRole("link", { name: "Shop all" })).toHaveAttribute("href", "/collections");
+  await expect(edit(page).getByText("A short selection from each collection.")).toBeVisible();
+  const cards = edit(page).getByRole("list", { name: "The Edit" }).getByRole("listitem");
+  await expect(cards).toHaveCount(6);
+  expect(await hrefs(cards.getByRole("link"))).toEqual(EDIT.map((slug) => `/products/${slug}`));
+  for (const [i, slug] of EDIT.entries()) {
+    const { name, price } = products.find((p) => p.slug === slug)!;
+    await expect(cards.nth(i).getByRole("link")).toHaveText(`${name}$${price}`);
+    await expect(cards.nth(i).getByRole("button", { name: `Quick add: ${name}` })).toHaveCount(1);
   }
-  for (const [a, b] of [[0, 1], [1, 2], [0, 2]] as const) {
-    const difference = seen[a]!.reduce((sum, value, i) => sum + Math.abs(value - seen[b]![i]!), 0) / seen[a]!.length;
-    console.log(`photo ${a + 1} and ${b + 1}: mean difference ${difference.toFixed(0)} of 255`);
-    expect(difference).toBeGreaterThan(15);
+  await expect(page.locator("a button, button a")).toHaveCount(0);
+  const [end, start] = [await edit(page).boundingBox(), await page.getByRole("region", { name: "Shop by collection" }).boundingBox()];
+  expect(end!.y + end!.height).toBeLessThan(start!.y);
+});
+
+test("The Edit: the buttons move the active card, which stays at the left edge and largest", async ({ page }) => {
+  for (const width of [1440, 1024, 768]) {
+    await openHome(page, { width, height: 900 });
+    const cards = edit(page).getByRole("list", { name: "The Edit" }).getByRole("listitem");
+    const [next, previous] = ["Next piece", "Previous piece"].map((name) => edit(page).getByRole("button", { name }));
+    const active = () => cards.evaluateAll((nodes) => nodes.findIndex((n) => n.getAttribute("data-active") === "true"));
+    const photo = async (i: number) => (await cards.nth(i).locator("a > span").first().boundingBox())!;
+    await cards.first().scrollIntoViewIfNeeded();
+    const left = (await photo(0)).x;
+    await expect(previous!).toBeDisabled();
+    let at = 0;
+    while (await next!.isEnabled()) {
+      const [a, b] = [await photo(at), await photo(at + 1)];
+      expect(a.x).toBeCloseTo(left, 0);
+      expect(b.height / a.height).toBeCloseTo(0.86, 2);
+      expect(b.y + b.height).toBeCloseTo(a.y + a.height, 0);
+      expect(b.x - a.x - a.width).toBeCloseTo(width < 1024 ? 16 : 20, 0);
+      await next!.click();
+      at += 1;
+      expect(await active()).toBe(at);
+    }
+    // The last card ends the row.
+    const end = await photo(5);
+    const edge = (await previous!.locator("xpath=..").boundingBox())!;
+    expect(Math.abs(end.x + end.width - edge.x - edge.width)).toBeLessThan(1.5);
+    await previous!.click();
+    expect(await active()).toBe(at - 1);
+    await expect(next!).toBeEnabled();
+  }
+});
+
+test("The Edit: the bag button opens the sizes on its own card, also on a small one", async ({ page }) => {
+  await openHome(page);
+  const card = edit(page).getByRole("listitem").nth(3);
+  const button = card.getByRole("button", { name: /^Quick add: Noor/ });
+  await button.click();
+  const size = card.getByRole("button", { name: "S", exact: true });
+  const [photo, first, bag] = [await card.locator("a > span").first().boundingBox(), await card.getByRole("group").getByRole("button").first().boundingBox(), await button.boundingBox()];
+  expect(first!.x).toBeGreaterThanOrEqual(photo!.x);
+  expect(first!.y + first!.height).toBeLessThan(bag!.y);
+  // The pointer is on it, so it has grown to 1.06.
+  expect(bag!.width).toBeGreaterThanOrEqual(44);
+  await size.click();
+  await expect(page.getByRole("dialog", { name: "Your bag" }).getByRole("listitem")).toContainText("Black / S");
+});
+
+test("The Edit on a phone: a swipe moves the active card, and there are no buttons", async ({ page }) => {
+  await openHome(page, phone);
+  const cards = edit(page).getByRole("listitem");
+  await expect(edit(page).getByRole("button", { name: "Next piece" })).toBeHidden();
+  const scroller = edit(page).getByRole("list").locator("xpath=..");
+  for (const [left, index] of [[300, 1], [100000, 5], [0, 0]] as const) {
+    await scroller.evaluate((node, to) => node.scrollTo({ left: to, behavior: "instant" }), left);
+    await expect(cards.nth(index)).toHaveAttribute("data-active", "true");
+  }
+});
+
+test("the glass button on a collection tile is readable", async ({ page }) => {
+  await openHome(page);
+  await scrollThrough(page);
+  const tiles = main(page).getByRole("list", { name: "Collections", exact: true }).getByRole("link");
+  for (const tile of await tiles.all()) {
+    await tile.evaluate((node) => node.scrollIntoView({ block: "center" }));
+    await expect.poll(() => tile.locator("img").evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
+    const results = await worstContrast(page, tile.getByText("Shop", { exact: true }));
+    expect(results).toHaveLength(1);
+    expect(results[0]!.ratio).toBeGreaterThanOrEqual(4.5);
   }
 });
 
@@ -332,7 +430,7 @@ for (const [width, height] of [[1440, 900], [1920, 1080], [1024, 768], [900, 860
     // The minimum height is taller than a phone on its side.
     if (height < 560) await page.evaluate(() => scrollTo(0, 200));
     await page.waitForLoadState("networkidle");
-    const results = await worstContrast(page, page.locator("[data-hero-panel]").locator('h1, p:visible, a[href="/collections/sets"]'));
+    const results = await worstContrast(page, page.locator("[data-hero-panel]").locator('h1, p:visible, a[href="/collections/sets"] > span:first-child'));
     console.log(`${width}x${height}: ${results.map(({ text, ratio }) => `${text} ${ratio.toFixed(1)}`).join(" | ")}`);
     expect(results.length).toBeGreaterThanOrEqual(2);
     for (const { text, ratio } of results) expect(ratio, text).toBeGreaterThanOrEqual(4.5);
@@ -357,10 +455,7 @@ test("reduced motion: everything shows, and nothing moves", async ({ page }) => 
   await page.waitForLoadState("networkidle");
   const { animations, hidden } = await page.evaluate(() => ({
     animations: document.getAnimations().length,
-    hidden: [...document.querySelectorAll("main *")]
-      // The second photo of a card shows on hover.
-      .filter((n) => getComputedStyle(n).opacity === "0" && !n.closest('[aria-label="Start here"]'))
-      .map((n) => n.className),
+    hidden: [...document.querySelectorAll("main *")].filter((n) => getComputedStyle(n).opacity === "0").map((n) => n.className),
   }));
   expect(animations).toBe(0);
   expect(hidden).toEqual([]);

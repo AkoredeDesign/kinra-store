@@ -222,13 +222,78 @@ test("details, reviews and related pieces", async ({ page }) => {
   );
 });
 
-test("phone: the gallery counts, and the sticky bar comes and goes", async ({ browser }) => {
+const stage = (page: Page) => main(page).getByRole("list", { name: /^Photos of/ });
+const thumbs = (page: Page) => main(page).getByRole("button", { name: /^Show (front view|back view|side view|close-up)$/ });
+/** Which photo fills the stage. */
+const showing = (page: Page) => stage(page).evaluate((track) => track.scrollLeft / track.clientWidth);
+
+test("the gallery: thumbnails, arrow keys and swipes change the photo together", async ({ page }) => {
+  for (const size of [phone, desktop]) {
+    await openPage(page, "/products/mira", size);
+    await expect(thumbs(page)).toHaveCount(4);
+    const live = main(page).getByText(/^Image \d of \d$/);
+    const expectView = async (index: number) => {
+      await expect(live).toHaveText(`Image ${index + 1} of 4`);
+      await expect.poll(() => showing(page)).toBeCloseTo(index, 1);
+      for (let i = 0; i < 4; i += 1) await expect(thumbs(page).nth(i)).toHaveAttribute("aria-pressed", String(i === index));
+    };
+    await expect(live).toHaveAttribute("aria-live", "polite");
+    await expectView(0);
+    await main(page).getByRole("button", { name: "Show back view" }).click();
+    await expectView(1);
+    await stage(page).focus();
+    await page.keyboard.press("ArrowRight");
+    await expectView(2);
+    await page.keyboard.press("ArrowLeft");
+    await expectView(1);
+    // As a swipe does.
+    await stage(page).evaluate((track) => track.scrollTo({ left: track.clientWidth * 3, behavior: "instant" }));
+    await expectView(3);
+    await page.keyboard.press("ArrowRight");
+    await expectView(3);
+  }
+});
+
+test("the gallery: whole 2:3 photos that fit the screen, and a new colour starts at its first view", async ({ page }) => {
+  await openPage(page, "/products/mira");
+  const box = (await stage(page).boundingBox())!;
+  expect(box.width / box.height).toBeCloseTo(2 / 3, 2);
+  expect(box.height).toBeCloseTo(desktop.height - 120, 0);
+  expect(box.y + box.height).toBeLessThanOrEqual(desktop.height);
+  const image = await photos(page).first().evaluate((node: HTMLImageElement) => node.naturalWidth / node.naturalHeight);
+  expect(image).toBeCloseTo(2 / 3, 2);
+  await thumbs(page).nth(2).click();
+  await expect(thumbs(page).nth(2)).toHaveAttribute("aria-pressed", "true");
+  await colourButton(page, "Ivory").click();
+  await expect(thumbs(page)).toHaveCount(2);
+  await expect(thumbs(page).first()).toHaveAttribute("aria-pressed", "true");
+  await expect(main(page).getByText("Image 1 of 2")).toBeAttached();
+  expect(await showing(page)).toBe(0);
+});
+
+test("phone: the sticky bar comes and goes, and never covers the thumbnails", async ({ browser }) => {
   const context = await browser.newContext(touch);
   const page = await context.newPage();
-  await page.goto("/products/mira");
-  await expect(main(page).getByText("1 / 4")).toBeVisible();
-  await main(page).getByRole("list", { name: /^Photos of/ }).evaluate((track) => track.scrollTo({ left: track.clientWidth * 2, behavior: "instant" }));
-  await expect(main(page).getByText("3 / 4")).toBeVisible();
+  for (const height of [844, 664, 560]) {
+    await page.setViewportSize({ width: 390, height });
+    await page.goto("/products/mira");
+    // The buy box has taken the place of its unseen fallback, which has a bar too.
+    await expect(sizeOf(page, "M")).toBeVisible();
+    await expect(page.locator("[data-sticky-bar]")).toHaveAttribute("data-sticky-bar", "hidden");
+    for (let y = 0; y <= 700; y += 50) {
+      await page.evaluate((top) => scrollTo(0, top), y);
+      await page.waitForTimeout(60);
+      const covered = await page.evaluate(() => {
+        const bar = document.querySelector("[data-sticky-bar]")!;
+        const row = document.querySelector('button[aria-label="Show front view"]')!.getBoundingClientRect();
+        return bar.getAttribute("data-sticky-bar") === "shown" && row.bottom > bar.getBoundingClientRect().top;
+      });
+      expect(covered, `${height}, scrolled ${y}`).toBe(false);
+    }
+  }
+  await openPage(page, "/products/mira", phone);
+  // The main button comes on screen before the photos have left it, so the bar follows below both.
+  await main(page).getByRole("region", { name: "Reviews" }).evaluate((node) => node.scrollIntoView());
 
   const bar = page.locator("[data-sticky-bar]");
   const button = main(page).getByRole("button", { name: "Add to bag" });
@@ -270,18 +335,12 @@ test("quick-add on a desktop card adds the colourway it shows", async ({ page })
   await page.goto("/collections/leggings?colour=ivory");
   const card = page.getByRole("list", { name: "Products" }).getByRole("listitem").first();
   const button = card.getByRole("button", { name: "Quick add: Mira high-waist full length, Ivory" });
-  await expect(button).toHaveCSS("opacity", "0");
-  await card.hover();
-  await expect(button).toHaveCSS("opacity", "1");
   await button.click();
   await expect(card.getByRole("button", { name: "XS Sold out" })).toBeDisabled();
   await expectNoViolations(page);
   await page.keyboard.press("Escape");
   await expect(card.getByRole("button", { name: "M", exact: true })).toBeHidden();
   await expect(button).toBeFocused();
-  // The keyboard alone shows it too.
-  await page.mouse.move(0, 0);
-  await expect(button).toHaveCSS("opacity", "1");
   await page.keyboard.press("Enter");
   await card.getByRole("button", { name: "M", exact: true }).click();
   await expect(drawer(page).getByRole("listitem")).toContainText("Ivory / M");

@@ -49,13 +49,14 @@ async function measure(browser, url, width, height) {
   const response = await page.goto(url, { waitUntil: "load", timeout: 120_000 });
   if (!response?.ok()) throw new Error(`${url} answered ${response?.status()}`);
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(1500);
+  // Until the first screen has entered: see MOTION.md.
+  await page.waitForTimeout(2500);
   const total = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y <= total; y += Math.round(height / 2)) {
     await page.evaluate((top) => scrollTo(0, top), y);
     await page.waitForTimeout(150);
   }
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(2000);
   const shifts = await page.evaluate(() => window.__shifts);
   await context.close();
   return shifts;

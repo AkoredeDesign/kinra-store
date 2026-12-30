@@ -4,7 +4,8 @@ import { defineConfig } from "@playwright/test";
 /**
  * Serves the existing production build (run `npm run build` first) and uses
  * the installed Google Chrome. One worker: this laptop runs out of memory
- * with two.
+ * with two. Motion is off by default, which is faster and always the same;
+ * a test that needs it turns it on with test.use, as motion.spec.ts does.
  */
 const port = Number(process.env.E2E_PORT ?? 3310);
 if (!existsSync(".next/BUILD_ID")) {
@@ -16,7 +17,7 @@ export default defineConfig({
   workers: 1,
   reporter: [["list"]],
   outputDir: "./test-results",
-  use: { baseURL: `http://localhost:${port}`, channel: "chrome" },
+  use: { baseURL: `http://localhost:${port}`, channel: "chrome", contextOptions: { reducedMotion: "reduce" } },
   webServer: {
     command: `node node_modules/next/dist/bin/next start -p ${port}`,
     url: `http://localhost:${port}/`,
