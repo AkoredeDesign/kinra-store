@@ -1,0 +1,233 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+
+/* Phones: one card and part of the next, up to the last card. From 600px
+   exactly --shown cards fill the row; --sizes is the sum of theirs. */
+.carousel {
+  --gap: var(--space-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-top: calc(-1 * var(--space-4));
+  container-type: inline-size;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.line {
+  color: var(--color-text-muted);
+}
+
+.controls {
+  display: none;
+  gap: var(--space-2);
+}
+
+.previous,
+.next {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    opacity var(--motion-duration-ui) var(--motion-ease),
+    transform var(--motion-duration-ui) var(--motion-ease);
+}
+
+.previous svg {
+  transform: rotate(180deg);
+}
+
+.next {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.controls [aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Out to the page edges, so that cards slide off the screen and not off a line
+   inside it. Padded on every side for the focus rings. */
+.scroller {
+  --width: 84cqi;
+  overflow-x: auto;
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--page-gutter));
+  padding: var(--space-2) var(--page-gutter);
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--page-gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cut to the length that puts the last card at the end of the row: the places
+   go on further than the smaller cards in them. */
+.row {
+  display: flex;
+  gap: var(--gap);
+  width: calc(6 * var(--width) + 5 * var(--gap) + 2 * var(--space-2));
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+  overflow-x: clip;
+}
+
+.place {
+  position: relative;
+  flex: none;
+  width: var(--width);
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: start;
+}
+
+/* The bag button and its sizes follow the visible card: see quick-add.module.css.
+   No shade from there: it would be as wide as the place and fall on the next card. */
+.card {
+  --quick-inset: var(--space-5);
+  --quick-gap: 20px;
+  --quick-scrim: 0;
+  --quick-shift: translateX(calc((var(--size) - 1) * var(--width)));
+  --quick-width: calc(var(--size) * var(--width) - 2 * var(--space-3));
+  height: 100%;
+  transform: translateX(calc(var(--shift) * var(--width)));
+  transition: transform var(--motion-duration-step) var(--motion-ease);
+}
+
+/* As large as the place; only the visible card in it takes the pointer. */
+.link {
+  position: absolute;
+  inset: 0;
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  pointer-events: none;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible .frame {
+  outline: calc(2px / var(--size)) solid var(--color-focus);
+  outline-offset: calc(3px / var(--size));
+}
+
+.frame {
+  --reveal-radius: calc(var(--radius-hero) / var(--size));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-hero) / var(--size));
+  transform: scale(var(--size));
+  transform-origin: 0 100%;
+  transition:
+    transform var(--motion-duration-step) var(--motion-ease),
+    border-radius var(--motion-duration-step) var(--motion-ease);
+  pointer-events: auto;
+}
+
+/* The scrim behind the glass. */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(to top, var(--color-glass-scrim), transparent);
+}
+
+/* Only its width changes with the card, and the text stays on one line, so
+   nothing in it moves. */
+.panel {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  display: grid;
+  align-content: center;
+  width: calc(var(--size) * var(--width) - 2 * var(--space-3));
+  height: 68px;
+  padding: 0 64px 0 var(--space-4);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 20px;
+  background: var(--color-glass-scrim);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: width var(--motion-duration-step) var(--motion-ease);
+  pointer-events: auto;
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+  .photo {
+    transition: transform var(--motion-duration-zoom) var(--motion-ease);
+  }
+
+  .controls button:not([aria-disabled="true"]):hover {
+    transform: scale(1.06);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .link:hover .photo {
+    transform: scale(1.04);
+  }
+}
+
+@media (min-width: 600px) {
+  .carousel {
+    --shown: 2;
+    --sizes: 1.86;
+  }
+
+  .scroller {
+    --width: calc((100cqi - (var(--shown) - 1) * var(--gap)) / var(--sizes));
+  }
+
+  .row {
+    width: calc(100cqi + (6 - var(--shown)) * (var(--width) + var(--gap)) + 2 * var(--space-2));
+  }
+
+  .controls {
+    display: flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel {
+    --gap: 20px;
+    --shown: 3;
+    --sizes: 2.58;
+  }
+}
+
+@media (min-width: 1200px) {
+  .carousel {
+    --shown: 4;
+    --sizes: 3.3;
+  }
+}

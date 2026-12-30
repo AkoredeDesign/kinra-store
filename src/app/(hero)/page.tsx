@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
-import { Activities, Closing, Collections, Colours, Details, Featured, SampleReviews } from "@/components/home/sections";
+import { Activities, Closing, Collections, Colours, Details, SampleReviews } from "@/components/home/sections";
+import { TheEdit } from "@/components/home/the-edit";
 import styles from "@/components/home/sections.module.css";
 import { ScrollBand } from "@/components/motion/scroll-band";
 import { filterLabels } from "@/lib/filters";
@@ -23,9 +24,9 @@ export default function HomePage() {
     <div className={styles.page}>
       <Hero />
       <ScrollBand words={Object.values(filterLabels.activity)} />
+      <TheEdit />
       <Collections />
       <Activities />
-      <Featured />
       <Details />
       <Colours />
       <SampleReviews />

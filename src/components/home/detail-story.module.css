@@ -29,6 +29,10 @@
   border-radius: var(--radius-card);
 }
 
+.mask {
+  --reveal-radius: var(--radius-card);
+}
+
 .name {
   font-weight: 500;
 }
@@ -76,8 +80,8 @@
     opacity: 0;
     transform: scale(1.03);
     transition:
-      opacity var(--motion-duration-base) var(--motion-ease-in-out),
-      transform var(--motion-duration-base) var(--motion-ease-out);
+      opacity var(--motion-duration-story) var(--motion-ease),
+      transform var(--motion-duration-story) var(--motion-ease);
   }
 
   .item[data-shown="true"] .photo {

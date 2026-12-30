@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Reveal } from "@/components/motion/reveal";
 import { SplitHeading } from "@/components/motion/split-heading";
 import { scrollProgress } from "@/lib/scroll-scene";
 import styles from "./detail-story.module.css";
@@ -34,13 +35,19 @@ export function DetailStory({ title, details }: { title: string; details: Detail
   }, [count]);
 
   return (
-    <section ref={track} className={styles.track} data-surface="dark" aria-labelledby="details-title">
+    <section ref={track} className={styles.track} data-surface="dark" data-parallax-scene aria-labelledby="details-title">
       <div className={styles.stage}>
         <SplitHeading id="details-title" text={title} className={`display-2 ${styles.title}`} />
         <ul className={styles.list} role="list">
           {details.map(({ name, text, photo }, i) => (
             <li key={name} className={styles.item} data-active={i === active} data-shown={i <= active} style={{ "--index": i } as CSSProperties}>
-              <div className={styles.photo}>{photo}</div>
+              <div className={styles.photo}>
+                <Reveal>
+                  <div className={styles.mask} data-reveal-image>
+                    {photo}
+                  </div>
+                </Reveal>
+              </div>
               <p className={styles.caption}>
                 <span className={styles.name}>{name}:</span> {text}
               </p>

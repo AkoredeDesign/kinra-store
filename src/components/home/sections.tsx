@@ -1,12 +1,11 @@
 import Link from "next/link";
+import { Parallax } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitHeading } from "@/components/motion/split-heading";
 import { CoverImage, ProductImage } from "@/components/product/picture";
-import { ProductRow } from "@/components/product/product-row";
 import { ReviewText } from "@/components/product/reviews";
 import { Swatch } from "@/components/product/swatch";
-import { ButtonLink } from "@/components/ui/button";
-import { ArrowIcon } from "@/components/ui/icons";
+import { Button, ButtonFace } from "@/components/ui/Button";
 import { collections } from "@/data/collections";
 import { products } from "@/data/products";
 import { reviews, REVIEWS_LABEL } from "@/data/reviews";
@@ -17,7 +16,6 @@ import { PhotoTile, tilePhoto } from "./photo-tile";
 import styles from "./sections.module.css";
 
 const ACTIVITIES: Activity[] = ["run", "studio", "train"];
-const FEATURED = ["mira", "linea", "ione", "noor"];
 const REVIEWED = ["mira", "calla", "noor"];
 
 const DETAILS = [
@@ -42,14 +40,16 @@ export function Collections() {
             <Reveal index={i}>
               <PhotoTile
                 href={`/collections/${slug}`}
-                photo={<CoverImage image={`collections/${slug}`} alt="" sizes="(min-width: 1456px) 668px, (min-width: 768px) 46vw, 92vw" className={tilePhoto} />}
+                photo={
+                  <Parallax className={styles.cover}>
+                    <CoverImage image={`collections/${slug}`} alt="" sizes="(min-width: 1456px) 724px, (min-width: 768px) 50vw, 92vw" className={tilePhoto} />
+                  </Parallax>
+                }
               >
                 <span className="display-3">{name}</span>
                 <span className={styles.row}>
                   <span>{pieces(products.filter((p) => p.collection === slug).length)}</span>
-                  <span className={styles.shop}>
-                    Shop <ArrowIcon />
-                  </span>
+                  <ButtonFace variant="glass">Shop</ButtonFace>
                 </span>
               </PhotoTile>
             </Reveal>
@@ -83,20 +83,6 @@ export function Activities() {
   );
 }
 
-export function Featured() {
-  return (
-    <section className={styles.section} aria-labelledby="featured-title">
-      <div className={styles.heading}>
-        <SplitHeading id="featured-title" text="Start here" className="display-2" />
-        <ButtonLink href="/collections" variant="outline">
-          Shop all
-        </ButtonLink>
-      </div>
-      <ProductRow label="Start here" products={FEATURED.map(find)} />
-    </section>
-  );
-}
-
 export function Details() {
   return (
     <DetailStory
@@ -104,7 +90,11 @@ export function Details() {
       details={DETAILS.map(({ image, name, text }) => ({
         name,
         text,
-        photo: <CoverImage image={image} alt="" sizes="(min-width: 1024px) 58vw, 92vw" />,
+        photo: (
+          <Parallax className={styles.cover}>
+            <CoverImage image={image} alt="" sizes="(min-width: 1024px) 62vw, 92vw" />
+          </Parallax>
+        ),
       }))}
     />
   );
@@ -161,7 +151,9 @@ export function Closing() {
   return (
     <section className={styles.closing} aria-labelledby="closing-title">
       <SplitHeading id="closing-title" text="Move beautifully." className="display-2" />
-      <ButtonLink href="/collections">Shop all</ButtonLink>
+      <Button href="/collections" variant="solid">
+        Shop all
+      </Button>
     </section>
   );
 }

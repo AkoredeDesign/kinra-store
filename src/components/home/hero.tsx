@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { preload } from "react-dom";
 import { Parallax } from "@/components/motion/parallax";
+import { Reveal } from "@/components/motion/reveal";
 import { SplitHeading } from "@/components/motion/split-heading";
-import { ButtonLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import { filterLabels } from "@/lib/filters";
 import { findImage, srcSet, type PreparedImage } from "@/lib/images";
 import styles from "./hero.module.css";
@@ -38,7 +39,7 @@ export function Hero() {
     <section className={styles.hero}>
       <div className={styles.panel} data-hero-panel>
         <div className={styles.media}>
-          <Parallax atTop={WIDE} className={styles.drift}>
+          <Parallax atTop className={styles.drift}>
             <picture>
               <source media={WIDE} type="image/webp" {...wide} width={desktop.width} height={desktop.height} />
               <img
@@ -56,15 +57,17 @@ export function Hero() {
           </Parallax>
         </div>
         <div className={styles.text}>
-          <SplitHeading as="h1" entrance text="Move beautifully." className={`display-1 ${styles.headline}`} />
-          <p className={styles.line}>Activewear in four quiet colours.</p>
-          <div className={styles.buttons}>
-            <ButtonLink href="/collections">Shop all</ButtonLink>
-            <ButtonLink href="/collections/sets" variant="outline">
-              Shop sets
-            </ButtonLink>
-          </div>
-          <ul className={styles.chips} aria-label="Shop by activity">
+          <SplitHeading as="h1" text="Move beautifully." className={`display-1 ${styles.headline}`} />
+          <Reveal as="p" index={2} className={styles.line}>
+            Activewear in four quiet colours.
+          </Reveal>
+          <Reveal index={3} className={styles.buttons}>
+            <Button href="/collections" variant="solid">
+              Shop all
+            </Button>
+            <Button href="/collections/sets">Shop sets</Button>
+          </Reveal>
+          <Reveal as="ul" index={4} className={styles.chips} aria-label="Shop by activity">
             {Object.entries(filterLabels.activity).map(([activity, label]) => (
               <li key={activity}>
                 <Link href={`/collections?activity=${activity}`} className={styles.chip}>
@@ -72,7 +75,7 @@ export function Hero() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </Reveal>
         </div>
       </div>
     </section>
