@@ -10,6 +10,10 @@
    exactly --shown cards fill the row; --sizes is the sum of theirs. */
 .carousel {
   --gap: var(--space-4);
+  --panel-height: 80px;
+  /* The size of the smallest card that is whole on the screen: names wrap to fit
+     its panel at every size, so that no line breaks while a card changes size. */
+  --text-size: 0.86;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
@@ -100,14 +104,21 @@
   scroll-snap-align: start;
 }
 
-/* The bag button and its sizes follow the visible card: see quick-add.module.css.
-   No shade from there: it would be as wide as the place and fall on the next card. */
+/* The bag button lies in the glass panel, from the same corner and as high, and
+   follows its right edge: see quick-add.module.css. */
 .card {
-  --quick-inset: var(--space-5);
-  --quick-gap: 20px;
-  --quick-scrim: 0;
+  --quick-top: auto;
+  --quick-bottom: var(--space-3);
+  --quick-left: var(--space-3);
+  --quick-over-width: calc(var(--width) - 2 * var(--space-3));
+  --quick-height: var(--panel-height);
+  --quick-ratio: 0;
+  --quick-button-bottom: calc((var(--panel-height) - var(--tap-target)) / 2);
+  --quick-fill: var(--color-glass-fill);
   --quick-shift: translateX(calc((var(--size) - 1) * var(--width)));
-  --quick-width: calc(var(--size) * var(--width) - 2 * var(--space-3));
+  --quick-picker-right: 0;
+  --quick-picker-bottom: calc(100% + var(--space-2));
+  --quick-picker-width: calc(var(--size) * var(--width) - 2 * var(--space-3));
   height: 100%;
   transform: translateX(calc(var(--shift) * var(--width)));
   transition: transform var(--motion-duration-step) var(--motion-ease);
@@ -153,7 +164,7 @@
   background: linear-gradient(to top, var(--color-glass-scrim), transparent);
 }
 
-/* Only its width changes with the card, and the text stays on one line, so
+/* Only its width changes with the card, and the text in it does not follow, so
    nothing in it moves. */
 .panel {
   position: absolute;
@@ -162,8 +173,8 @@
   display: grid;
   align-content: center;
   width: calc(var(--size) * var(--width) - 2 * var(--space-3));
-  height: 68px;
-  padding: 0 64px 0 var(--space-4);
+  height: var(--panel-height);
+  padding: 0 0 0 var(--space-4);
   border: 1px solid var(--color-glass-border);
   border-radius: 20px;
   background: var(--color-glass-scrim);
@@ -171,15 +182,14 @@
   backdrop-filter: blur(var(--glass-blur));
   font-size: var(--text-sm);
   line-height: 1.4;
-  white-space: nowrap;
   transition: width var(--motion-duration-step) var(--motion-ease);
   pointer-events: auto;
 }
 
+/* The panel less its padding, the button, and 8px before and 12px after that. */
 .name {
-  overflow: hidden;
+  max-width: calc(var(--text-size) * var(--width) - 2 * var(--space-3) - var(--space-4) - var(--space-2) - var(--tap-target) - var(--space-3));
   font-weight: 500;
-  text-overflow: ellipsis;
 }
 
 @media (hover: hover) {
@@ -222,6 +232,7 @@
     --gap: 20px;
     --shown: 3;
     --sizes: 2.58;
+    --text-size: 0.72;
   }
 }
 

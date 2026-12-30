@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import sharp from "sharp";
 import { collections } from "../../src/data/collections";
 import { products } from "../../src/data/products";
 
@@ -197,6 +198,51 @@ test("the second photo shows on hover, and is not downloaded on a phone", async 
   expect(requests.filter((url) => url.includes("-side-"))).toEqual([]);
   await context.close();
 });
+
+for (const kind of ["phone", "desktop"] as const) {
+  test(`the quick-add button on a ${kind}: a glass circle on the photo, with nothing behind it, and a readable icon`, async ({ browser }) => {
+    test.setTimeout(60_000);
+    const context = await browser.newContext(kind === "phone" ? { viewport: phone, isMobile: true, hasTouch: true, reducedMotion: "reduce" } : { viewport: desktop, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    // Every piece, then the lightest fabrics.
+    for (const path of ["/collections", "/collections/leggings", "/collections?colour=ivory"]) {
+      await page.goto(path);
+      const items = page.getByRole("list", { name: "Products" }).getByRole("listitem");
+      let worst = 21;
+      for (const item of await items.all()) {
+        await item.evaluate((node) => node.scrollIntoView({ block: "center" }));
+        const image = item.locator("img").first();
+        await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
+        const button = item.getByRole("button", { name: /^Quick add/ });
+        const [photo, circle] = [(await image.boundingBox())!, (await button.boundingBox())!];
+        expect([circle.width, circle.height]).toEqual([44, 44]);
+        expect(photo.x + photo.width - circle.x - circle.width).toBeCloseTo(12, 0);
+        expect(photo.y + photo.height - circle.y - circle.height).toBeCloseTo(12, 0);
+        const look = await button.evaluate((node) => {
+          const { boxShadow, borderRadius, backdropFilter } = getComputedStyle(node);
+          const over = node.closest("[data-open]")!;
+          return { boxShadow, borderRadius, backdropFilter, behind: [getComputedStyle(over).backgroundImage, getComputedStyle(over, "::before").content, getComputedStyle(over, "::after").content] };
+        });
+        expect(look).toEqual({ boxShadow: "none", borderRadius: "999px", backdropFilter: "blur(16px)", behind: ["none", "none", "none"] });
+
+        // The white icon against the worst pixel really drawn behind it.
+        const icon = (await button.locator("svg").boundingBox())!;
+        await button.locator("svg").evaluate((node) => (node.style.visibility = "hidden"));
+        const pixels = await sharp(await page.screenshot({ clip: icon })).removeAlpha().raw().toBuffer();
+        for (let i = 0; i < pixels.length; i += 3) {
+          const [r, g, b] = [0, 1, 2].map((c) => {
+            const v = pixels[i + c]! / 255;
+            return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+          });
+          worst = Math.min(worst, 1.05 / (0.2126 * r! + 0.7152 * g! + 0.0722 * b! + 0.05));
+        }
+      }
+      console.log(`${kind} ${path}: the icon has at least ${worst.toFixed(1)}:1`);
+      expect(worst).toBeGreaterThanOrEqual(3);
+    }
+    await context.close();
+  });
+}
 
 for (const path of ["/collections", ...collections.map((c) => `/collections/${c.slug}`)]) {
   test(`${path}: axe and horizontal overflow`, async ({ page }) => {

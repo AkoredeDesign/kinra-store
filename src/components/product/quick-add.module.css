@@ -1,62 +1,47 @@
-/* Exactly over the 4:5 photo. Only the buttons take the pointer: the rest of
-   the photo stays part of the card's link. The --quick-* properties are for the
-   cards of The Edit, which change size: the-edit.module.css. */
+/* Exactly over the 4:5 photo: the padding makes the height. Only the buttons
+   take the pointer: the rest of the photo stays part of the card's link. The
+   --quick-* properties are for the cards of The Edit, where this lies over the
+   glass panel instead: the-edit.module.css. */
 .over {
   position: absolute;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  isolation: isolate;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  padding: var(--quick-inset, var(--space-3));
-  border-radius: var(--radius-card);
+  top: var(--quick-top, 0);
+  bottom: var(--quick-bottom, auto);
+  left: var(--quick-left, 0);
+  width: var(--quick-over-width, 100%);
+  height: var(--quick-height, 0);
+  padding-bottom: var(--quick-ratio, 125%);
   color: var(--color-text-inverse);
   pointer-events: none;
   transform: var(--quick-shift, none);
   transition: transform var(--motion-duration-step) var(--motion-ease);
 }
 
-/* The scrim behind the glass: only around the button until the sizes open. */
-.over::before,
-.over::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 60%;
-  background: linear-gradient(to top, var(--color-glass-scrim), transparent);
-  opacity: 0;
-  transition: opacity var(--motion-duration-ui) var(--motion-ease);
-}
-
-.over::after {
-  z-index: -1;
-  /* Eased, so that it reads as a soft shade and not as a disc. */
-  background: radial-gradient(
-    circle at calc(100% - 34px) calc(100% - 34px),
-    var(--color-glass-scrim-strong) 20px,
-    color-mix(in srgb, var(--color-glass-scrim-strong) 45%, transparent) 36px,
-    color-mix(in srgb, var(--color-glass-scrim-strong) 14%, transparent) 60px,
-    transparent 92px
-  );
-  opacity: var(--quick-scrim, 1);
-}
-
 .hover {
   display: none;
 }
 
-/* .over .round and not .round: it has to win from .iconButton in either order. */
+/* Its own fill keeps the icon readable over any photo, so nothing lies behind it.
+   .over .round and not .round: it has to win from .iconButton in either order. */
 .over .round {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--quick-button-bottom, var(--space-3));
   border: 1px solid var(--color-glass-fill-border);
-  background: var(--color-glass-fill);
+  background: var(--quick-fill, var(--color-glass-scrim));
   -webkit-backdrop-filter: blur(var(--glass-blur));
   backdrop-filter: blur(var(--glass-blur));
   pointer-events: auto;
   transition:
     border-color var(--motion-duration-ui) var(--motion-ease),
     transform var(--motion-duration-ui) var(--motion-ease);
+}
+
+/* The sizes open above the button, which stays where it was pressed. */
+.picker {
+  position: absolute;
+  right: var(--quick-picker-right, var(--space-3));
+  bottom: var(--quick-picker-bottom, calc(var(--space-3) + var(--tap-target) + var(--space-2)));
+  max-width: var(--quick-picker-width, calc(100% - 2 * var(--space-3)));
 }
 
 .picker .chip {
@@ -106,18 +91,8 @@
     display: none;
   }
 
-  /* The sizes open above the button, which stays where it was pressed. */
   .hover {
-    position: relative;
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: flex-end;
-    gap: var(--quick-gap, var(--space-2));
-    max-width: var(--quick-width, 100%);
-  }
-
-  .over[data-open="true"]::before {
-    opacity: var(--quick-scrim, 1);
+    display: contents;
   }
 
   .over .round:hover {
