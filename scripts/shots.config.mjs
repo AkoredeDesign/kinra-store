@@ -24,6 +24,14 @@ export const sampleBag = [
 export const devSets = [];
 
 export const shots = {
+  "phase-3c": [
+    { name: "hero", path: "/", size: "desktop" },
+    { name: "the-edit", path: "/", size: "desktop", scrollTo: "section[aria-labelledby=edit-title]", past: -0.15 },
+    { name: "the-edit", path: "/", size: "phone", scrollTo: "section[aria-labelledby=edit-title]", past: -0.15 },
+    { name: "product", path: "/products/mira", size: "desktop" },
+    { name: "product", path: "/products/mira", size: "phone" },
+    { name: "glass-button", path: "/", size: "desktop", selector: "ul[aria-label=Collections] a", hover: "ul[aria-label=Collections] a >> nth=0" },
+  ],
   "phase-0": [
     { name: "home", path: "/", size: "phone" },
     { name: "home", path: "/", size: "laptop" },
@@ -42,7 +50,7 @@ export const shots = {
     { name: "home-top", path: "/", size: "phone" },
     { name: "collections-activities", path: "/", size: "desktop", selector: "section[aria-labelledby=collections-title]", with: "section[aria-labelledby=activities-title]" },
     { name: "detail-story", path: "/", size: "desktop", scrollTo: "section[aria-labelledby=details-title]", past: 1 },
-    { name: "mid-page", path: "/", size: "phone", scrollTo: "section[aria-labelledby=featured-title]", past: -0.15 },
+    { name: "mid-page", path: "/", size: "phone", scrollTo: "section[aria-labelledby=edit-title]", past: -0.15 },
     { name: "header-glass-light", path: "/", size: "desktop", clip: { x: 0, y: 0, width: 1440, height: 130 } },
   ],
   "phase-3b": [

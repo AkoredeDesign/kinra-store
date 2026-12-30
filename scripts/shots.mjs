@@ -37,6 +37,8 @@ try {
     const response = await page.goto(server.url + shot.path, { waitUntil: "networkidle", timeout: dev ? 120_000 : 30_000 });
     if (!response?.ok()) throw new Error(`${shot.path} answered ${response?.status()}`);
     await page.evaluate(() => document.fonts.ready);
+    // The first screen enters: see MOTION.md.
+    await page.waitForTimeout(3000);
     // The development server's own badge. A tall element is captured on a taller
     // screen, where the fixed header and the parked skip link would cover it.
     const fixed = shot.selector ? 'header, a[href="#main"] { visibility: hidden; }' : "";
@@ -47,12 +49,12 @@ try {
     }
     if (shot.hover) {
       await page.locator(shot.hover).hover();
-      await page.waitForTimeout(1000);
+      await page.waitForTimeout(3000);
     }
     if (shot.selector) {
       // Lets a reveal finish.
       await page.locator(shot.selector).first().scrollIntoViewIfNeeded();
-      await page.waitForTimeout(1200);
+      await page.waitForTimeout(3000);
     }
     if (shot.scrollTo) {
       const top = await page.locator(shot.scrollTo).evaluate((node) => node.getBoundingClientRect().top + scrollY);
@@ -62,12 +64,12 @@ try {
         await page.waitForTimeout(100);
       }
       await page.evaluate((to) => scrollTo(0, to), top + shot.past * size.height);
-      await page.waitForTimeout(1500);
+      await page.waitForTimeout(3000);
     }
     const file = `${dir}/${shot.name}-${size.width}x${size.height}${step ? `-${step}` : ""}.png`;
     if (shot.with) {
       await page.locator(shot.with).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(1500);
+      await page.waitForTimeout(3000);
       const [first, second] = [await page.locator(shot.selector).boundingBox(), await page.locator(shot.with).boundingBox()];
       const scrolled = await page.evaluate(() => scrollY);
       const clip = { x: 0, y: first.y + scrolled, width: size.width, height: second.y + second.height - first.y };
