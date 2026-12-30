@@ -24,6 +24,12 @@ export const sampleBag = [
 export const devSets = [];
 
 export const shots = {
+  "phase-3d": [
+    { name: "edit-card", path: "/", size: "phone", selector: "ul[aria-label='The Edit'] > li" },
+    { name: "collection-card", path: "/collections/leggings", size: "phone", selector: "ul[aria-label=Products] > li" },
+    { name: "hero-to-edit", path: "/", size: "phone", scrollTo: "[data-band]", past: -0.4 },
+    { name: "footer-end", path: "/", size: "desktop", scrollTo: "footer", past: 5 },
+  ],
   "phase-3c": [
     { name: "hero", path: "/", size: "desktop" },
     { name: "the-edit", path: "/", size: "desktop", scrollTo: "section[aria-labelledby=edit-title]", past: -0.15 },
