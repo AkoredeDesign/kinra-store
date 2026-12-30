@@ -47,6 +47,18 @@ function onceInView(element: Element, play: () => void): () => void {
 }
 
 /**
+ * A frame later: reading the animations at once would make the browser work out
+ * the styles again for each of the elements that enter together.
+ */
+function finishWhenStill(element: HTMLElement) {
+  requestAnimationFrame(() => {
+    void Promise.allSettled(element.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => {
+      element.dataset.reveal = "done";
+    });
+  });
+}
+
+/**
  * Takes over an element that CSS hides from the first paint (data-reveal="wait",
  * with a failsafe in CSS) and plays its entrance once. `play` must set
  * data-reveal to "shown"; when the movement is over it becomes "done", which
@@ -54,7 +66,12 @@ function onceInView(element: Element, play: () => void): () => void {
  */
 export function playOnce(element: HTMLElement, play: () => void): (() => void) | undefined {
   const state = element.dataset.reveal;
-  if (state === "shown" || state === "done" || prefersReducedMotion()) return;
+  if (state === "done" || prefersReducedMotion()) return;
+  // Already played by EarlyEntrance.
+  if (state === "shown") {
+    finishWhenStill(element);
+    return;
+  }
   const hidden = "revealGroup" in element.dataset ? element.firstElementChild : element;
   if (!hidden || (!isBelowScreen(element) && getComputedStyle(hidden).opacity !== "0")) {
     element.dataset.reveal = "done";
@@ -63,12 +80,6 @@ export function playOnce(element: HTMLElement, play: () => void): (() => void) |
   element.dataset.reveal = "hidden";
   return onceInView(element, () => {
     play();
-    // A frame later: reading the animations here would make the browser work out
-    // the styles again for each of the elements that enter together.
-    requestAnimationFrame(() => {
-      void Promise.allSettled(element.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => {
-        element.dataset.reveal = "done";
-      });
-    });
+    finishWhenStill(element);
   });
 }

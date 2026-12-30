@@ -177,8 +177,8 @@ test.describe("with motion", () => {
   test("the headline rises once, and shows without the script", async ({ page, browser, baseURL }) => {
     await openHome(page);
     const h1 = page.locator("h1");
-    await expect(h1.locator("[data-shown=true]")).toHaveCount(2);
-    await expect(h1.locator("span")).toHaveCount(0);
+    await expect(h1).toHaveText("Move beautifully.");
+    await expect(h1).toHaveAttribute("data-reveal", "done");
     await expect(h1).toHaveCSS("opacity", "1");
 
     const noScript = await browser.newContext({ javaScriptEnabled: false });
@@ -187,14 +187,25 @@ test.describe("with motion", () => {
     await expect(plain.locator("h1")).toHaveCSS("opacity", "1", { timeout: 1000 });
     await noScript.close();
 
-    // Scripting is on but no script arrives: the failsafe shows the headline and moves nothing.
+    // Scripting is on but no script file arrives: the headline still rises, and
+    // the failsafe shows the headings further down and moves nothing.
     await page.route("**/*.js*", (route) => route.abort());
     await page.goto("/", { waitUntil: "commit" });
+    const next = page.locator("#collections-title");
+    await next.waitFor({ state: "attached" });
+    const before = await next.boundingBox();
+    await expect(next).toHaveCSS("opacity", "0");
+    await expect(h1).toHaveAttribute("data-reveal", "shown");
+    await expect(next).toHaveCSS("opacity", "1", { timeout: 5000 });
+    expect((await next.boundingBox())!.height).toBe(before!.height);
+
+    // Not even the fonts: the failsafe shows the headline.
+    await page.route("**/*.woff2*", () => undefined);
+    await page.goto("/", { waitUntil: "commit" });
     await h1.waitFor({ state: "attached" });
-    const before = await h1.boundingBox();
     await expect(h1).toHaveCSS("opacity", "0");
-    await expect(h1).toHaveCSS("opacity", "1", { timeout: 8000 });
-    expect((await h1.boundingBox())!.height).toBe(before!.height);
+    await expect(h1).toHaveCSS("opacity", "1", { timeout: 5000 });
+    await expect(h1.locator("span span").first()).toHaveCSS("transform", /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
   });
 });
 
@@ -589,7 +600,6 @@ test("the header is light glass over the hero and solid after it", async ({ page
 for (const [width, height] of [[1440, 900], [1920, 1080], [1024, 768], [900, 860], [768, 1024], [768, 900], [667, 375], [390, 844], [390, 664], [320, 640]] as const) {
   test(`the hero text is readable over the photo at ${width}x${height}`, async ({ page }) => {
     await openHome(page, { width, height });
-    await expect(page.locator("h1 span")).toHaveCount(0);
     await expect(page.locator("h1")).toHaveCSS("opacity", "1");
     // The minimum height is taller than a phone on its side.
     if (height < 560) await page.evaluate(() => scrollTo(0, 200));

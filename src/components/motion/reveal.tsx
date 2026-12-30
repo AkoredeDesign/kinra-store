@@ -38,6 +38,8 @@ export function Reveal({ as: Tag = "div", index = 0, group = false, className, c
       className={[styles.reveal, group ? styles.group : styles.single, className].filter(Boolean).join(" ")}
       style={group ? undefined : ({ "--index": index } as CSSProperties)}
       data-reveal="wait"
+      // EarlyEntrance may have played it before React arrives.
+      suppressHydrationWarning
       data-reveal-group={group ? "" : undefined}
     >
       {children}

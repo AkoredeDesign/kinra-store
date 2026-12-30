@@ -48,6 +48,7 @@ In `src/components/motion`, shown on `/dev/motion` (development only).
 | --- | --- | --- |
 | `Reveal` | Fades its content in and lifts it 48 px, once. `index` staggers siblings; `group` lets the children enter in turn. The photo inside anything marked `data-reveal-image` also settles from 1.12. | CSS |
 | `SplitHeading` | Raises a heading line by line from behind a mask, once, then goes back to plain text. | CSS |
+| `EarlyEntrance` | A few inline lines at the end of the hero's text: they start its entrance when the fonts are ready, without waiting for the page's scripts. The headline (`src/components/home/hero-heading.tsx`) is therefore split into words in the server's HTML. | CSS |
 | `ScrollBand` | A black band with a row of large words that slides from right to left while the page scrolls. The words wrap instead under reduced motion or without JavaScript. No page uses it since Phase 3d. | GSAP |
 | `Parallax` | Drifts a photo inside its frame. `atTop` for the hero: it starts uncropped where it is and falls behind. `data-parallax-scene` on a section makes the section set the pace (the pinned detail story). | GSAP |
 | `SmoothScroll` | Smooths the wheel. | Lenis |

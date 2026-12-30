@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { preload } from "react-dom";
+import { EarlyEntrance } from "@/components/motion/early-entrance";
 import { Parallax } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
-import { SplitHeading } from "@/components/motion/split-heading";
 import { Button } from "@/components/ui/Button";
 import { filterLabels } from "@/lib/filters";
 import { findImage, srcSet, type PreparedImage } from "@/lib/images";
+import { HeroHeading } from "./hero-heading";
 import styles from "./hero.module.css";
 
 /* The desktop photo needs a panel wider than it is tall: in an upright one it
@@ -57,7 +58,7 @@ export function Hero() {
           </Parallax>
         </div>
         <div className={styles.text}>
-          <SplitHeading as="h1" text="Move beautifully." className={`display-1 ${styles.headline}`} />
+          <HeroHeading text="Move beautifully." className={`display-1 ${styles.headline}`} />
           <Reveal as="p" index={2} className={styles.line}>
             Activewear in four quiet colours.
           </Reveal>
@@ -76,6 +77,7 @@ export function Hero() {
               </li>
             ))}
           </Reveal>
+          <EarlyEntrance />
         </div>
       </div>
     </section>

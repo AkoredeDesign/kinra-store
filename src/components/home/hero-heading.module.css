@@ -1,0 +1,41 @@
+.word {
+  display: inline-block;
+}
+
+/* Only until the words are up. The mask is larger than the word, so descenders
+   and overhangs are not cut. */
+.heading:not([data-reveal="done"]) .word {
+  clip-path: inset(-0.1em -0.1em -0.25em);
+}
+
+.text {
+  display: inline-block;
+}
+
+/* The states are those of reveal.module.css, with the same failsafe. */
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .heading:is([data-reveal="wait"], [data-reveal="hidden"]) {
+    opacity: 0;
+  }
+
+  .heading:is([data-reveal="wait"], [data-reveal="hidden"]) .text {
+    transform: translateY(135%);
+  }
+
+  .heading[data-reveal="wait"],
+  .heading[data-reveal="wait"] .text {
+    animation: undo 1ms var(--motion-entrance-failsafe) forwards;
+  }
+
+  .heading[data-reveal="shown"] .text {
+    transition: transform var(--motion-duration-heading) var(--motion-ease);
+    transition-delay: calc(var(--index) * var(--motion-stagger));
+  }
+}
+
+@keyframes undo {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

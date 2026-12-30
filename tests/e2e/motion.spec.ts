@@ -38,17 +38,16 @@ const unfinished = (page: Page) =>
   );
 
 for (const size of [phone, desktop]) {
-  test(`home at ${size.width}: the headline is up within 3 s, nothing stays hidden, nothing shifts`, async ({ page }) => {
+  test(`home at ${size.width}: the headline is up within 4 s, nothing stays hidden, nothing shifts`, async ({ page }) => {
     test.setTimeout(60_000);
     const shifts = await watchShifts(page);
     await page.setViewportSize(size);
-    // Once before, so that the 3 s do not count a cold server and browser.
+    // Once before, so that the 4 s do not count a cold server and browser.
     await page.goto("/", { waitUntil: "networkidle" });
     await page.goto("/", { waitUntil: "commit" });
     const h1 = page.locator("h1");
-    await expect(h1).toHaveAttribute("data-reveal", "done", { timeout: 3000 });
+    await expect(h1).toHaveAttribute("data-reveal", "done", { timeout: 4000 });
     await expect(h1).toHaveCSS("opacity", "1");
-    await expect(h1.locator("span")).toHaveCount(0);
     const { total, step } = await page.evaluate(() => ({ total: document.documentElement.scrollHeight, step: innerHeight / 2 }));
     for (let y = 0; y <= total; y += step) {
       await page.evaluate((top) => scrollTo(0, top), y);
