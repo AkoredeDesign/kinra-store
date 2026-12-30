@@ -200,7 +200,7 @@ test("the second photo shows on hover, and is not downloaded on a phone", async 
 });
 
 for (const kind of ["phone", "desktop"] as const) {
-  test(`the quick-add button on a ${kind}: a glass circle on the photo, with nothing behind it, and a readable icon`, async ({ browser }) => {
+  test(`the quick-add button on a ${kind}: a clear circle on the photo, with no blur and nothing behind it, and a readable icon`, async ({ browser }) => {
     test.setTimeout(60_000);
     const context = await browser.newContext(kind === "phone" ? { viewport: phone, isMobile: true, hasTouch: true, reducedMotion: "reduce" } : { viewport: desktop, reducedMotion: "reduce" });
     const page = await context.newPage();
@@ -223,7 +223,7 @@ for (const kind of ["phone", "desktop"] as const) {
           const over = node.closest("[data-open]")!;
           return { boxShadow, borderRadius, backdropFilter, behind: [getComputedStyle(over).backgroundImage, getComputedStyle(over, "::before").content, getComputedStyle(over, "::after").content] };
         });
-        expect(look).toEqual({ boxShadow: "none", borderRadius: "999px", backdropFilter: "blur(16px)", behind: ["none", "none", "none"] });
+        expect(look).toEqual({ boxShadow: "none", borderRadius: "999px", backdropFilter: "none", behind: ["none", "none", "none"] });
 
         // The white icon against the worst pixel really drawn behind it.
         const icon = (await button.locator("svg").boundingBox())!;

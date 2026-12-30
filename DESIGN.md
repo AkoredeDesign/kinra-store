@@ -70,7 +70,7 @@ Semantic tokens are written `--color-<name>`.
 - **Sheets**: from the bottom edge, `.sheet` in `src/components/ui/overlay.module.css` (filters, quick-add, the size guide on phones).
 - **Product page**: the gallery on the left and the info column on the right from 768 px, both sticky; stacked below. Below 768 px a bar with "Add to bag" shows while the main button and the footer are off screen and the photos have left the lower two thirds of the screen, so it never covers the thumbnails.
 - **Product gallery** (`src/components/product/gallery-stage.tsx`): one stage, 28 px radius, with the whole 2:3 photo. From 768 px it is as tall as the screen less 120 px, and its width follows. The views are thumbnails (64 px, 2:3, 14 px radius) on a soft scrim at the bottom; the chosen one has a 2 px white border and is 10% larger. One thin segment per view across the top, the active one filled. Swipe, thumbnails and the arrow keys all move it. A new colour starts at its first view.
-- **Quick-add**: a sibling of the card's link, never inside it. A round 44 px glass button with a bag, 12 px from the bottom right of the photo, no shadow. Its own fill is `--color-glass-scrim`, which keeps the icon readable over any photo, so there is no scrim behind it. With a mouse the sizes open above it; on touch, in a sheet.
+- **Quick-add**: a sibling of the card's link, never inside it. A round 44 px glass button with a bag, 12 px from the bottom right of the photo, no shadow. Its own fill is `--color-glass-scrim`, which keeps the icon readable over any photo, so there is no scrim behind it, and no blur: one on every card slows scrolling. With a mouse the sizes open above it; on touch, in a sheet.
 - **The Edit** (home, after the band; never "best sellers", which is a sales claim): "The Edit" in `display-2` and a "Shop all" button, one line of text with the round previous (grey) and next (champagne) buttons, then six cards. The card at the left edge is at full size, the next at 86%, the rest at 72%, bottoms aligned: four fill the row from 1200 px, three from 1024 px, two from 600 px; on phones one and part of the next, by swipe. Each is a 4:5 photo, 28 px radius, with a dark glass panel, 80 px high: name (up to two lines, never cut) and price on the left, the bag button on the right.
 - **Band**: black, the full width of the page, directly under the hero: the activities in white capitals, `display-3`, with "/" between them. From the end of the hero to "The Edit" at most 160 px, 120 on phones.
 - **Collection banner**: `--banner-inset` (28 px, 16 on phones) from the page edges, with `--color-glass-scrim` at full strength behind the text.
@@ -87,7 +87,7 @@ Semantic tokens are written `--color-<name>`.
 | --- | --- | --- |
 | `light` (default) | White and cream | Ink border and label, ink circle, soft-white arrow |
 | `dark` | Black | White border, label and circle, ink arrow |
-| `glass` | Only over a photo with `--color-glass-scrim-strong` | 12% white fill, blur, 40% white border, white label and circle, ink arrow |
+| `glass` | Only over a photo with `--color-glass-scrim-strong` | 12% white fill, no blur (it would not show over that scrim), 40% white border, white label and circle, ink arrow |
 | `solid` | The main action | Ink pill, white label and circle, ink icon |
 
 - Label: DM Sans 500, 13 px, 0.08em tracking. 52 px high, 8 px around the circle, 24 px before the label; the circle is 36 px. Below 380 px: 48 px high with a 30 px circle, so that two fit side by side.
