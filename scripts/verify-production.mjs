@@ -2,7 +2,9 @@
 // After a merge: checks the deployed site at BASE_URL (default: SITE_URL in
 // src/lib/site-url.ts) on / and the paths given: status 200, noindex header
 // and meta, concept notice, canonical, axe, horizontal overflow. Also
-// robots.txt and that an unknown address is a real 404.
+// robots.txt, the pages in PAGES (200 and noindex), unknown addresses (a real
+// 404), one image of each kind, overflow on /products/mira on a phone, and that
+// the home page ends with its footer.
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
 import { CONCEPT_NOTICE } from "../src/lib/site.ts";
@@ -10,11 +12,30 @@ import { SITE_URL } from "../src/lib/site-url.ts";
 
 const base = (process.env.BASE_URL || SITE_URL).replace(/\/+$/, "");
 const paths = [...new Set(["/", ...process.argv.slice(2)])];
+const PAGES = [
+  "/",
+  "/collections",
+  "/collections/leggings",
+  "/collections/leggings?activity=run",
+  "/products/mira",
+  "/products/vesna?colour=graphite",
+  "/cart",
+  "/favourites",
+];
+const MISSING = ["/no-such-page", "/collections/nope", "/products/nope"];
+/** Name, the page that shows it, and what its address looks like there. */
+const IMAGES = [
+  ["hero image", "/", /\/hero\/desktop-\d+\.webp/],
+  ["product image", "/products/mira", /\/products\/[\w/-]+\.webp/],
+  ["collection cover", "/", /\/collections\/[\w/-]+\.webp/],
+];
 let failures = 0;
 function check(name, pass, detail = "") {
   if (!pass) failures += 1;
   console.log(`${pass ? "PASS" : "FAIL"}  ${name}${!pass && detail ? `  (${detail})` : ""}`);
 }
+// Not clientWidth: that counts the reserved scrollbar room and would hide 15 px.
+const overflowOf = (page) => page.evaluate(() => Math.floor(document.documentElement.scrollWidth - document.body.getBoundingClientRect().width));
 async function get(path) {
   const res = await fetch(base + path, { redirect: "manual" });
   return { status: res.status, robots: res.headers.get("x-robots-tag") ?? "", text: await res.text() };
@@ -26,8 +47,22 @@ try {
   const robots = await get("/robots.txt");
   const crawlable = /^User-Agent: \*\s*$/im.test(robots.text) && /^Allow: \/\s*$/im.test(robots.text) && !/^Disallow:\s*\S/im.test(robots.text);
   check("robots.txt allows crawling", robots.status === 200 && crawlable, `status ${robots.status}`);
-  const missing = await get("/no-such-page");
-  check("unknown address is a 404", missing.status === 404, `status ${missing.status}`);
+  for (const path of MISSING) {
+    const { status } = await get(path);
+    check(`${path} is a 404`, status === 404, `status ${status}`);
+  }
+  for (const path of PAGES.filter((p) => !paths.includes(p))) {
+    const res = await get(path);
+    check(`${path} 200`, res.status === 200, `status ${res.status}`);
+    check(`${path} noindex header`, /noindex/.test(res.robots), res.robots || "missing");
+    check(`${path} noindex meta`, /<meta name="robots" content="[^"]*noindex/.test(res.text));
+  }
+  for (const [name, path, address] of IMAGES) {
+    const src = address.exec((await get(path)).text)?.[0];
+    const res = src && (await fetch(base + src));
+    const type = res ? res.headers.get("content-type") ?? "" : "";
+    check(`${name} ${src ?? ""}`, res?.status === 200 && type.startsWith("image/"), res ? `status ${res.status}, ${type}` : `not found on ${path}`);
+  }
 
   browser = await chromium.launch({ channel: "chrome" });
   for (const path of paths) {
@@ -45,8 +80,7 @@ try {
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(base + path, { waitUntil: "networkidle" });
-      // Not clientWidth: that counts the reserved scrollbar room and would hide 15 px.
-      const overflow = await page.evaluate(() => Math.floor(document.documentElement.scrollWidth - document.body.getBoundingClientRect().width));
+      const overflow = await overflowOf(page);
       check(`${path} no overflow at ${width}`, overflow <= 0, `${overflow} px`);
       if (width === 390 || width === 1440) {
         const { violations } = await new AxeBuilder({ page }).analyze();
@@ -54,6 +88,24 @@ try {
       }
     }
     await context.close();
+  }
+
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  if (!paths.includes("/products/mira")) {
+    await page.goto(`${base}/products/mira`, { waitUntil: "networkidle" });
+    const overflow = await overflowOf(page);
+    check("/products/mira no overflow at 390", overflow <= 0, `${overflow} px`);
+  }
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${base}/`, { waitUntil: "networkidle" });
+    const { left, below } = await page.evaluate(async () => {
+      scrollTo(0, document.documentElement.scrollHeight);
+      await new Promise((done) => setTimeout(done, 500));
+      const total = document.documentElement.scrollHeight;
+      return { left: total - scrollY - innerHeight, below: total - scrollY - document.querySelector("footer").getBoundingClientRect().bottom };
+    });
+    check(`/ ends with the footer at ${width}`, Math.abs(left) <= 1 && Math.abs(below) <= 1, `${left} px left to scroll, ${below} px below the footer`);
   }
 } catch (error) {
   check(`${base} reachable`, false, error.cause?.code ?? error.message);
