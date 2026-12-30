@@ -72,6 +72,27 @@ test("content below the first screen waits, then enters when it is reached", asy
   await expect(heading).toHaveCSS("opacity", "1");
 });
 
+test("what the page flies past is shown without its entrance", async ({ page }) => {
+  await page.setViewportSize(desktop);
+  await page.goto("/", { waitUntil: "networkidle" });
+  const last = page.getByRole("heading", { name: "Move beautifully.", level: 2 });
+  await expect(last).toHaveAttribute("data-reveal", "hidden");
+  const states = await last.evaluate(async (node) => {
+    const seen: (string | undefined)[] = [];
+    new MutationObserver(() => seen.push(node.dataset.reveal)).observe(node, { attributes: true, attributeFilter: ["data-reveal"] });
+    // By the clock, about 6 pixels per millisecond, however slow the machine is.
+    const start = performance.now();
+    while (scrollY < document.documentElement.scrollHeight - innerHeight - 1) {
+      scrollTo({ top: (performance.now() - start) * 6, behavior: "instant" });
+      await new Promise(requestAnimationFrame);
+    }
+    await new Promise((done) => setTimeout(done, 300));
+    return seen;
+  });
+  expect(states).toEqual(["done"]);
+  await expect(last).toHaveCSS("opacity", "1");
+});
+
 test("the first gallery photo and the banner are opaque from the start", async ({ page }) => {
   for (const [path, image] of [["/products/mira", "[data-gallery] img"], ["/collections/leggings", "main img"]] as const) {
     await page.goto(path, { waitUntil: "commit" });

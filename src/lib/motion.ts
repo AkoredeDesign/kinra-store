@@ -45,6 +45,8 @@ export const motionLimits = {
   scrubSeconds: 1,
   /** Lenis: the share of the remaining way covered per frame. */
   scrollLerp: 0.14,
+  /** Pixels per millisecond (a laptop screen in 0.3 s): faster than this, content is shown without its entrance. */
+  flyingSpeed: 3,
   /** Content on the first screen waits this long after the fonts are ready. */
   entranceDelayMs: 60,
   /** How long the button says "Added" before the bag opens. */

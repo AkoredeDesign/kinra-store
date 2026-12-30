@@ -5,6 +5,32 @@ function isBelowScreen(element: Element): boolean {
   return element.getBoundingClientRect().top >= window.innerHeight;
 }
 
+let [lastTop, lastTime, speed, waiting] = [0, 0, 0, 0];
+
+/** The speed over the last 100 ms or so, as two events can be very close; a jump down the page is a single one, and has none. */
+function onScroll({ timeStamp }: Event) {
+  const time = timeStamp - lastTime;
+  if (time <= 0) return;
+  const top = window.scrollY;
+  speed = time < 150 ? speed + (Math.abs(top - lastTop) / time - speed) * Math.min(1, time / 100) : 0;
+  [lastTop, lastTime] = [top, timeStamp];
+}
+
+/** Follows the speed for as long as something still waits to enter. Returns the end of it. */
+function watchSpeed(): () => void {
+  if (waiting === 0) window.addEventListener("scroll", onScroll, { passive: true });
+  waiting += 1;
+  return () => {
+    waiting -= 1;
+    if (waiting === 0) window.removeEventListener("scroll", onScroll);
+  };
+}
+
+/** True while the page flies past too fast for an entrance to be seen. */
+function isFlying(): boolean {
+  return speed > motionLimits.flyingSpeed && performance.now() - lastTime < 150;
+}
+
 export function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
@@ -18,6 +44,7 @@ export function prefersReducedMotion(): boolean {
 function onceInView(element: Element, play: () => void): () => void {
   let stopped = false;
   let delay = 0;
+  const unwatch = watchSpeed();
   const failsafe = window.setTimeout(finish, ms("--motion-entrance-failsafe"));
   const observer = new IntersectionObserver(
     (entries) => {
@@ -34,7 +61,9 @@ function onceInView(element: Element, play: () => void): () => void {
   });
 
   function stop() {
+    if (stopped) return;
     stopped = true;
+    unwatch();
     window.clearTimeout(failsafe);
     window.clearTimeout(delay);
     observer.disconnect();
@@ -63,6 +92,8 @@ function finishWhenStill(element: HTMLElement) {
  * with a failsafe in CSS) and plays its entrance once. `play` must set
  * data-reveal to "shown"; when the movement is over it becomes "done", which
  * has no styles. Does nothing if it has played, or the failsafe has shown it.
+ * What is reached while the page flies past is shown without its entrance: many
+ * at once are what made fast scrolling stutter on slow machines.
  */
 export function playOnce(element: HTMLElement, play: () => void): (() => void) | undefined {
   const state = element.dataset.reveal;
@@ -79,6 +110,10 @@ export function playOnce(element: HTMLElement, play: () => void): (() => void) |
   }
   element.dataset.reveal = "hidden";
   return onceInView(element, () => {
+    if (isFlying()) {
+      element.dataset.reveal = "done";
+      return;
+    }
     play();
     finishWhenStill(element);
   });
