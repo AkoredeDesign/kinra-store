@@ -142,9 +142,11 @@ test("newsletter: a valid address gets the message, and nothing is sent or store
   await field.scrollIntoViewIfNeeded();
   await page.waitForLoadState("networkidle");
   const requests: string[] = [];
-  // Next may prefetch the site's own pages late (GET with _rsc); anything else counts.
+  // Next may prefetch the site's own pages late (GET with _rsc), and then their scripts; anything else counts.
   page.on("request", (request) => {
-    if (request.method() !== "GET" || !new URL(request.url()).searchParams.has("_rsc")) requests.push(request.url());
+    const { origin, pathname, search, searchParams } = new URL(request.url());
+    const ownFile = origin === new URL(page.url()).origin && pathname.startsWith("/_next/static/") && !search;
+    if (request.method() !== "GET" || !(ownFile || searchParams.has("_rsc"))) requests.push(request.url());
   });
 
   await field.fill("not an address");

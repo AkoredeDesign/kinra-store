@@ -3,7 +3,7 @@ import styles from "./band.module.css";
 /**
  * A black band of large words that slides by itself, in CSS. Decoration only:
  * the words repeat the activity links of the hero, so none of it is read out.
- * The second copy follows the first, which makes the loop seamless.
+ * The second copy follows the first, so the loop has no visible join.
  */
 export function Band({ words }: { words: string[] }) {
   return (
