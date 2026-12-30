@@ -1,14 +1,74 @@
-/* data-reveal is set by script only: without it, everything is shown. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  .reveal[data-reveal="hidden"] {
+/* data-reveal: "wait" in the server's HTML, "hidden" once the script has taken
+   over, "shown" while it plays, "done" after. Without a script, or under
+   reduced motion, nothing here applies and everything is shown.
+   A group hides its children instead of itself, so that they enter in turn. */
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .single:is([data-reveal="wait"], [data-reveal="hidden"]),
+  .group:is([data-reveal="wait"], [data-reveal="hidden"]) > * {
     opacity: 0;
-    transform: translateY(var(--space-5));
+    transform: translateY(var(--space-7));
   }
 
-  .reveal[data-reveal="shown"] {
+  .reveal:is([data-reveal="wait"], [data-reveal="hidden"]) [data-reveal-image] {
+    clip-path: inset(9% 7% round var(--reveal-radius, var(--radius-hero)));
+  }
+
+  .reveal:is([data-reveal="wait"], [data-reveal="hidden"]) [data-reveal-image] img {
+    scale: 1.12;
+  }
+
+  /* The failsafe, for a script that never arrives. It only undoes the above. */
+  .single[data-reveal="wait"],
+  .group[data-reveal="wait"] > *,
+  .reveal[data-reveal="wait"] [data-reveal-image],
+  .reveal[data-reveal="wait"] [data-reveal-image] img {
+    animation: undo 1ms var(--motion-entrance-failsafe) forwards;
+  }
+
+  .single[data-reveal="shown"],
+  .group[data-reveal="shown"] > * {
     transition:
-      opacity var(--motion-duration-base) var(--motion-ease-out),
-      transform var(--motion-duration-base) var(--motion-ease-out);
-    transition-delay: calc(var(--index) * var(--motion-stagger-min));
+      opacity var(--motion-duration-reveal) var(--motion-ease),
+      transform var(--motion-duration-reveal) var(--motion-ease);
+    transition-delay: calc(var(--index, 0) * var(--motion-stagger));
+  }
+
+  /* Animations and not transitions: they leave no mask behind to cut a focus
+     ring, and do not replace the photo's own hover transition. */
+  .reveal[data-reveal="shown"] [data-reveal-image] {
+    animation: unmask var(--motion-duration-image) var(--motion-ease) calc(var(--index, 0) * var(--motion-stagger)) backwards;
+  }
+
+  .reveal[data-reveal="shown"] [data-reveal-image] img {
+    animation: settle var(--motion-duration-image) var(--motion-ease) calc(var(--index, 0) * var(--motion-stagger)) backwards;
+  }
+}
+
+@keyframes undo {
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    scale: none;
+  }
+}
+
+@keyframes unmask {
+  from {
+    clip-path: inset(9% 7% round var(--reveal-radius, var(--radius-hero)));
+  }
+
+  to {
+    clip-path: inset(0 round var(--reveal-radius, var(--radius-hero)));
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.12;
+  }
+
+  to {
+    scale: 1;
   }
 }

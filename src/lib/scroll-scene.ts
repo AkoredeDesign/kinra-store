@@ -1,11 +1,21 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { onSmoothScroll } from "./smooth-scroll";
 
 /* The one place ScrollTrigger is registered. Import GSAP from here only, and
    only for what CSS cannot do in every browser: scroll-linked movement. */
 gsap.registerPlugin(ScrollTrigger);
+onSmoothScroll(() => ScrollTrigger.update());
 
 const MOTION_OK = "(prefers-reduced-motion: no-preference)";
+
+interface Options {
+  start?: string;
+  /** Only where this media query matches. */
+  only?: string;
+  /** Seconds to catch up with the scroll; without it the target follows exactly. */
+  lag?: number;
+}
 
 /**
  * Moves `target` in step with the scroll while `trigger` crosses the screen.
@@ -19,7 +29,7 @@ export function scrollLinked(
   axis: "x" | "y",
   from: () => number,
   to: () => number,
-  { start = "top bottom", only }: { start?: string; only?: string } = {},
+  { start = "top bottom", only, lag }: Options = {},
 ): () => void {
   const media = gsap.matchMedia();
   media.add([MOTION_OK, only].filter(Boolean).join(" and "), () => {
@@ -29,7 +39,7 @@ export function scrollLinked(
       {
         [axis]: to,
         ease: "none",
-        scrollTrigger: { trigger, start, end: "bottom top", scrub: true, invalidateOnRefresh: true },
+        scrollTrigger: { trigger, start, end: "bottom top", scrub: lag ?? true, invalidateOnRefresh: true },
       },
     );
   });

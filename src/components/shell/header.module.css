@@ -39,7 +39,7 @@
   border-color: var(--color-border);
   background: var(--color-bg-alt);
   opacity: 0;
-  transition: opacity var(--motion-duration-ui) var(--motion-ease-out);
+  transition: opacity var(--motion-duration-ui) var(--motion-ease);
 }
 
 .pill[data-tone="glass-light"]::before {

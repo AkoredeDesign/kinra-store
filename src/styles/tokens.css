@@ -43,6 +43,12 @@
   --color-glass-light-scrim: rgb(246 244 240 / 0.6);
   --color-glass-light-border: rgb(10 10 10 / 0.14);
 
+  /* Behind a glass button: with the button's white fill on top, white text
+     still meets AA over a pure white photo. */
+  --color-glass-scrim-strong: rgb(10 10 10 / 0.68);
+  --color-glass-fill: rgb(255 255 255 / 0.12);
+  --color-glass-fill-border: rgb(255 255 255 / 0.4);
+
   /* Behind the bag drawer and the search overlay. */
   --color-scrim: rgb(10 10 10 / 0.5);
 
@@ -96,6 +102,7 @@
   /* Type */
   /* --font-display, --font-wordmark and --font-body come from src/app/fonts.ts. */
   --text-xs: 0.75rem;
+  --text-button: 0.8125rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
@@ -126,14 +133,17 @@
   --z-skip-link: 900;
 
   /* Motion: same names and values as src/lib/motion.ts (checked). */
-  --motion-duration-ui: 200ms;
-  --motion-duration-hover: 300ms;
-  --motion-duration-base: 700ms;
-  --motion-duration-slow: 1000ms;
-  --motion-duration-hero: 1400ms;
-  --motion-stagger-min: 80ms;
-  --motion-stagger-max: 100ms;
-  --motion-entrance-failsafe: 3000ms;
-  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-duration-ui: 450ms;
+  --motion-duration-panel: 600ms;
+  --motion-duration-step: 800ms;
+  --motion-duration-slide: 900ms;
+  --motion-duration-story: 1200ms;
+  --motion-duration-reveal: 1400ms;
+  --motion-duration-zoom: 1400ms;
+  --motion-duration-heading: 1600ms;
+  --motion-duration-image: 1800ms;
+  --motion-duration-hero: 2400ms;
+  --motion-stagger: 140ms;
+  --motion-entrance-failsafe: 6000ms;
+  --motion-ease: cubic-bezier(0.33, 0, 0.2, 1);
 }

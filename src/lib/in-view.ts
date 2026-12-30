@@ -1,7 +1,7 @@
-import { motionLimits } from "./motion";
+import { motionLimits, ms } from "./motion";
 
-/** True while the element is still below the screen, so hiding it cannot be seen. */
-export function isBelowScreen(element: Element): boolean {
+/** True while the element is still below the screen. */
+function isBelowScreen(element: Element): boolean {
   return element.getBoundingClientRect().top >= window.innerHeight;
 }
 
@@ -10,33 +10,61 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
- * Calls `reveal` once, when 15% of the element (or a third of the screen) is
- * showing. The observer always reports soon after it starts; if it has not
- * within the failsafe time, `reveal` is called anyway. `reveal` may only
- * remove a hidden state. Returns the cleanup.
+ * Calls `play` once: on the first screen shortly after the fonts are ready,
+ * and further down when the top of the element passes 88% of the screen. If
+ * neither has been settled within the failsafe time, `play` is called anyway.
+ * `play` may only remove a hidden state. Returns the cleanup.
  */
-export function onceInView(element: Element, reveal: () => void): () => void {
-  const failsafe = window.setTimeout(finish, motionLimits.revealFailsafeMs);
+function onceInView(element: Element, play: () => void): () => void {
+  let stopped = false;
+  let delay = 0;
+  const failsafe = window.setTimeout(finish, ms("--motion-entrance-failsafe"));
   const observer = new IntersectionObserver(
     (entries) => {
       window.clearTimeout(failsafe);
-      const enough = entries.some(
-        ({ isIntersecting, intersectionRatio, intersectionRect }) =>
-          isIntersecting && (intersectionRatio >= 0.15 || intersectionRect.height >= window.innerHeight / 3),
-      );
-      if (enough) finish();
+      if (entries.some((entry) => entry.isIntersecting)) finish();
     },
-    { threshold: [0, 0.03, 0.06, 0.1, 0.15] },
+    // Everything above the line counts, so a jump down the page skips nothing.
+    { rootMargin: "1000000px 0px -12% 0px" },
   );
-  observer.observe(element);
+  void document.fonts.ready.then(() => {
+    if (stopped) return;
+    if (isBelowScreen(element)) observer.observe(element);
+    else delay = window.setTimeout(finish, motionLimits.entranceDelayMs);
+  });
 
   function stop() {
+    stopped = true;
     window.clearTimeout(failsafe);
+    window.clearTimeout(delay);
     observer.disconnect();
   }
   function finish() {
     stop();
-    reveal();
+    play();
   }
   return stop;
+}
+
+/**
+ * Takes over an element that CSS hides from the first paint (data-reveal="wait",
+ * with a failsafe in CSS) and plays its entrance once. `play` must set
+ * data-reveal to "shown"; when the movement is over it becomes "done", which
+ * has no styles. Does nothing if it has played, or the failsafe has shown it.
+ */
+export function playOnce(element: HTMLElement, play: () => void): (() => void) | undefined {
+  const state = element.dataset.reveal;
+  if (state === "shown" || state === "done" || prefersReducedMotion()) return;
+  const hidden = "revealGroup" in element.dataset ? element.firstElementChild : element;
+  if (!hidden || (!isBelowScreen(element) && getComputedStyle(hidden).opacity !== "0")) {
+    element.dataset.reveal = "done";
+    return;
+  }
+  element.dataset.reveal = "hidden";
+  return onceInView(element, () => {
+    play();
+    void Promise.allSettled(element.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => {
+      element.dataset.reveal = "done";
+    });
+  });
 }

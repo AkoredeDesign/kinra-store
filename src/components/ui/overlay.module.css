@@ -8,19 +8,19 @@
   border: 0;
   overscroll-behavior: contain;
   transition:
-    transform var(--motion-duration-ui) var(--motion-ease-out),
-    opacity var(--motion-duration-ui) var(--motion-ease-out),
-    display var(--motion-duration-ui) allow-discrete,
-    overlay var(--motion-duration-ui) allow-discrete;
+    transform var(--motion-duration-panel) var(--motion-ease),
+    opacity var(--motion-duration-panel) var(--motion-ease),
+    display var(--motion-duration-panel) allow-discrete,
+    overlay var(--motion-duration-panel) allow-discrete;
 }
 
 .overlay::backdrop {
   background: var(--color-scrim);
   opacity: 0;
   transition:
-    opacity var(--motion-duration-ui) var(--motion-ease-out),
-    display var(--motion-duration-ui) allow-discrete,
-    overlay var(--motion-duration-ui) allow-discrete;
+    opacity var(--motion-duration-panel) var(--motion-ease),
+    display var(--motion-duration-panel) allow-discrete,
+    overlay var(--motion-duration-panel) allow-discrete;
 }
 
 .overlay[open]::backdrop {

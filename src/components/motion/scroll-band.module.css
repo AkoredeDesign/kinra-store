@@ -1,12 +1,23 @@
 .band {
   overflow-x: clip;
+  padding-block: clamp(28px, 4vw, 56px);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
 }
 
 .words {
   display: flex;
-  gap: 0.6em;
   width: max-content;
   padding-inline: var(--page-gutter);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The slash is decoration: it is not read out. */
+.words li + li::before {
+  content: "/" / "";
+  margin-inline: 0.35em;
+  color: var(--color-accent);
 }
 
 /* Nothing slides here, so the words wrap and all of them show. */

@@ -40,9 +40,9 @@
   opacity: 1;
   transform: none;
   transition:
-    transform var(--motion-duration-ui) var(--motion-ease-out),
-    opacity var(--motion-duration-ui) var(--motion-ease-out);
-  transition-delay: calc(var(--i) * var(--motion-stagger-min));
+    transform var(--motion-duration-panel) var(--motion-ease),
+    opacity var(--motion-duration-panel) var(--motion-ease);
+  transition-delay: calc(var(--i) * var(--motion-stagger));
 }
 
 @starting-style {

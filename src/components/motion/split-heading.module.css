@@ -16,16 +16,20 @@
 
   .text[data-shown="true"] {
     transform: none;
-    transition: transform var(--motion-duration-slow) var(--motion-ease-out);
-    transition-delay: calc(var(--index) * var(--motion-stagger-max));
+    transition: transform var(--motion-duration-heading) var(--motion-ease);
+    transition-delay: calc(var(--index) * var(--motion-stagger));
   }
 }
 
-/* An entrance waits for the fonts out of sight. The failsafe is in CSS, so it
-   shows the heading even if the script never arrives. It only undoes this. */
+/* Out of sight from the first paint until the lines rise: the states are those
+   of reveal.module.css. The failsafe is in CSS, so it shows the heading even if
+   the script never arrives. It only undoes this. */
 @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .waiting {
+  .heading:is([data-reveal="wait"], [data-reveal="hidden"]) {
     opacity: 0;
+  }
+
+  .heading[data-reveal="wait"] {
     animation: undo 1ms var(--motion-entrance-failsafe) forwards;
   }
 }

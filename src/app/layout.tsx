@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { BagDrawer } from "@/components/bag/bag-drawer";
 import { BagProvider } from "@/components/bag/bag-provider";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { buildBagCatalogue } from "@/lib/bag-catalogue";
 import { CONCEPT_NOTICE, SITE_NAME } from "@/lib/site";
 import { SITE_URL } from "@/lib/site-url";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <BagDrawer />
         </BagProvider>
+        <SmoothScroll />
       </body>
     </html>
   );

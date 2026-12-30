@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { holdSmoothScroll } from "@/lib/smooth-scroll";
 
 interface OverlayProps {
   open: boolean;
@@ -34,6 +35,8 @@ export function Overlay({ open, onClose, label, className, dark, children }: Ove
       dialog.close();
     }
   }, [open]);
+
+  useEffect(() => (open ? holdSmoothScroll() : undefined), [open]);
 
   // A modal dialog still lets Tab leave for the browser's own controls.
   function keepFocusInside(event: KeyboardEvent<HTMLDialogElement>) {

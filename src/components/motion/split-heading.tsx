@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { isBelowScreen, onceInView, prefersReducedMotion } from "@/lib/in-view";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
+import { playOnce } from "@/lib/in-view";
 import styles from "./split-heading.module.css";
 
 interface SplitHeadingProps {
@@ -9,8 +10,6 @@ interface SplitHeadingProps {
   text: string;
   id?: string;
   className?: string;
-  /** For a heading on screen at load: it stays out of sight until the fonts are ready, then rises. */
-  entrance?: boolean;
 }
 
 /** The lines the browser has broken the text into, read without touching the page. */
@@ -33,67 +32,44 @@ function readLines(node: Node, text: string): string[] {
 }
 
 /**
- * Raises a heading line by line from behind a mask, once. It is split only
- * after the fonts have loaded and only while still below the screen, and goes
- * back to plain text when the reveal ends or the width changes. With `entrance`
- * it plays on screen instead, unless the failsafe has already shown the heading.
+ * Raises a heading line by line from behind a mask, once: on the first screen
+ * when the fonts are ready, further down when it is reached. It is split only
+ * for as long as it moves, so no line break ever changes, and goes back to
+ * plain text at once when the width does.
  */
-export function SplitHeading({ as: Tag = "h2", text, id, className, entrance = false }: SplitHeadingProps) {
+export function SplitHeading({ as: Tag = "h2", text, id, className }: SplitHeadingProps) {
   const ref = useRef<HTMLHeadingElement>(null);
   const [lines, setLines] = useState<string[] | null>(null);
   const [shown, setShown] = useState(false);
 
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    let cancelled = false;
-    let stop: (() => void) | undefined;
-    const width = window.innerWidth;
-
-    void document.fonts.ready.then(() => {
-      const heading = ref.current;
-      const node = heading?.firstChild;
-      if (cancelled || !heading || !node) return;
-      if (entrance) {
-        if (getComputedStyle(heading).opacity === "0") setLines(readLines(node, text));
-        else setShown(true);
-        return;
+  useLayoutEffect(() => {
+    const heading = ref.current;
+    if (!heading) return;
+    return playOnce(heading, () => {
+      const node = heading.firstChild;
+      // Not loaded only when the failsafe has run out: then it just shows.
+      if (node && document.fonts.status === "loaded") {
+        flushSync(() => setLines(readLines(node, text)));
+        // The lines have to be drawn below their masks once before they can rise.
+        heading.getBoundingClientRect();
+        flushSync(() => setShown(true));
       }
-      if (!isBelowScreen(heading)) return;
-      setLines(readLines(node, text));
-      stop = onceInView(heading, () => setShown(true));
+      heading.dataset.reveal = "shown";
     });
+  }, [text]);
 
-    function reset() {
-      if (window.innerWidth === width) return;
-      cancelled = true;
-      stop?.();
-      setLines(null);
-      setShown(true);
-    }
-    window.addEventListener("resize", reset);
-    return () => {
-      cancelled = true;
-      stop?.();
-      window.removeEventListener("resize", reset);
-      setLines(null);
-      setShown(false);
-    };
-  }, [text, entrance]);
-
-  // The lines have to be drawn below their masks once before they can rise.
   useEffect(() => {
-    if (!entrance || !lines) return;
-    const frame = requestAnimationFrame(() => {
-      ref.current?.getBoundingClientRect();
-      setShown(true);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [entrance, lines]);
-
-  const waiting = entrance && !lines && !shown;
+    if (!lines) return;
+    const width = window.innerWidth;
+    const reset = () => {
+      if (window.innerWidth !== width) setLines(null);
+    };
+    window.addEventListener("resize", reset);
+    return () => window.removeEventListener("resize", reset);
+  }, [lines]);
 
   return (
-    <Tag ref={ref} id={id} className={[className, waiting && styles.waiting].filter(Boolean).join(" ")}>
+    <Tag ref={ref} id={id} className={[styles.heading, className].filter(Boolean).join(" ")} data-reveal="wait">
       {lines
         ? lines.map((line, i) => (
             <span key={i} className={styles.line}>

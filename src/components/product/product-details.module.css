@@ -22,11 +22,30 @@
 
 .summary svg {
   flex: none;
-  transition: transform var(--motion-duration-ui) var(--motion-ease-out);
+  transition: transform var(--motion-duration-panel) var(--motion-ease);
 }
 
 .section[open] .summary svg {
   transform: rotate(180deg);
+}
+
+/* Opens and closes smoothly where the browser can; elsewhere at once. */
+@supports (interpolate-size: allow-keywords) {
+  .section {
+    interpolate-size: allow-keywords;
+  }
+
+  .section::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height var(--motion-duration-panel) var(--motion-ease),
+      content-visibility var(--motion-duration-panel) allow-discrete;
+  }
+
+  .section[open]::details-content {
+    height: auto;
+  }
 }
 
 .content {

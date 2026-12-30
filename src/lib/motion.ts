@@ -4,41 +4,47 @@
  * fails if the two drift apart. No other timing numbers in components.
  */
 export const motionTokens = {
-  /** Anything the user acts on: size select, add to bag, bag open. */
-  "--motion-duration-ui": "200ms",
-  /** The second photo on a product card. */
-  "--motion-duration-hover": "300ms",
-  "--motion-duration-base": "700ms",
-  "--motion-duration-slow": "1000ms",
-  "--motion-duration-hero": "1400ms",
-  "--motion-stagger-min": "80ms",
-  "--motion-stagger-max": "100ms",
-  /** A heading still waiting for the fonts by then is shown. */
-  "--motion-entrance-failsafe": "3000ms",
-  "--motion-ease-out": "cubic-bezier(0.16, 1, 0.3, 1)",
-  "--motion-ease-in-out": "cubic-bezier(0.65, 0, 0.35, 1)",
+  /** Buttons, chips and the hovers of controls. */
+  "--motion-duration-ui": "450ms",
+  /** Drawer, sheets, dialogs and accordions. */
+  "--motion-duration-panel": "600ms",
+  /** The cards of The Edit changing size. */
+  "--motion-duration-step": "800ms",
+  /** One card along in The Edit, the gallery's crossfade, the second photo of a card. */
+  "--motion-duration-slide": "900ms",
+  "--motion-duration-story": "1200ms",
+  "--motion-duration-reveal": "1400ms",
+  /** A photo growing under the pointer. */
+  "--motion-duration-zoom": "1400ms",
+  "--motion-duration-heading": "1600ms",
+  "--motion-duration-image": "1800ms",
+  "--motion-duration-hero": "2400ms",
+  "--motion-stagger": "140ms",
+  /** Anything still waiting to enter by then is shown. */
+  "--motion-entrance-failsafe": "6000ms",
+  "--motion-ease": "cubic-bezier(0.33, 0, 0.2, 1)",
 } as const;
 
 export type MotionTokenName = keyof typeof motionTokens;
-type TimeTokenName = Extract<MotionTokenName, `--motion-duration-${string}` | `--motion-stagger-${string}`>;
+type TimeTokenName = Exclude<MotionTokenName, "--motion-ease">;
 
-/** Duration or stagger in milliseconds. */
+/** A time token in milliseconds. */
 export function ms(name: TimeTokenName): number {
   return Number.parseFloat(motionTokens[name]);
 }
 
-/** Duration or stagger in seconds, for GSAP. */
-export function seconds(name: TimeTokenName): number {
-  return ms(name) / 1000;
-}
+/** Where parallax and smooth scrolling belong: a mouse or trackpad, and no wish for less motion. */
+export const FINE_POINTER = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
 export const motionLimits = {
-  /** Parallax travel cap on phones, in px. */
-  phoneParallaxMaxPx: 24,
-  /** Parallax travel on larger screens, in px. */
-  parallaxPx: 64,
-  /** If the browser has not reported on an observed element by then, it is shown. */
-  revealFailsafeMs: 3000,
+  /** Parallax travel, as a share of the height of the frame. Desktop only. */
+  parallaxShare: 0.08,
+  /** How long the scroll band takes to catch up with the scroll, in seconds. */
+  scrubSeconds: 1,
+  /** Lenis: the share of the remaining way covered per frame. */
+  scrollLerp: 0.08,
+  /** Content on the first screen waits this long after the fonts are ready. */
+  entranceDelayMs: 150,
   /** How long the button says "Added" before the bag opens. */
   addedLabelMs: 1500,
 } as const;
