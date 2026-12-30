@@ -63,8 +63,12 @@ export function playOnce(element: HTMLElement, play: () => void): (() => void) |
   element.dataset.reveal = "hidden";
   return onceInView(element, () => {
     play();
-    void Promise.allSettled(element.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => {
-      element.dataset.reveal = "done";
+    // A frame later: reading the animations here would make the browser work out
+    // the styles again for each of the elements that enter together.
+    requestAnimationFrame(() => {
+      void Promise.allSettled(element.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => {
+        element.dataset.reveal = "done";
+      });
     });
   });
 }

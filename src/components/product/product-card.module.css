@@ -10,7 +10,6 @@
 }
 
 .frame {
-  --reveal-radius: var(--radius-card);
   position: relative;
   display: block;
   overflow: hidden;

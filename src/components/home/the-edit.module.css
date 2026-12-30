@@ -143,7 +143,6 @@
 }
 
 .frame {
-  --reveal-radius: calc(var(--radius-hero) / var(--size));
   position: absolute;
   inset: 0;
   overflow: hidden;

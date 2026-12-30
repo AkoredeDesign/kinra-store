@@ -56,6 +56,14 @@
   opacity: 1;
 }
 
+/* Unseen under the solid layer, but the blur would still be drawn on every
+   frame. It goes in one step, once that layer has faded in. */
+.pill[data-solid="true"]::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: backdrop-filter 0s var(--motion-duration-ui);
+}
+
 .home {
   display: inline-flex;
   align-items: center;

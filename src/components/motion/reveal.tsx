@@ -16,8 +16,8 @@ interface RevealProps {
 }
 
 /**
- * Fades and lifts its content in, once. Anything inside marked data-reveal-image
- * also opens from a soft mask while its photo settles. Never put the largest
+ * Fades and lifts its content in, once. In anything inside marked
+ * data-reveal-image, which must cut what overflows, the photo settles as well. Never put the largest
  * photo of the first screen in here: it is the LCP.
  */
 export function Reveal({ as: Tag = "div", index = 0, group = false, className, children, ...rest }: RevealProps) {

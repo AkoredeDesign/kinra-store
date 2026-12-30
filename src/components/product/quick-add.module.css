@@ -21,6 +21,7 @@
 }
 
 /* Its own fill keeps the icon readable over any photo, so nothing lies behind it.
+   No blur: there is one on every card, and each costs time while the page scrolls.
    .over .round and not .round: it has to win from .iconButton in either order. */
 .over .round {
   position: absolute;
@@ -28,8 +29,6 @@
   bottom: var(--quick-button-bottom, var(--space-3));
   border: 1px solid var(--color-glass-fill-border);
   background: var(--quick-fill, var(--color-glass-scrim));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
   pointer-events: auto;
   transition:
     border-color var(--motion-duration-ui) var(--motion-ease),

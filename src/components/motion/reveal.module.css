@@ -9,10 +9,6 @@
     transform: translateY(var(--space-7));
   }
 
-  .reveal:is([data-reveal="wait"], [data-reveal="hidden"]) [data-reveal-image] {
-    clip-path: inset(9% 7% round var(--reveal-radius, var(--radius-hero)));
-  }
-
   .reveal:is([data-reveal="wait"], [data-reveal="hidden"]) [data-reveal-image] img {
     scale: 1.12;
   }
@@ -20,7 +16,6 @@
   /* The failsafe, for a script that never arrives. It only undoes the above. */
   .single[data-reveal="wait"],
   .group[data-reveal="wait"] > *,
-  .reveal[data-reveal="wait"] [data-reveal-image],
   .reveal[data-reveal="wait"] [data-reveal-image] img {
     animation: undo 1ms var(--motion-entrance-failsafe) forwards;
   }
@@ -33,12 +28,9 @@
     transition-delay: calc(var(--index, 0) * var(--motion-stagger));
   }
 
-  /* Animations and not transitions: they leave no mask behind to cut a focus
-     ring, and do not replace the photo's own hover transition. */
-  .reveal[data-reveal="shown"] [data-reveal-image] {
-    animation: unmask var(--motion-duration-image) var(--motion-ease) calc(var(--index, 0) * var(--motion-stagger)) backwards;
-  }
-
+  /* An animation and not a transition: it does not replace the photo's own hover
+     transition. The frame itself cuts the photo: a mask that opens would be
+     painted again on every frame, which made the page stutter. */
   .reveal[data-reveal="shown"] [data-reveal-image] img {
     animation: settle var(--motion-duration-image) var(--motion-ease) calc(var(--index, 0) * var(--motion-stagger)) backwards;
   }
@@ -48,18 +40,7 @@
   to {
     opacity: 1;
     transform: none;
-    clip-path: none;
     scale: none;
-  }
-}
-
-@keyframes unmask {
-  from {
-    clip-path: inset(9% 7% round var(--reveal-radius, var(--radius-hero)));
-  }
-
-  to {
-    clip-path: inset(0 round var(--reveal-radius, var(--radius-hero)));
   }
 }
 

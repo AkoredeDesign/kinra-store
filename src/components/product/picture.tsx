@@ -12,6 +12,8 @@ interface PictureProps {
   className?: string;
 }
 
+/* WebP only: at these sizes AVIF saves 1 to 2 KB a photo and takes about twice as
+   long to decode, which holds up scrolling on older laptops (npm run measure:scroll). */
 function Picture({ image, alt, sizes, priority, className = "", ratio, full }: PictureProps & { ratio: string; full?: boolean }) {
   const entry = findImage(image);
   const found = full ? entry?.full : entry;
@@ -22,7 +24,6 @@ function Picture({ image, alt, sizes, priority, className = "", ratio, full }: P
   }
   return (
     <picture className={styles.picture}>
-      <source type="image/avif" srcSet={srcSet(name, found, "avif")} sizes={sizes} />
       <source type="image/webp" srcSet={srcSet(name, found, "webp")} sizes={sizes} />
       <img
         className={classes}

@@ -36,15 +36,13 @@
   --on-circle: var(--color-text);
 }
 
-/* Only over --color-glass-scrim-strong. */
+/* Only over --color-glass-scrim-strong, where a blur would not show. */
 .glass {
   --ink: var(--color-text-inverse);
   --edge: var(--color-glass-fill-border);
   --circle: var(--color-text-inverse);
   --on-circle: var(--color-text);
   background: var(--color-glass-fill);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
 }
 
 .solid {

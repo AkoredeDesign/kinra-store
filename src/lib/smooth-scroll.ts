@@ -5,12 +5,6 @@ import { FINE_POINTER, motionLimits } from "./motion";
    anchors, the keyboard and focus work as usual. Fetched only where it is used. */
 let lenis: Lenis | null = null;
 let holds = 0;
-const listeners = new Set<() => void>();
-
-/** Calls back on every smoothed scroll step. */
-export function onSmoothScroll(listener: () => void) {
-  listeners.add(listener);
-}
 
 /** Stops smooth scrolling while an overlay is open. Returns the release. */
 export function holdSmoothScroll(): () => void {
@@ -41,7 +35,6 @@ export function startSmoothScroll(): () => void {
       // Left to the browser: a sideways swipe over a carousel, and the wheel inside an open overlay.
       virtualScroll: ({ deltaX, deltaY }) => holds === 0 && Math.abs(deltaY) > Math.abs(deltaX),
     });
-    lenis.on("scroll", () => listeners.forEach((listener) => listener()));
     if (holds > 0) lenis.stop();
   }
 
