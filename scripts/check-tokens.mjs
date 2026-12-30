@@ -87,6 +87,9 @@ for (const [fg, bg] of PAIRS) report(`${fg} on ${bg}`, contrast(parse(resolve(fg
 // Worst case for glass: the scrim over a pure white photo.
 const glass = over(parse(resolve("--color-glass-scrim")), parse(resolve("--palette-white")));
 report("--color-text-inverse on --color-glass-scrim over white", contrast(parse(resolve("--color-text-inverse")), glass));
+// A glass button: its white fill over the strong scrim over a pure white photo.
+const strong = over(parse(resolve("--color-glass-scrim-strong")), parse(resolve("--palette-white")));
+report("--color-text-inverse on --color-glass-fill over --color-glass-scrim-strong", contrast(parse(resolve("--color-text-inverse")), over(parse(resolve("--color-glass-fill")), strong)));
 // And for the light glass: over a pure black photo.
 const lightGlass = over(parse(resolve("--color-glass-light-scrim")), parse(resolve("--palette-black")));
 report("--color-text on --color-glass-light-scrim over black", contrast(parse(resolve("--color-text")), lightGlass));

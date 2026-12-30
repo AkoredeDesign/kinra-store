@@ -18,7 +18,7 @@ export function ProductCard({ product, colourway, sizes = SIZES }: Match & { siz
   return (
     <div className={styles.card}>
       <Link href={productHref(slug, colour, colour === colourways[0].colour)} className={styles.link}>
-        <span className={styles.frame}>
+        <span className={styles.frame} data-reveal-image>
           <ProductImage image={productImageKey(slug, colour, "front")} alt="" sizes={sizes} />
           <span className={styles.second}>
             <ProductImage image={productImageKey(slug, colour, second)} alt="" sizes={sizes} />

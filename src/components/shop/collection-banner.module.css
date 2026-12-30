@@ -15,6 +15,15 @@
   inset: 0;
   height: 100%;
   object-position: 50% 0;
+  /* Never faded in: it is the LCP. */
+  transform-origin: 50% 0;
+  animation: settle var(--motion-duration-hero) var(--motion-ease);
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
 }
 
 /* The scrim is at full strength behind all of the text. */

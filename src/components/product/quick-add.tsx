@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { useBag } from "@/components/bag/bag-provider";
 import iconButton from "@/components/ui/icon-button.module.css";
-import { CloseIcon, PlusIcon } from "@/components/ui/icons";
+import { BagIcon, CloseIcon } from "@/components/ui/icons";
 import { Overlay } from "@/components/ui/overlay";
 import type { Colour, Size } from "@/data/types";
 import { filterLabels } from "@/lib/filters";
@@ -80,13 +80,13 @@ export function QuickAdd({ slug, name, colour, soldOut }: QuickAddProps) {
           <button
             ref={button}
             type="button"
-            className={styles.quick}
+            className={`${iconButton.iconButton} ${styles.round}`}
             aria-label={`Quick add: ${label}`}
             aria-expanded={pickerOpen}
             aria-controls={id}
             onClick={() => setPickerOpen(!pickerOpen)}
           >
-            Quick add
+            <BagIcon />
           </button>
           <div id={id} className={styles.picker} hidden={!pickerOpen}>
             {chips}
@@ -103,7 +103,7 @@ export function QuickAdd({ slug, name, colour, soldOut }: QuickAddProps) {
             setSheetOpen(true);
           }}
         >
-          <PlusIcon />
+          <BagIcon />
         </button>
       </div>
       <Overlay open={sheetOpen} onClose={() => setSheetOpen(false)} label={`Quick add: ${label}`} className={styles.sheet}>

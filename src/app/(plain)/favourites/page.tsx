@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/ui/button";
+import { Reveal } from "@/components/motion/reveal";
+import { SplitHeading } from "@/components/motion/split-heading";
+import { Button } from "@/components/ui/Button";
 import { PREFETCH_NAV } from "@/lib/navigation";
 import styles from "../page.module.css";
 
@@ -8,13 +10,13 @@ export const metadata: Metadata = { title: "Favourites", alternates: { canonical
 export default function FavouritesPage() {
   return (
     <div className={styles.page}>
-      <h1 className="display-3">Favourites</h1>
-      <div className={styles.empty}>
+      <SplitHeading as="h1" text="Favourites" className="display-3" />
+      <Reveal index={1} className={styles.empty}>
         <p className="body-lg">Nothing saved yet.</p>
-        <ButtonLink href="/collections" prefetch={PREFETCH_NAV}>
+        <Button href="/collections" prefetch={PREFETCH_NAV}>
           Shop new arrivals
-        </ButtonLink>
-      </div>
+        </Button>
+      </Reveal>
     </div>
   );
 }

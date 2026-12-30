@@ -1,51 +1,131 @@
+/* A pill with a small label and a round icon at its right end. Stretched by a
+   grid, the label stays left and the circle right. */
 .button {
-  --fill: var(--color-text);
-  --on-fill: var(--color-text-inverse);
+  --ink: var(--color-text);
+  --edge: color-mix(in srgb, var(--ink) 70%, transparent);
+  --edge-hover: var(--ink);
+  --circle: var(--color-text);
+  --on-circle: var(--color-bg-alt);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: var(--space-2) var(--space-5);
-  border: 1px solid var(--fill);
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 52px;
+  /* With the border: 8px, and 24px before the label. */
+  padding: 7px 7px 7px 23px;
+  border: 1px solid var(--edge);
   border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-button);
   font-weight: 500;
   line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-wide);
+  text-align: left;
   text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
+  transition: border-color var(--motion-duration-ui) var(--motion-ease);
 }
 
-.inverse {
-  --fill: var(--color-text-inverse);
-  --on-fill: var(--color-text);
+.dark {
+  --ink: var(--color-text-inverse);
+  --circle: var(--color-text-inverse);
+  --on-circle: var(--color-text);
+}
+
+/* Only over --color-glass-scrim-strong. */
+.glass {
+  --ink: var(--color-text-inverse);
+  --edge: var(--color-glass-fill-border);
+  --circle: var(--color-text-inverse);
+  --on-circle: var(--color-text);
+  background: var(--color-glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
 }
 
 .solid {
-  background: var(--fill);
-  color: var(--on-fill);
+  --edge: var(--color-text);
+  --circle: var(--color-text-inverse);
+  --on-circle: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-text-inverse);
 }
 
-.outline {
-  background: transparent;
-  color: var(--fill);
+.circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--circle);
+  color: var(--on-circle);
+  transition: transform var(--motion-duration-ui) var(--motion-ease);
 }
 
-@media (hover: hover) {
-  .solid:hover {
-    background: transparent;
-    color: var(--fill);
+.circle svg {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+}
+
+.arrow {
+  display: grid;
+  grid-area: 1 / 1;
+  transition: transform var(--motion-duration-ui) var(--motion-ease);
+}
+
+.arrow + .arrow {
+  transform: translate(-36px, 36px);
+}
+
+/* Narrow phones: two of them still fit side by side in the hero. */
+@media (max-width: 379.98px) {
+  .button {
+    gap: 6px;
+    min-height: 48px;
+    padding-left: 13px;
   }
 
-  .outline:hover {
-    background: var(--fill);
-    color: var(--on-fill);
+  .circle {
+    width: 30px;
+    height: 30px;
   }
 }
 
 /* Still focusable, so that the reason beside it can be reached. */
 .button[aria-disabled="true"] {
-  --fill: var(--color-text-muted);
-  background: var(--fill);
-  color: var(--on-fill);
+  opacity: 0.4;
   cursor: not-allowed;
+}
+
+/* On its own, or as the face of a larger link. */
+@media (hover: hover) {
+  .button:not([aria-disabled="true"]):hover,
+  a:hover .button {
+    border-color: var(--edge-hover);
+  }
+
+  .button:not([aria-disabled="true"]):hover .circle,
+  a:hover .button .circle {
+    transform: scale(1.06);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:not([aria-disabled="true"]):hover .arrow:first-child,
+  a:hover .button .arrow:first-child {
+    transform: translate(36px, -36px);
+  }
+
+  .button:not([aria-disabled="true"]):hover .arrow + .arrow,
+  a:hover .button .arrow + .arrow {
+    transform: none;
+  }
 }

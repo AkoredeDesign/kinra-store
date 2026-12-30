@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { startTransition, useCallback, useOptimistic, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import iconButton from "@/components/ui/icon-button.module.css";
 import { CloseIcon } from "@/components/ui/icons";
 import { Overlay } from "@/components/ui/overlay";
@@ -68,9 +68,18 @@ export function FilterBar({ path, filters: applied, options, count }: FilterBarP
       <div className={styles.bar} role="group" aria-label="Filter and sort">
         <div className={styles.popovers}>{filterGroups.map(popover)}</div>
         <div className={styles.sheetButton}>
-          <Button variant="outline" aria-haspopup="dialog" onClick={() => setSheetOpen(true)}>
+          <button
+            type="button"
+            className={styles.filters}
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              // Safari does not focus a clicked button, and focus returns to it.
+              event.currentTarget.focus();
+              setSheetOpen(true);
+            }}
+          >
             Filters{chips.length > 0 && ` (${chips.length})`}
-          </Button>
+          </button>
         </div>
         <p id={COUNT_ID} role="status" tabIndex={-1} className={styles.count}>
           {pieces(count)}
@@ -125,7 +134,9 @@ export function FilterBar({ path, filters: applied, options, count }: FilterBarP
             ))}
           </div>
           <div className={styles.bottom}>
-            <Button onClick={() => setSheetOpen(false)}>Show {pieces(count)}</Button>
+            <Button variant="solid" onClick={() => setSheetOpen(false)}>
+              Show {pieces(count)}
+            </Button>
           </div>
         </div>
       </Overlay>

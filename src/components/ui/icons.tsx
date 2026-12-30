@@ -62,6 +62,12 @@ export const ArrowIcon = () => (
   </Icon>
 );
 
+export const UpRightIcon = () => (
+  <Icon>
+    <path d="M7 17 17 7M8.5 7H17v8.5" />
+  </Icon>
+);
+
 export const PlusIcon = () => (
   <Icon>
     <path d="M12 5.5v13M5.5 12h13" />

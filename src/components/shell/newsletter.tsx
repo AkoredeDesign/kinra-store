@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import styles from "./newsletter.module.css";
 
 /** Nothing is sent or saved. The field has no name, so even without JavaScript the address is not submitted. */
@@ -21,7 +21,7 @@ export function Newsletter() {
       </label>
       <div className={styles.row}>
         <input id="newsletter-email" type="email" required autoComplete="email" className={styles.input} onInput={() => setDone(false)} />
-        <Button type="submit" inverse>
+        <Button type="submit" variant="dark">
           Sign up
         </Button>
       </div>

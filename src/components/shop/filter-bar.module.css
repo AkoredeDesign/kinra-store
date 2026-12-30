@@ -16,6 +16,18 @@
   gap: var(--space-2);
 }
 
+/* A chip, like the popover buttons it stands in for. */
+.filters {
+  height: 48px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
 /* A fixed width, so that its left edge stays put when the web font arrives. */
 .count {
   min-width: 4.25rem;

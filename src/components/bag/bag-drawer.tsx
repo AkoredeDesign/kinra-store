@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import iconButton from "@/components/ui/icon-button.module.css";
 import { CloseIcon, MinusIcon, PlusIcon } from "@/components/ui/icons";
 import { Overlay } from "@/components/ui/overlay";
@@ -61,9 +61,9 @@ export function BagDrawer() {
           <div className={styles.body}>
             <BagEmpty
               action={
-                <ButtonLink href="/collections" onClick={close}>
+                <Button href="/collections" onClick={close}>
                   Shop collections
-                </ButtonLink>
+                </Button>
               }
             />
           </div>
@@ -91,7 +91,7 @@ export function BagDrawer() {
               </p>
               <p className={`body-sm ${styles.muted}`}>Shipping and taxes are shown at checkout.</p>
               {/* Still a stop for the keyboard, so that the reason can be read. */}
-              <Button aria-disabled="true" aria-describedby="checkout-note">
+              <Button variant="solid" disabled aria-describedby="checkout-note">
                 Checkout
               </Button>
               <p id="checkout-note" className={`body-sm ${styles.muted}`}>

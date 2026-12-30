@@ -1,27 +1,46 @@
 /* Exactly over the 4:5 photo. Only the buttons take the pointer: the rest of
-   the photo stays part of the card's link. */
+   the photo stays part of the card's link. The --quick-* properties are for the
+   cards of The Edit, which change size: the-edit.module.css. */
 .over {
   position: absolute;
   inset: 0 0 auto;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
+  isolation: isolate;
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  padding: var(--space-2);
+  padding: var(--quick-inset, var(--space-3));
   border-radius: var(--radius-card);
   color: var(--color-text-inverse);
   pointer-events: none;
+  transform: var(--quick-shift, none);
+  transition: transform var(--motion-duration-step) var(--motion-ease);
 }
 
-/* The scrim behind the glass. */
-.over::before {
+/* The scrim behind the glass: only around the button until the sizes open. */
+.over::before,
+.over::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 35%;
+  height: 60%;
   background: linear-gradient(to top, var(--color-glass-scrim), transparent);
-  opacity: 0.6;
+  opacity: 0;
+  transition: opacity var(--motion-duration-ui) var(--motion-ease);
+}
+
+.over::after {
+  z-index: -1;
+  /* Eased, so that it reads as a soft shade and not as a disc. */
+  background: radial-gradient(
+    circle at calc(100% - 34px) calc(100% - 34px),
+    var(--color-glass-scrim-strong) 20px,
+    color-mix(in srgb, var(--color-glass-scrim-strong) 45%, transparent) 36px,
+    color-mix(in srgb, var(--color-glass-scrim-strong) 14%, transparent) 60px,
+    transparent 92px
+  );
+  opacity: var(--quick-scrim, 1);
 }
 
 .hover {
@@ -29,23 +48,23 @@
 }
 
 /* .over .round and not .round: it has to win from .iconButton in either order. */
-.quick,
-.over .round,
+.over .round {
+  border: 1px solid var(--color-glass-fill-border);
+  background: var(--color-glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  pointer-events: auto;
+  transition:
+    border-color var(--motion-duration-ui) var(--motion-ease),
+    transform var(--motion-duration-ui) var(--motion-ease);
+}
+
 .picker .chip {
   border: 1px solid var(--color-glass-border);
   background: var(--color-glass-scrim);
   -webkit-backdrop-filter: blur(var(--glass-blur));
   backdrop-filter: blur(var(--glass-blur));
   pointer-events: auto;
-}
-
-.quick {
-  min-height: var(--tap-target);
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  cursor: pointer;
 }
 
 .chips {
@@ -73,18 +92,17 @@
 }
 
 .picker .chips {
-  justify-content: center;
+  justify-content: flex-end;
   gap: 6px;
 }
 
-.quick:focus-visible,
 .over .round:focus-visible,
 .picker .chip:focus-visible {
   outline-offset: -3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .over .round {
+  .over > .round {
     display: none;
   }
 
@@ -92,33 +110,22 @@
   .hover {
     position: relative;
     display: flex;
-    flex: 1;
     flex-direction: column-reverse;
-    gap: var(--space-2);
-  }
-
-  .quick,
-  .over::before {
-    opacity: 0;
-    transition: opacity var(--motion-duration-ui) var(--motion-ease-out);
-  }
-
-  /* .over always follows the card's link inside the card. */
-  :hover > .over .quick,
-  :focus-within > .over .quick,
-  .over[data-open="true"] .quick,
-  :hover > .over::before,
-  :focus-within > .over::before,
-  .over[data-open="true"]::before {
-    opacity: 1;
+    align-items: flex-end;
+    gap: var(--quick-gap, var(--space-2));
+    max-width: var(--quick-width, 100%);
   }
 
   .over[data-open="true"]::before {
-    height: 60%;
+    opacity: var(--quick-scrim, 1);
   }
 
-  .chip:not(:disabled):hover,
-  .quick:hover {
+  .over .round:hover {
+    border-color: var(--color-text-inverse);
+    transform: scale(1.06);
+  }
+
+  .chip:not(:disabled):hover {
     background: var(--color-bg);
     color: var(--color-text);
   }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import { filtersHref, withoutFilters, type Filters } from "@/lib/filters";
 import { focusCount } from "./focus-count";
 

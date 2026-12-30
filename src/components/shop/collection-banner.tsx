@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/motion/reveal";
+import { SplitHeading } from "@/components/motion/split-heading";
 import { CoverImage } from "@/components/product/picture";
 import { pieces } from "@/lib/filters";
 import styles from "./collection-banner.module.css";
@@ -10,9 +12,13 @@ export function CollectionBanner({ name, line, cover, count }: { name: string; l
     <div className={styles.banner} data-surface="dark">
       <CoverImage image={cover} alt="" sizes={SIZES} priority className={styles.cover} />
       <div className={styles.text}>
-        <h1 className="display-2">{name}</h1>
-        <p>{line}</p>
-        <p className="body-sm">{pieces(count)}</p>
+        <SplitHeading as="h1" text={name} className="display-2" />
+        <Reveal as="p" index={1}>
+          {line}
+        </Reveal>
+        <Reveal as="p" index={2} className="body-sm">
+          {pieces(count)}
+        </Reveal>
       </div>
     </div>
   );

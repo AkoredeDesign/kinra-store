@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import styles from "./reviews.module.css";
 
 const FIRST = 3;
@@ -24,7 +24,7 @@ export function ReviewList({ children }: { children: ReactNode[] }) {
         ))}
       </ul>
       {!all && children.length > FIRST && (
-        <Button variant="outline" onClick={() => setAll(true)}>
+        <Button onClick={() => setAll(true)}>
           Show all {children.length} reviews
         </Button>
       )}
