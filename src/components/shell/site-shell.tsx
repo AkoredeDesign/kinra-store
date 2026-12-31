@@ -1,7 +1,18 @@
 import type { ReactNode } from "react";
+import { products } from "@/data/products";
+import type { Searchable } from "@/lib/search";
 import { Footer } from "./footer";
 import { Header, type HeaderTone } from "./header";
 import styles from "./site-shell.module.css";
+
+/** Only what search needs: the header is in the browser, and the product copy stays on the server. */
+const searchIndex: Searchable[] = products.map(({ slug, name, collection, activities, colourways }) => ({
+  slug,
+  name,
+  collection,
+  activities,
+  colourways: colourways.map(({ colour }) => ({ colour })),
+}));
 
 /**
  * Header, main and footer. "dark" and "glass-light" are for pages that open
@@ -14,7 +25,7 @@ export function SiteShell({ tone, children }: { tone: HeaderTone; children: Reac
       <a href="#main" className={styles.skip}>
         Skip to content
       </a>
-      <Header tone={tone} />
+      <Header tone={tone} searchIndex={searchIndex} />
       <main id="main" tabIndex={-1} className={tone === "light" ? styles.light : styles.dark}>
         {children}
       </main>

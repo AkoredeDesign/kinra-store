@@ -1,0 +1,38 @@
+/* The footer stays below the first screen however few pieces match, so the swap
+   from the fallback never moves it into view. */
+.page {
+  min-height: 80svh;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.heading {
+  min-height: calc(2em * var(--leading-tight));
+}
+
+/* Room below the line for the tails of the letters, which would be cut. */
+.query {
+  display: block;
+  overflow: hidden;
+  margin-bottom: -0.2em;
+  padding-bottom: 0.2em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  color: var(--color-text-muted);
+}
+
+.none {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.message {
+  overflow-wrap: anywhere;
+}

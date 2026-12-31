@@ -7,6 +7,7 @@ import { useFavourites } from "@/components/favourites/favourites-provider";
 import iconButton from "@/components/ui/icon-button.module.css";
 import { BagIcon, HeartIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
 import { mainLinks, PREFETCH_NAV } from "@/lib/navigation";
+import type { Searchable } from "@/lib/search";
 import styles from "./header.module.css";
 import { MobileMenu } from "./mobile-menu";
 import { SearchOverlay } from "./search-overlay";
@@ -31,7 +32,7 @@ function usePastPanel(tone: HeaderTone) {
   return { ref, past };
 }
 
-export function Header({ tone }: { tone: HeaderTone }) {
+export function Header({ tone, searchIndex }: { tone: HeaderTone; searchIndex: Searchable[] }) {
   const bag = useBag();
   const saved = useFavourites().slugs.length;
   const { ref, past } = usePastPanel(tone);
@@ -99,7 +100,7 @@ export function Header({ tone }: { tone: HeaderTone }) {
         </div>
       </header>
       <MobileMenu open={overlay === "menu"} onClose={() => setOverlay(null)} />
-      <SearchOverlay open={overlay === "search"} onClose={() => setOverlay(null)} />
+      <SearchOverlay index={searchIndex} open={overlay === "search"} onClose={() => setOverlay(null)} />
     </>
   );
 }
