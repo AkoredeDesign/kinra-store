@@ -15,6 +15,7 @@ export const sizes = {
   tablet: { width: 768, height: 1024 },
   laptop: { width: 1280, height: 800 },
   desktop: { width: 1440, height: 900 },
+  og: { width: 1200, height: 630 },
 };
 
 /** Stored under the key in src/lib/bag.ts. */
@@ -42,6 +43,8 @@ export const sampleOrder = {
 export const devSets = [];
 
 export const shots = {
+  // The favicon in a browser tab is a picture of a real window: it was not taken with this script.
+  "phase-7": [{ name: "share-card", path: "/og/default.jpg", size: "og" }],
   "phase-5": [
     { name: "about", path: "/about", size: "desktop" },
     { name: "about", path: "/about", size: "phone" },
