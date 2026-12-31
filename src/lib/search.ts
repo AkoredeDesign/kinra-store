@@ -12,7 +12,7 @@ export interface Searchable {
   colourways: { colour: Colour }[];
 }
 
-/** Other words for a collection, as `words` below returns them. */
+/** Other words for a collection, as `words` below returns them. They count from MIN_SYNONYM letters: "m" is not yet "matching". */
 const SYNONYMS: Record<string, CollectionSlug> = {
   tights: "leggings",
   top: "tops-and-bras",
@@ -23,6 +23,7 @@ const SYNONYMS: Record<string, CollectionSlug> = {
   jacket: "layers",
   zip: "layers",
 };
+const MIN_SYNONYM = 2;
 const IGNORED = ["a", "and", "for", "in", "the", "with"];
 /** Someone who types a kind of piece wants that collection first. */
 const SCORE = { collection: 8, firstName: 4, name: 2, other: 1 };
@@ -55,7 +56,7 @@ function scoreWord(item: Searchable, word: string): number {
   const starts = (text: string) => indexed(text).some((w) => w.startsWith(word));
   const collection = collections.find((c) => c.slug === item.collection);
   if (collection && (starts(collection.name) || starts(collection.slug))) return SCORE.collection;
-  if (Object.entries(SYNONYMS).some(([synonym, slug]) => slug === item.collection && synonym.startsWith(word))) return SCORE.collection;
+  if (word.length >= MIN_SYNONYM && Object.entries(SYNONYMS).some(([synonym, slug]) => slug === item.collection && synonym.startsWith(word))) return SCORE.collection;
   const [first = "", ...rest] = item.name.split(" ");
   if (starts(first)) return SCORE.firstName;
   if (starts(rest.join(" "))) return SCORE.name;

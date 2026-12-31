@@ -77,6 +77,13 @@ test.describe("shop logic", { tag: "@smoke" }, () => {
     expect(found("jacket")[0]).toBe("noor");
   });
 
+  test("search: synonyms count from two letters", () => {
+    // "m" is not yet "matching", which would put the sets first.
+    expect(found("m")[0]).toBe("mira");
+    expect(found("mi")).toEqual(["mira"]);
+    expect(found("ma")).toEqual(inCollection("sets"));
+  });
+
   test("search: case, accents, spaces and odd input", () => {
     expect(found("MÍRA")).toEqual(["mira"]);
     expect(found("  Élara  ")).toEqual(["elara"]);
