@@ -28,7 +28,7 @@ In `motionLimits` (script only): parallax 8% of the frame's height, scroll band 
 ## Rules
 
 1. Decoration takes 1000 to 1600 ms, panels 600 ms, controls 450 ms. One easing for all.
-2. Animate transform, scale and opacity only, never a mask, a filter, a shadow or a blur. Exceptions: accordion height, the width of the glass panel in The Edit (its text never moves) and SVG stroke draw.
+2. Animate transform, scale and opacity only, never a mask, a filter, a shadow or a blur. Exceptions: accordion height (also a line leaving the bag), the width of the glass panel in The Edit (its text never moves) and SVG stroke draw.
 3. Every reveal plays once: on the first screen 60 ms after the fonts are ready, further down when the top of the element passes 88% of the screen. What is reached while the page flies past (over 3 px per ms) is shown at once, without an entrance.
 4. The LCP photo is never faded: the hero, the collection banner, the first photo of the product gallery. It may settle from a slightly larger scale.
 5. Nothing loops, with one exception by the owner's decision (Phase 3d): the band under the hero slides by itself, slowly, in CSS. It has no pause button; it stops under the pointer and does not move under reduced motion. No other endless animation, no autoplay.
@@ -58,6 +58,8 @@ In `src/components/motion`, shown on `/dev/motion` (development only).
 - **The Edit**: every place in the row is as large as the active card, so its height and scroll positions never change. The cards step down inside their places with transforms (100%, 86%, 72%). The buttons move the row with a script tween (`src/lib/tween.ts`) and switch snapping off while it runs.
 - **Product gallery**: a native row that snaps. A thumbnail jumps along it, and the old photo is held on top and fades away, so the stage is never empty.
 - **Detail story**: `scrollProgress` in `src/lib/scroll-scene.ts` says which photo is active; CSS sticky holds the stage and CSS transitions fade each photo in over the last. On phones the same stage sits below the header: 240svh for three steps, the photo cut to 4:5 around its own `focus`, one caption at a time (up 16 px), no entrance, so the frame is never empty. Upright tablets, very low screens and reduced motion get the stacked photos.
+- **Heart**: grows to 1.3 and back once, over 450 ms, only when it is filled by a press.
+- **A line leaving the bag** closes up and fades over 450 ms. It is out of the bag at once; only its picture stays (`src/components/bag/use-bag-lines.ts`).
 - **Lenis** (`src/lib/smooth-scroll.ts`): fetched only where it runs. It moves the real scroll position, and its frame loop stops when nothing scrolls. An open overlay holds it. A key, a press or the back button ends a glide, so the keyboard, anchors and focus are never fought. Sideways swipes are left to the browser.
 - GSAP only for scroll-linked movement, which CSS cannot yet do in every browser. Import it only through `src/lib/scroll-scene.ts`.
 - Overlays open and close with CSS (`@starting-style`). Older browsers show them without the movement; so do accordions without `interpolate-size`.

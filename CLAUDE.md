@@ -36,5 +36,5 @@ Tests, shots and measurements use the existing production build and the installe
 | `npm run test:area -- <name>` | `tests/e2e/<name>.spec.ts`. |
 | `npm run test:full` | Every test, one worker. |
 | `npm run shots -- <name> [--step=<suffix>]` | The set `<name>` in `scripts/shots.config.mjs` (max 6) into `docs/screenshots/<name>/`; the step is added to the file names. |
-| `npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,...] [--dev]` | Layout shift on Slow 4G; prints what shifted. `--dev` for development-only pages. |
+| `npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,...] [--dev] [--filled]` | Layout shift on Slow 4G; prints what shifted. `--filled` starts with sample pieces in the bag and the favourites. `--dev` for development-only pages. |
 | `npm run verify:prod -- [path ...]` | Checks the deployed site; `BASE_URL` overrides the address. |

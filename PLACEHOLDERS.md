@@ -6,10 +6,7 @@ What is not final yet.
 | --- | --- | --- |
 | Links to pages that do not exist yet, not prefetched | `src/lib/navigation.ts` | Phase 5 |
 | Sample reviews, availability and size guide measurements | `src/data/` | stay sample data |
-| Checkout button in the bag drawer, disabled | `src/components/bag/bag-drawer.tsx` | Phase 4 |
-| `/cart` always says the bag is empty; nothing links to it | `src/app/(plain)/cart/page.tsx` | Phase 4 |
-| Empty favourites page | `src/app/(plain)/favourites/page.tsx` | Phase 4 |
-| Search overlay that does not search | `src/components/shell/search-overlay.tsx` | Phase 4 |
+| Demo checkout: no payment, nothing sent | `src/components/checkout/` | stays a demo |
 | Plain 404 page: a heading, a line and a button | `src/app/not-found.tsx` | Phase 5 |
 | Favicon and share card (none) | `src/app/` | Phase 7 |
 
