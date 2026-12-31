@@ -3,12 +3,14 @@
 // src/lib/site-url.ts) on / and the paths given: status 200, noindex header
 // and meta, concept notice, canonical, axe, horizontal overflow. Also
 // robots.txt, the pages in PAGES (200 and noindex), unknown addresses (a real
-// 404), one image of each kind, overflow on /products/mira on a phone, and that
-// the home page ends with its footer.
+// 404), one image of each kind, overflow on a phone on /products/mira and on
+// /cart and /checkout with pieces in the bag, that the confirmation without an
+// order leads to the home page, and that the home page ends with its footer.
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
 import { CONCEPT_NOTICE } from "../src/lib/site.ts";
 import { SITE_URL } from "../src/lib/site-url.ts";
+import { sampleStorage } from "./lib/sample-storage.mjs";
 
 const base = (process.env.BASE_URL || SITE_URL).replace(/\/+$/, "");
 const paths = [...new Set(["/", ...process.argv.slice(2)])];
@@ -97,6 +99,19 @@ try {
     await page.goto(`${base}/products/mira`, { waitUntil: "networkidle" });
     const overflow = await overflowOf(page);
     check("/products/mira no overflow at 390", overflow <= 0, `${overflow} px`);
+  }
+  await page.goto(`${base}/checkout/confirmation`);
+  const redirected = await page.waitForURL(`${base}/`, { timeout: 15_000 }).then(() => true, () => false);
+  check("/checkout/confirmation without an order leads to /", redirected, page.url());
+  // Only in the storage of this browser, which is thrown away.
+  const shopper = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await shopper.addInitScript(...sampleStorage);
+  for (const [path, sign] of [["/cart", "Summary"], ["/checkout", "Contact"]]) {
+    await shopper.goto(base + path, { waitUntil: "networkidle" });
+    const filled = await shopper.getByRole("heading", { name: sign, exact: true }).waitFor({ timeout: 15_000 }).then(() => true, () => false);
+    check(`${path} shows the pieces in the bag`, filled);
+    const overflow = await overflowOf(shopper);
+    check(`${path} no overflow at 390`, overflow <= 0, `${overflow} px`);
   }
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
