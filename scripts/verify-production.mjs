@@ -25,6 +25,14 @@ const PAGES = [
   "/favourites",
   "/search?q=leg",
   "/checkout",
+  "/about",
+  "/size-guide",
+  "/care",
+  "/shipping-and-returns",
+  "/faq",
+  "/contact",
+  "/privacy",
+  "/terms",
 ];
 const MISSING = ["/no-such-page", "/collections/nope", "/products/nope"];
 /** Name, the page that shows it, and what its address looks like there. */

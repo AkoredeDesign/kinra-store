@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { collections } from "../../src/data/collections";
+import * as content from "../../src/data/content";
 import { products, sizes } from "../../src/data/products";
 import { reviews, REVIEWS_LABEL } from "../../src/data/reviews";
 import { SIZE_GUIDE_INTRO, SIZE_GUIDE_LABEL, sizeGuide, toInches } from "../../src/data/size-guide";
@@ -74,10 +75,13 @@ test.describe("data", { tag: "@smoke" }, () => {
   });
 
   test("no banned words in any copy", () => {
+    // The content pages are really in what is checked.
+    expect(content.contentPages).toHaveLength(8);
+    expect(JSON.stringify(content)).toContain("generated with AI");
     // The check itself works.
     expect("Eco, perfectly breathable, BESTSELLER, anti-bacterial, seamlessly".match(BANNED)).toHaveLength(6);
     expect("second, become, recommend".match(BANNED)).toBeNull();
-    expect(JSON.stringify({ products, collections, reviews, SIZE_GUIDE_INTRO, SIZE_GUIDE_LABEL, SHIPPING_POLICY, FREE_SHIPPING_NOTE }).match(BANNED) ?? []).toEqual([]);
+    expect(JSON.stringify({ content, products, collections, reviews, SIZE_GUIDE_INTRO, SIZE_GUIDE_LABEL, SHIPPING_POLICY, FREE_SHIPPING_NOTE }).match(BANNED) ?? []).toEqual([]);
     // The copy, metadata and alt text written in the components and pages.
     const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f));
     expect(files.length).toBeGreaterThan(20);
