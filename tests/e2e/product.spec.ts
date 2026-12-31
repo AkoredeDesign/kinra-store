@@ -12,7 +12,12 @@ const touch = { viewport: phone, isMobile: true, hasTouch: true };
 async function openPage(page: Page, path: string, size = desktop) {
   await page.setViewportSize(size);
   await page.goto(path);
+  await expectSettled(page);
+}
+/** Until the buy box has taken the place of its unseen fallback, and Next has removed the copy it streamed: each has a bar too. */
+async function expectSettled(page: Page) {
   await expect(sizeOf(page, "M")).toBeVisible();
+  await expect(page.locator("[data-sticky-bar]")).toHaveCount(1);
 }
 const main = (page: Page) => page.getByRole("main");
 const sizeOf = (page: Page, name: string) => main(page).getByRole("radio", { name: new RegExp(`^${name}\\b`) });
@@ -276,8 +281,7 @@ test("phone: the sticky bar comes and goes, and never covers the thumbnails", as
   for (const height of [844, 664, 560]) {
     await page.setViewportSize({ width: 390, height });
     await page.goto("/products/mira");
-    // The buy box has taken the place of its unseen fallback, which has a bar too.
-    await expect(sizeOf(page, "M")).toBeVisible();
+    await expectSettled(page);
     await expect(page.locator("[data-sticky-bar]")).toHaveAttribute("data-sticky-bar", "hidden");
     for (let y = 0; y <= 700; y += 50) {
       await page.evaluate((top) => scrollTo(0, top), y);
