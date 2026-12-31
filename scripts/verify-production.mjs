@@ -5,7 +5,9 @@
 // robots.txt, the pages in PAGES (200 and noindex), unknown addresses (a real
 // 404), one image of each kind, overflow on a phone on /products/mira and on
 // /cart and /checkout with pieces in the bag, that the confirmation without an
-// order leads to the home page, and that the home page ends with its footer.
+// order leads to the home page, that the home page ends with its footer, that
+// every internal link in its header and footer answers 200, that the pages in
+// AI_PAGES say so, and overflow on a phone on /about and /faq.
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
 import { CONCEPT_NOTICE } from "../src/lib/site.ts";
@@ -34,6 +36,8 @@ const PAGES = [
   "/privacy",
   "/terms",
 ];
+/** These must say that the images were generated with AI. */
+const AI_PAGES = ["/about", "/faq", "/terms"];
 const MISSING = ["/no-such-page", "/collections/nope", "/products/nope"];
 /** Name, the page that shows it, and what its address looks like there. */
 const IMAGES = [
@@ -69,6 +73,7 @@ try {
     check(`${path} noindex header`, /noindex/.test(res.robots), res.robots || "missing");
     check(`${path} noindex meta`, /<meta name="robots" content="[^"]*noindex/.test(res.text));
   }
+  for (const path of AI_PAGES) check(`${path} says "generated with AI"`, (await get(path)).text.includes("generated with AI"));
   for (const [name, path, address] of IMAGES) {
     const src = address.exec((await get(path)).text)?.[0];
     const res = src && (await fetch(base + src));
@@ -103,10 +108,17 @@ try {
   }
 
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  if (!paths.includes("/products/mira")) {
-    await page.goto(`${base}/products/mira`, { waitUntil: "networkidle" });
+  for (const path of ["/products/mira", "/about", "/faq"].filter((p) => !paths.includes(p))) {
+    await page.goto(base + path, { waitUntil: "networkidle" });
     const overflow = await overflowOf(page);
-    check("/products/mira no overflow at 390", overflow <= 0, `${overflow} px`);
+    check(`${path} no overflow at 390`, overflow <= 0, `${overflow} px`);
+  }
+  await page.goto(`${base}/`);
+  const links = await page.locator("header a[href^='/'], footer a[href^='/']").evaluateAll((nodes) => [...new Set(nodes.map((n) => n.getAttribute("href")))]);
+  check("/ has links in its header and footer", links.length >= 14, `${links.length} found`);
+  for (const path of links) {
+    const { status } = await get(path);
+    check(`header or footer link ${path} 200`, status === 200, `status ${status}`);
   }
   await page.goto(`${base}/checkout/confirmation`);
   const redirected = await page.waitForURL(`${base}/`, { timeout: 15_000 }).then(() => true, () => false);
