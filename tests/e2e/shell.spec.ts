@@ -103,7 +103,6 @@ for (const size of [phone, desktop]) {
     await expect(button).toBeFocused();
 
     await button.click();
-    await expect(drawer.locator('a[href="/cart"]')).toHaveCount(0);
     await drawer.getByRole("link", { name: "Shop collections" }).click();
     await expect(page).toHaveURL(/\/collections$/);
     await expect(drawer).toBeHidden();
@@ -124,7 +123,7 @@ test("search overlay: opens on the field and closes", async ({ page }) => {
   const search = page.getByRole("dialog", { name: "Search" });
   await button.click();
   await expect(search.getByRole("searchbox", { name: "Search products" })).toBeFocused();
-  await expect(search.getByText("Search arrives with the shop pages")).toBeVisible();
+  await expect(search.getByRole("list", { name: "Activities" })).toBeVisible();
   await expectNoViolations(page);
   await page.keyboard.press("Escape");
   await expect(search).toBeHidden();
@@ -207,15 +206,15 @@ for (const size of [phone, desktop]) {
 test("/favourites and /cart are empty", async ({ page }) => {
   await openPage(page, desktop, "/favourites");
   await expect(page.getByRole("heading", { level: 1, name: "Favourites" })).toBeVisible();
-  await expect(page.getByText("Nothing saved yet.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Shop new arrivals" })).toHaveAttribute("href", "/collections");
+  await expect(page.getByText("No favourites yet.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Shop collections" })).toHaveAttribute("href", "/collections");
   await expect(page.getByRole("banner")).toHaveAttribute("data-solid", "true");
   await page.goto("/cart");
   await expect(page.getByRole("heading", { level: 1, name: "Your bag" })).toBeVisible();
   const main = page.getByRole("main");
   await expect(main.getByText("Your bag is empty.")).toBeVisible();
   await expect(main.getByText("Free shipping on orders of $150 or more.")).toBeVisible();
-  await expect(main.getByRole("link", { name: "Continue shopping" })).toHaveAttribute("href", "/collections");
+  await expect(main.getByRole("link", { name: "Shop collections" })).toHaveAttribute("href", "/collections");
 });
 
 test("an unknown address is a 404 with a way back", async ({ page }) => {

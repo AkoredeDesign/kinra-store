@@ -81,6 +81,8 @@ test.describe("data", { tag: "@smoke" }, () => {
     // The copy, metadata and alt text written in the components and pages.
     const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f));
     expect(files.length).toBeGreaterThan(20);
+    // The shopping copy is among them.
+    for (const part of ["bag", "favourites", "search", "checkout"]) expect(files.some((f) => f.includes(part)), part).toBe(true);
     for (const file of files) expect(readFileSync(`src/${file}`, "utf8").match(BANNED) ?? [], file).toEqual([]);
   });
 });

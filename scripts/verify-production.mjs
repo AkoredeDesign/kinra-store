@@ -21,6 +21,8 @@ const PAGES = [
   "/products/vesna?colour=graphite",
   "/cart",
   "/favourites",
+  "/search?q=leg",
+  "/checkout",
 ];
 const MISSING = ["/no-such-page", "/collections/nope", "/products/nope"];
 /** Name, the page that shows it, and what its address looks like there. */

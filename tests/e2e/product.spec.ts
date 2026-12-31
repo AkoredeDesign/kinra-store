@@ -138,9 +138,8 @@ test("add to bag: Added, then the drawer; change, remove, reload", async ({ page
   await drawer(page).getByRole("button", { name: "Increase quantity" }).click();
   await expect(drawer(page).getByText("Subtotal $196")).toBeVisible();
   await expect(drawer(page).getByText("You have free shipping.")).toBeVisible();
-  await expect(drawer(page).getByRole("button", { name: "Checkout" })).toBeDisabled();
-  await expect(drawer(page).getByText("Checkout opens in a later update.")).toBeVisible();
-  await expect(drawer(page).locator('a[href="/cart"]')).toHaveCount(0);
+  await expect(drawer(page).getByRole("link", { name: "Checkout" })).toHaveAttribute("href", "/checkout");
+  await expect(drawer(page).getByRole("link", { name: "View bag" })).toHaveAttribute("href", "/cart");
 
   await page.keyboard.press("Escape");
   await expect(drawer(page)).toBeHidden();
