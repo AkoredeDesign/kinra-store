@@ -48,10 +48,11 @@ export function FavouritesProvider({ known, children }: { known: string[]; child
   const favourites = useMemo<Favourites>(() => ({ loaded, slugs, toggle, clear }), [loaded, slugs, toggle, clear]);
   return (
     <FavouritesContext value={favourites}>
-      {children}
+      {/* Before the page: after the footer it would add a pixel below it. */}
       <p role="status" className="visually-hidden">
         {message}
       </p>
+      {children}
     </FavouritesContext>
   );
 }
