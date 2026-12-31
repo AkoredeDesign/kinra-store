@@ -1,11 +1,13 @@
-// npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,390x844] [--dev]
+// npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,390x844] [--dev] [--filled]
 // Layout shift on Slow 4G with the cache off: load plus a full scroll, by
 // default 3 runs at 320x640, 390x844 and 1440x900, on the existing build. The
 // sizes run side by side, each in its own context with its own slow network.
+// --filled starts with the pieces of shots.config.mjs in the bag and the favourites.
 // --dev uses the development server, for pages that are a 404 in production.
 // A run that is not 0 prints which elements shifted. Exits 1 over the limit
 // (0 below 768 wide, under 0.001 from there up).
 import { chromium } from "@playwright/test";
+import { sampleStorage } from "./lib/sample-storage.mjs";
 import { startProdServer } from "./lib/prod-server.mjs";
 
 const args = process.argv.slice(2);
@@ -46,6 +48,7 @@ async function measure(browser, url, width, height) {
     uploadThroughput: (675 * 1024) / 8,
   });
   await page.addInitScript(observeShifts);
+  if (args.includes("--filled")) await page.addInitScript(...sampleStorage);
   const response = await page.goto(url, { waitUntil: "load", timeout: 120_000 });
   if (!response?.ok()) throw new Error(`${url} answered ${response?.status()}`);
   await page.evaluate(() => document.fonts.ready);

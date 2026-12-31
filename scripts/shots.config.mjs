@@ -6,7 +6,9 @@
 // with: a second selector, captured together with selector.
 // scrollTo: scroll to an element first, and past it by `past` screens.
 // clip: capture only this part of the viewport.
-// bag: true starts with the pieces in sampleBag.
+// type: text to type after the click.
+// bag: true starts with the pieces in sampleBag and sampleFavourites.
+// order: true starts with a demo order that was just placed.
 export const sizes = {
   phone: { width: 390, height: 844 },
   tablet: { width: 768, height: 1024 },
@@ -20,10 +22,33 @@ export const sampleBag = [
   { slug: "odessa", colour: "ivory", size: "s", qty: 2 },
 ];
 
+/** Stored under the key in src/lib/favourites.ts. */
+export const sampleFavourites = ["mira", "thalia", "wren"];
+
+/** Stored under the key in src/lib/order.ts. */
+export const sampleOrder = {
+  number: "KN-7QX4MB",
+  lines: [
+    { ...sampleBag[0], name: "Mira high-waist full length", price: 98_00 },
+    { ...sampleBag[1], name: "Odessa crop tank", price: 58_00 },
+  ],
+  subtotal: 214_00,
+  shipping: 0,
+  total: 214_00,
+};
+
 /** Sets of pages that are a 404 in production. */
 export const devSets = [];
 
 export const shots = {
+  "phase-4": [
+    { name: "cart", path: "/cart", size: "desktop", bag: true },
+    { name: "cart", path: "/cart", size: "phone", bag: true },
+    { name: "favourites", path: "/favourites", size: "desktop", bag: true },
+    { name: "search", path: "/collections", size: "desktop", click: "Search", type: "legg" },
+    { name: "checkout", path: "/checkout", size: "desktop", bag: true },
+    { name: "confirmation", path: "/checkout/confirmation", size: "phone", order: true },
+  ],
   "phase-3e": [
     { name: "details-1", path: "/", size: "phone", scrollTo: "section[aria-labelledby=details-title]", past: 0.14 },
     { name: "details-2", path: "/", size: "phone", scrollTo: "section[aria-labelledby=details-title]", past: 0.65 },

@@ -6,8 +6,9 @@
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { startProdServer } from "./lib/prod-server.mjs";
-import { BAG_STORAGE_KEY } from "../src/lib/bag.ts";
-import { devSets, sampleBag, shots, sizes } from "./shots.config.mjs";
+import { sampleStorage } from "./lib/sample-storage.mjs";
+import { ORDER_STORAGE_KEY } from "../src/lib/order.ts";
+import { devSets, sampleOrder, shots, sizes } from "./shots.config.mjs";
 
 const args = process.argv.slice(2);
 const name = args.find((a) => !a.startsWith("--"));
@@ -32,7 +33,8 @@ try {
   for (const shot of set) {
     const size = sizes[shot.size];
     const page = await browser.newPage({ viewport: size, isMobile: shot.size === "phone", hasTouch: shot.size === "phone" });
-    if (shot.bag) await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [BAG_STORAGE_KEY, JSON.stringify(sampleBag)]);
+    if (shot.bag) await page.addInitScript(...sampleStorage);
+    if (shot.order) await page.addInitScript(([key, value]) => sessionStorage.setItem(key, value), [ORDER_STORAGE_KEY, JSON.stringify(sampleOrder)]);
     // The development server compiles the page on the first visit.
     const response = await page.goto(server.url + shot.path, { waitUntil: "networkidle", timeout: dev ? 120_000 : 30_000 });
     if (!response?.ok()) throw new Error(`${shot.path} answered ${response?.status()}`);
@@ -46,6 +48,10 @@ try {
     if (shot.click) {
       await page.getByRole("button", { name: shot.click, exact: true }).click();
       await page.waitForTimeout(1000);
+    }
+    if (shot.type) {
+      await page.keyboard.type(shot.type);
+      await page.waitForTimeout(1500);
     }
     if (shot.hover) {
       await page.locator(shot.hover).hover();
