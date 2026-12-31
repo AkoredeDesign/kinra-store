@@ -268,7 +268,27 @@ test("the headline fits: 45% of the panel at 1440, the whole panel at 320", asyn
 });
 
 test("development pages are a 404 in production", async ({ request }) => {
-  expect((await request.get("/dev/motion")).status()).toBe(404);
+  for (const path of ["/dev/motion", "/dev/share-card"]) expect((await request.get(path)).status(), path).toBe(404);
+});
+
+test("the icons and the manifest are linked and served", { tag: "@smoke" }, async ({ page, request }) => {
+  await page.goto("/");
+  for (const [selector, href, type] of [
+    ['link[rel="icon"][type="image/svg+xml"]', "/icon.svg", "image/svg+xml"],
+    ['link[rel="icon"][type="image/png"]', "/icon-32.png", "image/png"],
+    ['link[rel="shortcut icon"]', "/favicon.ico", "image/x-icon"],
+    ['link[rel="apple-touch-icon"]', "/apple-touch-icon.png", "image/png"],
+    ['link[rel="manifest"]', "/manifest.webmanifest", "application/manifest+json"],
+  ] as const) {
+    await expect(page.locator(selector)).toHaveAttribute("href", href);
+    const response = await request.get(href);
+    expect(response.status(), href).toBe(200);
+    expect(response.headers()["content-type"], href).toContain(type);
+  }
+  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  expect(manifest).toMatchObject({ name: "Kinra", short_name: "Kinra", display: "browser" });
+  for (const { src } of manifest.icons) expect((await request.get(src)).status(), src).toBe(200);
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", manifest.theme_color);
 });
 
 for (const path of PAGES) {

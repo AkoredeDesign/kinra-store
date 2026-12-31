@@ -2,13 +2,16 @@
 //  1. a raw hex, rgb() or hsl() colour, or a --palette-* token, appears in src/ outside tokens.css;
 //  2. var(--font-display) appears outside typography.css, which keeps it at 44px and above;
 //  3. a motion token differs between tokens.css and src/lib/motion.ts;
-//  4. a listed contrast pair is below WCAG AA (4.5:1).
+//  4. a listed contrast pair is below WCAG AA (4.5:1);
+//  5. an icon file holds a colour that is not a token. Those files cannot use CSS
+//     variables, so they, and only they, may hold the hex values themselves.
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { motionTokens } from "../src/lib/motion.ts";
 
 const TOKENS_FILE = "src/styles/tokens.css";
 const TYPOGRAPHY_FILE = "src/styles/typography.css";
+const ICON_FILES = ["public/icon.svg", "public/manifest.webmanifest", "src/generated/brand.json"];
 const AA = 4.5;
 const PAIRS = [
   ["--color-text", "--color-bg"],
@@ -53,6 +56,16 @@ for (const name of motionNames) {
   if (tokens.get(name) !== motionTokens[name]) {
     problems.push(`${name}: tokens.css "${tokens.get(name)}" differs from motion.ts "${motionTokens[name]}"`);
   }
+}
+
+// 5. Icon files, written by npm run brand:icons
+const palette = new Set([...tokens].filter(([name]) => name.startsWith("--palette-")).map(([, value]) => value.toLowerCase()));
+for (const file of ICON_FILES) {
+  const text = readFileSync(file, "utf8");
+  const colours = text.match(/#[0-9a-f]{3,8}\b/gi) ?? [];
+  if (!colours.length) problems.push(`${file}: no colour found`);
+  for (const colour of colours) if (!palette.has(colour.toLowerCase())) problems.push(`${file}: ${colour} is not a token colour (npm run brand:icons)`);
+  if (/\b(?:rgba?|hsla?)\s*\(/i.test(text)) problems.push(`${file}: raw colour function`);
 }
 
 // 4. Contrast
