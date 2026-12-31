@@ -15,14 +15,14 @@
 }
 
 .intro {
-  max-width: 68ch;
+  max-width: 52rem;
 }
 
 .column {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-7);
-  max-width: 68ch;
+  max-width: var(--measure);
 }
 
 .section {
@@ -75,7 +75,7 @@
 
 @media (min-width: 1024px) {
   .wide {
-    grid-template-columns: minmax(0, 68ch) minmax(0, 1fr);
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     column-gap: var(--space-9);
     row-gap: var(--space-5);

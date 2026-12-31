@@ -79,6 +79,9 @@
   --space-11: 160px;
   --page-gutter: clamp(16px, 4vw, 48px);
   --container-width: 1360px;
+  /* The width of running text: 68ch of DM Sans. Not in ch: that changes when
+     the web font arrives, and what stands beside the text would move. */
+  --measure: 46.5rem;
   --tap-target: 44px;
 
   /* Shell: the hero panel sits --panel-inset from the page edges, and the
