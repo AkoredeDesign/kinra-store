@@ -1,6 +1,6 @@
 // All copy of the content pages, approved by the owner: change nothing here without them.
 // Checked by tests/e2e/data.spec.ts. Only relative imports, as in the other data files.
-import { SIZE_GUIDE_INTRO, SIZE_GUIDE_LABEL } from "./size-guide";
+import { SIZE_GUIDE_INTRO, SIZE_GUIDE_LABEL } from "./size-guide.ts";
 
 /** A list is an array inside the body; everything else is a paragraph. */
 export interface ContentSectionCopy {

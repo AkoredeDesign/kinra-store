@@ -19,6 +19,7 @@
     "test:full": "playwright test",
     "brand:icons": "node scripts/brand-icons.mjs",
     "brand:card": "node scripts/share-card.mjs",
+    "shots:portfolio": "node scripts/portfolio-shots.mjs",
     "sweep": "node scripts/sweep.mjs",
     "shots": "node scripts/shots.mjs",
     "measure:cls": "node scripts/measure-cls.mjs",
