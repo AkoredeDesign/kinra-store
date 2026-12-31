@@ -3,9 +3,10 @@ import { Reveal } from "@/components/motion/reveal";
 import { SplitHeading } from "@/components/motion/split-heading";
 import { SiteShell } from "@/components/shell/site-shell";
 import { Button } from "@/components/ui/Button";
+import { pageMetadata } from "@/lib/metadata";
 import styles from "./(plain)/page.module.css";
 
-export const metadata: Metadata = { title: "Page not found" };
+export const metadata: Metadata = pageMetadata({ title: "Page not found", description: "There is nothing at this address." });
 
 export default function NotFound() {
   return (

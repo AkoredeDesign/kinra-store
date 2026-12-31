@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description: `Women's activewear in four quiet colours. ${CONCEPT_NOTICE}`,
     path: "/",
-    image: { url: "/hero/desktop-1280.webp", width: 1280, height: 853, alt: "A woman in a black sports bra and leggings, in a bright cream room" },
   }),
   // Without the "| Kinra" of the other pages.
   title: { absolute: SITE_NAME },

@@ -1,0 +1,35 @@
+/* 1200 x 630, the size share previews use. The text stays on the bare wall, left of her elbow. */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  width: 1200px;
+  height: 630px;
+  padding: 56px 64px;
+  overflow: hidden;
+  color: var(--color-text);
+}
+
+/* From its top edge, so her head stays clear. */
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.wordmark {
+  font-size: 2.25rem;
+}
+
+.headline {
+  max-width: 6em;
+}
+
+.notice {
+  font-size: 1.25rem;
+}

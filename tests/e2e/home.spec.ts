@@ -595,13 +595,13 @@ test("sample reviews and the closing band", async ({ page }) => {
   await expect(closing.getByRole("link", { name: "Shop all" })).toHaveAttribute("href", "/collections");
 });
 
-test("the share image is the hero", async ({ page, request }) => {
+test("the share image is the default card", async ({ page, request }) => {
   await openHome(page);
   await expect(page).toHaveTitle("Kinra");
   for (const tag of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
-    await expect(page.locator(tag)).toHaveAttribute("content", `${SITE_URL}/hero/desktop-1280.webp`);
+    await expect(page.locator(tag)).toHaveAttribute("content", `${SITE_URL}/og/default.jpg`);
   }
-  expect((await request.get("/hero/desktop-1280.webp")).status()).toBe(200);
+  expect((await request.get("/og/default.jpg")).status()).toBe(200);
 });
 
 test("the header is light glass over the hero and solid after it", async ({ page }) => {
@@ -633,8 +633,7 @@ for (const [width, height] of [[1440, 900], [1920, 1080], [1024, 768], [900, 860
 
 test("no console errors on the way down the page", async ({ page }) => {
   const errors: string[] = [];
-  // The favicon arrives in Phase 7.
-  page.on("console", (m) => m.type() === "error" && !m.location().url.endsWith("/favicon.ico") && errors.push(`${m.text()} ${m.location().url}`));
+  page.on("console", (m) => m.type() === "error" && errors.push(`${m.text()} ${m.location().url}`));
   page.on("pageerror", (e) => errors.push(e.message));
   await openHome(page);
   await scrollThrough(page);

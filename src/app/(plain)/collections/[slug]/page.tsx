@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { CollectionPage } from "@/components/shop/collection-page";
 import { collections } from "@/data/collections";
 import { products } from "@/data/products";
+import { findImage } from "@/lib/images";
+import { pageMetadata } from "@/lib/metadata";
+import { CONCEPT_NOTICE } from "@/lib/site";
 
 type Props = PageProps<"/collections/[slug]">;
 
@@ -17,8 +20,15 @@ async function findCollection(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { name, slug } = await findCollection(params);
-  return { title: name, alternates: { canonical: `/collections/${slug}` } };
+  const { name, slug, line } = await findCollection(params);
+  const path = `/collections/${slug}`;
+  const cover = findImage(`collections/${slug}`);
+  return pageMetadata({
+    title: name,
+    description: `${line} ${CONCEPT_NOTICE}`,
+    path,
+    image: cover && { url: `${path}-${cover.width}.webp`, width: cover.width, height: cover.height, alt: `The ${name} collection` },
+  });
 }
 
 export default async function CollectionSlugPage({ params, searchParams }: Props) {

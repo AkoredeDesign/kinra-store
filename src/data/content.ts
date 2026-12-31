@@ -17,8 +17,8 @@ export interface ContentPageCopy {
   intro?: string;
   /** Only in the metadata. */
   description: string;
-  /** The share card: a key in src/generated/images.json. */
-  image: { key: string; alt: string };
+  /** The share card: a key in src/generated/images.json. Without one, the default card. */
+  image?: { key: string; alt: string };
 }
 
 export interface FaqItem {
@@ -31,7 +31,6 @@ export interface FaqItem {
 export const ECOM_ELEVATE = { label: "Visit Ecom Elevate", href: "https://ecomelevatehq.com" };
 export const NEW_TAB = "(opens in a new tab)";
 
-const HERO_IMAGE = { key: "hero/desktop", alt: "A woman in a black sports bra and leggings, in a bright cream room" };
 const SEAM_IMAGE = { key: "details/seam", alt: "Close view of a stitched seam on matte black fabric" };
 const STUDIO_IMAGE = { key: "activities/studio", alt: "A woman in a champagne bra and leggings sitting on a mat in a bright cream room" };
 
@@ -91,7 +90,6 @@ export const faq: ContentPageCopy = {
   eyebrow: "Help",
   title: "FAQ",
   description: "Kinra is a concept store made by Ecom Elevate. No real orders are taken and nothing is shipped.",
-  image: HERO_IMAGE,
 };
 
 export const faqGroups: { title: string; items: FaqItem[] }[] = [
@@ -189,7 +187,6 @@ export const shipping: ContentPageCopy = {
   eyebrow: "Help",
   title: "Shipping and returns",
   description: "Concept store. No parcels are sent and no refunds are made. This page shows how the policies would read in a live store.",
-  image: HERO_IMAGE,
 };
 
 export const shippingNote = shipping.description;
@@ -230,7 +227,6 @@ export const contact: ContentPageCopy = {
   title: "Contact",
   intro: "Kinra is a concept store, so messages sent here are not delivered. The form below shows how contact would work.",
   description: "Kinra is a concept store, so messages sent here are not delivered.",
-  image: HERO_IMAGE,
 };
 
 export const contactForm = {
