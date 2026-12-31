@@ -54,7 +54,7 @@ Measured on 31 December 2026 on the production build, in Chrome on one Windows l
 | Playwright tests | 177 in 10 files |
 | `npm run sweep` | 48 page states at 320, 390, 768 and 1440 px: no horizontal overflow, no failed requests, no broken photos, no missing alt texts, no console errors |
 | axe | 0 violations on those pages at 390 and 1440 px |
-| Layout shift, home page, simulated slow 4G | 0 at 320 and 390 px, under 0.001 at 1440 px |
+| Layout shift, home page, simulated slow 4G | 0 at 320, 390 and 1440 px, 3 runs each |
 | JavaScript in the first load, gzipped | 195 KB on the home page, 148 to 155 KB on the others |
 | Cold load at 390 px, not scrolled, local server | 434 KB for the home page, 462 KB for a product page |
 
