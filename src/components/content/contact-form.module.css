@@ -1,0 +1,23 @@
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+/* Stronger than the height of a one-line field. */
+textarea.message {
+  display: block;
+  height: auto;
+  min-height: 160px;
+  padding-block: var(--space-3);
+  line-height: var(--leading-body);
+  resize: vertical;
+}
+
+.success {
+  font-weight: 500;
+}
+
+.success:empty {
+  display: none;
+}

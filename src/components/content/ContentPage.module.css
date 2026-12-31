@@ -1,0 +1,83 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.eyebrow,
+.muted {
+  color: var(--color-text-muted);
+}
+
+.intro {
+  max-width: 68ch;
+}
+
+.column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+  max-width: 68ch;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+/* A heading over something as wide as the column. */
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+
+.note {
+  padding: var(--space-5);
+  border-radius: var(--radius-hero);
+  background: var(--color-bg-alt);
+}
+
+.related {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* About: the text at the left, the photos at the right. On smaller screens in
+   the order of the page: photo, text, photo. */
+.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+@media (min-width: 1024px) {
+  .wide {
+    grid-template-columns: minmax(0, 68ch) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-9);
+    row-gap: var(--space-5);
+  }
+}
