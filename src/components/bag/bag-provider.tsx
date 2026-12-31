@@ -13,9 +13,12 @@ import {
   type BagLine,
   type BagState,
 } from "@/lib/bag";
+import { onStoredChange, readStored, writeStored } from "@/lib/stored";
 
 interface Bag {
   isOpen: boolean;
+  /** False until the stored bag has been read: before that, an empty bag may not be empty. */
+  loaded: boolean;
   /** Number of items, counting quantities. 0 until the stored bag has been read. */
   count: number;
   lines: BagLine[];
@@ -26,18 +29,10 @@ interface Bag {
   add: (item: BagItem) => AddResult;
   setQty: (item: BagItem, qty: number) => void;
   remove: (item: BagItem) => void;
+  clear: () => void;
 }
 
 const BagContext = createContext<Bag | null>(null);
-
-/** Storage can be blocked or hold anything: then the bag starts empty. */
-function readStored(): unknown {
-  try {
-    return JSON.parse(localStorage.getItem(BAG_STORAGE_KEY) ?? "[]");
-  } catch {
-    return [];
-  }
-}
 
 export function BagProvider({ catalogue, children }: { catalogue: BagCatalogue; children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,23 +40,13 @@ export function BagProvider({ catalogue, children }: { catalogue: BagCatalogue; 
 
   // After mount, so that the first render matches the server's. Again when another tab changes the bag.
   useEffect(() => {
-    const load = () => dispatch({ type: "load", stored: readStored() });
+    const load = () => dispatch({ type: "load", stored: readStored(BAG_STORAGE_KEY) });
     load();
-    function onStorage(event: StorageEvent) {
-      if (event.key === BAG_STORAGE_KEY || event.key === null) load();
-    }
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    return onStoredChange(BAG_STORAGE_KEY, load);
   }, []);
 
   useEffect(() => {
-    if (!loaded) return;
-    try {
-      if (lines.length) localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(lines));
-      else localStorage.removeItem(BAG_STORAGE_KEY);
-    } catch {
-      // Blocked or full: the bag still works until the page is closed.
-    }
+    if (loaded) writeStored(BAG_STORAGE_KEY, lines);
   }, [lines, loaded]);
 
   const open = useCallback(() => setIsOpen(true), []);
@@ -69,6 +54,7 @@ export function BagProvider({ catalogue, children }: { catalogue: BagCatalogue; 
   const bag = useMemo<Bag>(
     () => ({
       isOpen,
+      loaded,
       count: lines.reduce((sum, line) => sum + line.qty, 0),
       lines,
       catalogue,
@@ -81,8 +67,9 @@ export function BagProvider({ catalogue, children }: { catalogue: BagCatalogue; 
       },
       setQty: (item, qty) => dispatch({ type: "setQty", item, qty }),
       remove: (item) => dispatch({ type: "remove", item }),
+      clear: () => dispatch({ type: "clear" }),
     }),
-    [isOpen, lines, catalogue, open, close],
+    [isOpen, loaded, lines, catalogue, open, close],
   );
   return <BagContext value={bag}>{children}</BagContext>;
 }

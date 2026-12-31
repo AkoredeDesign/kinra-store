@@ -1,0 +1,86 @@
+/* The footer stays below the first screen, so what the browser fills in here
+   never moves it. */
+.view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-8);
+  min-height: 70svh;
+}
+
+/* Focused only by script, after a line has gone. */
+.view:focus {
+  outline: none;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.lines {
+  --line-photo: 96px;
+}
+
+.summary {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-alt);
+}
+
+.sums {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.sums > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.sums dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sums .total {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .lines {
+    --line-photo: 136px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .summary {
+    position: sticky;
+    top: calc(var(--header-top) + var(--header-height) + var(--space-5));
+  }
+}

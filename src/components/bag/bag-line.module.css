@@ -1,0 +1,114 @@
+/* A removed line closes up: its row goes to no height while it fades. */
+.line {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--motion-duration-ui) var(--motion-ease),
+    opacity var(--motion-duration-ui) var(--motion-ease);
+}
+
+.line[data-leaving="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+/* Cut only while it closes: at rest this would cut the focus rings. */
+.line[data-leaving="true"] .clip {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--line-photo, 88px) minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+
+/* Not display: contents, which would give each <source> a cell of the grid. */
+.picture {
+  display: block;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  background: var(--color-placeholder);
+  object-fit: cover;
+}
+
+.details {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+}
+
+.nameRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  line-height: var(--leading-heading);
+}
+
+.name {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-pill);
+}
+
+.stepper button[aria-disabled="true"] {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.stepper button[aria-disabled="true"] svg {
+  opacity: 0.4;
+}
+
+.qty {
+  min-width: 2ch;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.remove {
+  min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .name:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}

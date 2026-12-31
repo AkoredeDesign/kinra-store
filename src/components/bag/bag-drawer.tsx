@@ -1,47 +1,27 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 import { Button } from "@/components/ui/Button";
 import iconButton from "@/components/ui/icon-button.module.css";
-import { CloseIcon, MinusIcon, PlusIcon } from "@/components/ui/icons";
+import { CloseIcon } from "@/components/ui/icons";
 import { Overlay } from "@/components/ui/overlay";
-import { lineKey, MAX_QTY, type BagItem, type BagLine } from "@/lib/bag";
-import { formatMoney, freeShippingRemainder, hasFreeShipping, subtotal } from "@/lib/bag-math";
-import { filterLabels } from "@/lib/filters";
-import { productHref } from "@/lib/product-href";
+import { formatMoney, shippingNote } from "@/lib/bag-math";
 import styles from "./bag-drawer.module.css";
 import { BagEmpty } from "./bag-empty";
+import { BagLineRow } from "./bag-line";
 import { useBag } from "./bag-provider";
+import { useBagLines } from "./use-bag-lines";
 
 export function BagDrawer() {
-  const { isOpen, close, lines, catalogue, setQty, remove } = useBag();
+  const { isOpen, close } = useBag();
+  const { shown, sums, message, clearMessage, changeQty, removeLine } = useBagLines();
   const title = useRef<HTMLHeadingElement>(null);
-  const [message, setMessage] = useState("");
   // An old message must not be read out when the drawer opens again.
+  const onClosed = useEffectEvent(clearMessage);
   useEffect(() => {
     if (!isOpen) return;
-    return () => setMessage("");
+    return () => onClosed();
   }, [isOpen]);
-
-  // Every stored line is in the catalogue: restoreLines and the reducer see to it.
-  const items = lines.map((line) => {
-    const { name, price, colourways } = catalogue[line.slug]!;
-    return { line, name, price, photo: colourways[line.colour]?.photo };
-  });
-  const total = subtotal(items.map(({ line, price }) => ({ price, qty: line.qty })));
-
-  function changeQty(line: BagLine, name: string, qty: number) {
-    if (qty < 1 || qty > MAX_QTY) return;
-    setQty(line, qty);
-    setMessage(`${name}: quantity ${qty}.`);
-  }
-  function removeLine(item: BagItem, name: string) {
-    // The button that has focus is about to go.
-    title.current?.focus();
-    remove(item);
-    setMessage(`${name} removed.`);
-  }
 
   return (
     <Overlay open={isOpen} onClose={close} label="Your bag" className={styles.drawer}>
@@ -57,7 +37,7 @@ export function BagDrawer() {
         <p role="status" className="visually-hidden">
           {message}
         </p>
-        {items.length === 0 ? (
+        {shown.length === 0 ? (
           <div className={styles.body}>
             <BagEmpty
               action={
@@ -69,107 +49,37 @@ export function BagDrawer() {
           </div>
         ) : (
           <>
-            <ul className={`${styles.body} ${styles.lines}`} aria-label="Items in your bag">
-              {items.map(({ line, name, price, photo }) => (
-                <Line
-                  key={lineKey(line)}
-                  line={line}
-                  name={name}
-                  price={price}
-                  photo={photo}
-                  primary={Object.keys(catalogue[line.slug]!.colourways)[0] === line.colour}
-                  onQty={(qty) => changeQty(line, name, qty)}
-                  onRemove={() => removeLine(line, name)}
+            <ul className={styles.body} aria-label="Items in your bag">
+              {shown.map((item) => (
+                <BagLineRow
+                  key={item.key}
+                  item={item}
+                  onQty={(qty) => changeQty(item, qty)}
+                  onRemove={() => {
+                    // The button that has focus is about to go.
+                    title.current?.focus();
+                    removeLine(item);
+                  }}
                   onNavigate={close}
                 />
               ))}
             </ul>
             <div className={styles.summary}>
-              <p className="body-sm">{shippingNote(total)}</p>
+              <p className="body-sm">{shippingNote(sums.subtotal)}</p>
               <p className={styles.total}>
-                <span>Subtotal</span> <span>{formatMoney(total)}</span>
+                <span>Subtotal</span> <span>{formatMoney(sums.subtotal)}</span>
               </p>
-              <p className={`body-sm ${styles.muted}`}>Shipping and taxes are shown at checkout.</p>
-              {/* Still a stop for the keyboard, so that the reason can be read. */}
-              <Button variant="solid" disabled aria-describedby="checkout-note">
+              <p className={`body-sm ${styles.muted}`}>Shipping is shown at checkout.</p>
+              <Button href="/checkout" variant="solid" onClick={close}>
                 Checkout
               </Button>
-              <p id="checkout-note" className={`body-sm ${styles.muted}`}>
-                Checkout opens in a later update.
-              </p>
+              <Button href="/cart" onClick={close}>
+                View bag
+              </Button>
             </div>
           </>
         )}
       </div>
     </Overlay>
-  );
-}
-
-function shippingNote(total: number): string {
-  if (hasFreeShipping(total)) return "You have free shipping.";
-  return `You are ${formatMoney(freeShippingRemainder(total))} away from free shipping.`;
-}
-
-interface LineProps {
-  line: BagLine;
-  name: string;
-  /** Cents, for one. */
-  price: number;
-  photo?: string;
-  primary: boolean;
-  onQty: (qty: number) => void;
-  onRemove: () => void;
-  onNavigate: () => void;
-}
-
-function Line({ line, name, price, photo, primary, onQty, onRemove, onNavigate }: LineProps) {
-  const variant = `${filterLabels.colour[line.colour]} / ${filterLabels.size[line.size]}`;
-  const full = `${name}, ${variant}`;
-  return (
-    <li className={styles.line}>
-      {photo ? (
-        <picture className={styles.picture}>
-          <source type="image/avif" srcSet={`${photo}.avif`} />
-          <img className={styles.photo} src={`${photo}.webp`} width={480} height={600} alt="" loading="lazy" decoding="async" />
-        </picture>
-      ) : (
-        <span className={styles.photo} />
-      )}
-      <div className={styles.details}>
-        <p className={styles.nameRow}>
-          <Link href={productHref(line.slug, line.colour, primary)} className={styles.name} onClick={onNavigate}>
-            {name}
-          </Link>
-          <span>{formatMoney(price * line.qty)}</span>
-        </p>
-        <p className={`body-sm ${styles.muted}`}>{variant}</p>
-        <div className={styles.controls}>
-          <div className={styles.stepper} role="group" aria-label={`Quantity of ${full}`}>
-            <button
-              type="button"
-              className={iconButton.iconButton}
-              aria-label="Decrease quantity"
-              aria-disabled={line.qty <= 1}
-              onClick={() => onQty(line.qty - 1)}
-            >
-              <MinusIcon />
-            </button>
-            <span className={styles.qty}>{line.qty}</span>
-            <button
-              type="button"
-              className={iconButton.iconButton}
-              aria-label="Increase quantity"
-              aria-disabled={line.qty >= MAX_QTY}
-              onClick={() => onQty(line.qty + 1)}
-            >
-              <PlusIcon />
-            </button>
-          </div>
-          <button type="button" className={styles.remove} aria-label={`Remove ${full}`} onClick={onRemove}>
-            Remove
-          </button>
-        </div>
-      </div>
-    </li>
   );
 }

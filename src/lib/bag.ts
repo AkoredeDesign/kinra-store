@@ -77,10 +77,12 @@ export type BagAction =
   | { type: "load"; stored: unknown }
   | { type: "add"; item: BagItem }
   | { type: "setQty"; item: BagItem; qty: number }
-  | { type: "remove"; item: BagItem };
+  | { type: "remove"; item: BagItem }
+  | { type: "clear" };
 
 export function bagReducer(state: BagState, action: BagAction, catalogue: BagCatalogue): BagState {
   if (action.type === "load") return { lines: restoreLines(action.stored, catalogue), loaded: true };
+  if (action.type === "clear") return { ...state, lines: [] };
   const { lines } = state;
   const key = lineKey(action.item);
   switch (action.type) {
@@ -100,4 +102,20 @@ export function bagReducer(state: BagState, action: BagAction, catalogue: BagCat
     case "remove":
       return { ...state, lines: lines.filter((l) => lineKey(l) !== key) };
   }
+}
+
+/** A line with what is needed to show it. */
+export interface DescribedLine {
+  line: BagLine;
+  name: string;
+  /** Cents, for one. */
+  price: number;
+  photo?: string;
+  primary: boolean;
+}
+
+/** Every stored line is in the catalogue: restoreLines and the reducer see to it. */
+export function describeLine(line: BagLine, catalogue: BagCatalogue): DescribedLine {
+  const { name, price, colourways } = catalogue[line.slug]!;
+  return { line, name, price, photo: colourways[line.colour]?.photo, primary: Object.keys(colourways)[0] === line.colour };
 }
