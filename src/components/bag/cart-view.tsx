@@ -5,12 +5,13 @@ import { Reveal } from "@/components/motion/reveal";
 import type { NamedCard } from "@/components/product/product-cards";
 import row from "@/components/product/product-row.module.css";
 import { Button } from "@/components/ui/Button";
-import { formatMoney, formatShipping, shippingNote } from "@/lib/bag-math";
+import { shippingNote } from "@/lib/bag-math";
 import { TAX_NOTE } from "@/lib/site";
 import { BagEmpty } from "./bag-empty";
 import { BagLineRow } from "./bag-line";
 import { useBag } from "./bag-provider";
 import styles from "./cart-view.module.css";
+import { Sums } from "./sums";
 import { useBagLines } from "./use-bag-lines";
 
 const SUGGESTIONS = 4;
@@ -72,17 +73,7 @@ export function CartView({ cards }: { cards: NamedCard[] }) {
                 Summary
               </h2>
               <p className="body-sm">{shippingNote(sums.subtotal)}</p>
-              <dl className={styles.sums}>
-                <div>
-                  <dt>Subtotal</dt> <dd>{formatMoney(sums.subtotal)}</dd>
-                </div>
-                <div>
-                  <dt>Shipping</dt> <dd>{formatShipping(sums.shipping)}</dd>
-                </div>
-                <div className={styles.total}>
-                  <dt>Total</dt> <dd>{formatMoney(sums.total)}</dd>
-                </div>
-              </dl>
+              <Sums sums={sums} />
               <p className={`body-sm ${styles.muted}`}>{TAX_NOTE}</p>
               <Button href="/checkout" variant="solid">
                 Checkout

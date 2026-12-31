@@ -1,0 +1,29 @@
+.room {
+  min-height: 70svh;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-content: start;
+  gap: var(--space-5);
+  max-width: 640px;
+}
+
+/* Focused only by script, when the page has changed. */
+.title:focus {
+  outline: none;
+}
+
+.number {
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+}
+
+.order {
+  width: 100%;
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-alt);
+}

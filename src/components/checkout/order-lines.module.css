@@ -1,0 +1,25 @@
+.order {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.lines {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.name {
+  font-weight: 500;
+  line-height: var(--leading-heading);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}

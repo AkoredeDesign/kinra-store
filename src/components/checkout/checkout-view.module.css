@@ -1,0 +1,107 @@
+/* The footer stays below the first screen, so what the browser fills in here
+   never moves it. */
+.room {
+  min-height: 70svh;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.summary {
+  border-radius: var(--radius-card);
+  background: var(--color-bg-alt);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding-inline: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: none;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.amount {
+  margin-left: auto;
+}
+
+.toggle svg {
+  flex: none;
+  transition: transform var(--motion-duration-panel) var(--motion-ease);
+}
+
+.toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.lines {
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+
+@media (max-width: 1023.98px) {
+  .title {
+    display: none;
+  }
+
+  .fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--motion-duration-panel) var(--motion-ease),
+      visibility var(--motion-duration-panel);
+  }
+
+  .fold > .lines {
+    overflow: hidden;
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  .fold > .lines::after {
+    content: "";
+    display: block;
+    height: var(--space-4);
+  }
+
+  .summary[data-open="true"] .fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+@media (min-width: 1024px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: var(--space-9);
+  }
+
+  .summary {
+    grid-area: 1 / 2;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-top) + var(--header-height) + var(--space-5));
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  .title {
+    padding: var(--space-5) var(--space-5) var(--space-4);
+  }
+
+  .lines {
+    padding: 0 var(--space-5) var(--space-5);
+  }
+}
