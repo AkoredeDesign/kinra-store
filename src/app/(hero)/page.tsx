@@ -22,12 +22,10 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className={styles.page}>
-      <div>
-        <Hero />
-        <Band words={Object.values(filterLabels.activity)} />
-        <TheEdit />
-      </div>
+      <Hero />
+      <TheEdit />
       <Collections />
+      <Band words={Object.values(filterLabels.activity)} />
       <Activities />
       <Details />
       <Colours />

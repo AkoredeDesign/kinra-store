@@ -18,7 +18,7 @@ The same names and values in `src/styles/tokens.css` (CSS) and `src/lib/motion.t
 | `--motion-duration-heading` | 1100 ms | Each line of a heading |
 | `--motion-duration-image` | 1300 ms | Photos settling as they enter |
 | `--motion-duration-hero` | 1600 ms | The hero photo and the collection banner settling |
-| `--motion-duration-band` | 40000 ms | The band under the hero, one copy of its words along, at an even speed |
+| `--motion-duration-band` | 40000 ms | The band on the home page, one copy of its words along, at an even speed |
 | `--motion-stagger` | 100 ms | Between siblings and lines |
 | `--motion-entrance-failsafe` | 3000 ms | Not a movement: whatever still waits to enter by then is shown |
 | `--motion-ease` | cubic-bezier(0.33, 0, 0.2, 1) | Everything |
@@ -31,7 +31,7 @@ In `motionLimits` (script only): parallax 8% of the frame's height, scroll band 
 2. Animate transform, scale and opacity only, never a mask, a filter, a shadow or a blur. Exceptions: accordion height (also a line leaving the bag), the width of the glass panel in The Edit (its text never moves) and SVG stroke draw.
 3. Every reveal plays once: on the first screen 60 ms after the fonts are ready, further down when the top of the element passes 88% of the screen. What is reached while the page flies past (over 3 px per ms) is shown at once, without an entrance.
 4. The LCP photo is never faded: the hero, the collection banner, the first photo of the product gallery. It may settle from a slightly larger scale.
-5. Nothing loops, with one exception by the owner's decision (Phase 3d): the band under the hero slides by itself, slowly, in CSS. It has no pause button; it stops under the pointer and does not move under reduced motion. No other endless animation, no autoplay.
+5. Nothing loops, with one exception by the owner's decision (Phase 3d): the band on the home page slides by itself, slowly, in CSS. It has no pause button; it stops under the pointer and does not move under reduced motion. No other endless animation, no autoplay.
 6. A timed failsafe may only undo hidden states (opacity, transform), never change layout. After 3 s here. On Halden, one that switched layout on a slow network caused a 0.8 layout shift.
 7. Reduced motion: everything is shown, with no movement.
 8. No JavaScript: all content is visible. CSS hides starting states only under `(scripting: enabled)`.

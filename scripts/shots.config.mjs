@@ -41,6 +41,10 @@ export const sampleOrder = {
 export const devSets = [];
 
 export const shots = {
+  "phase-4b": [
+    { name: "band", path: "/", size: "phone", scrollTo: "[data-band]", past: -0.45 },
+    { name: "band", path: "/", size: "desktop", scrollTo: "[data-band]", past: -0.45 },
+  ],
   "phase-4": [
     { name: "cart", path: "/cart", size: "desktop", bag: true },
     { name: "cart", path: "/cart", size: "phone", bag: true },
@@ -58,7 +62,7 @@ export const shots = {
   "phase-3d": [
     { name: "edit-card", path: "/", size: "phone", selector: "ul[aria-label='The Edit'] > li" },
     { name: "collection-card", path: "/collections/leggings", size: "phone", selector: "ul[aria-label=Products] > li" },
-    { name: "hero-to-edit", path: "/", size: "phone", scrollTo: "[data-band]", past: -0.4 },
+    { name: "hero-to-edit", path: "/", size: "phone", scrollTo: "#edit-title", past: -0.4 },
     { name: "footer-end", path: "/", size: "desktop", scrollTo: "footer", past: 5 },
   ],
   "phase-3c": [

@@ -1,8 +1,6 @@
-/* Close under the hero, and close above The Edit. */
 .band {
   display: flex;
   overflow: hidden;
-  margin-bottom: var(--space-7);
   padding-block: var(--space-2);
   background: var(--color-bg-inverse);
   color: var(--color-text-inverse);

@@ -19,7 +19,7 @@ export const motionTokens = {
   "--motion-duration-heading": "1100ms",
   "--motion-duration-image": "1300ms",
   "--motion-duration-hero": "1600ms",
-  /** The band under the hero, one copy of its words along. */
+  /** The band on the home page, one copy of its words along. */
   "--motion-duration-band": "40000ms",
   "--motion-stagger": "100ms",
   /** Anything still waiting to enter by then is shown. */

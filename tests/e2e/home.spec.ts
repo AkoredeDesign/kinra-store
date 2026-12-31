@@ -378,7 +378,7 @@ test.describe("with motion", () => {
 const EDIT = ["mira", "linea", "ione", "noor", "thalia", "vesna"];
 const edit = (page: Page) => page.getByRole("region", { name: "The Edit" });
 
-test("The Edit: six cards after the band, each a link with the bag button beside it", async ({ page }) => {
+test("The Edit: six cards after the hero, each a link with the bag button beside it", async ({ page }) => {
   await openHome(page);
   await expect(edit(page).getByRole("link", { name: "Shop all" })).toHaveAttribute("href", "/collections");
   await expect(edit(page).getByText("A short selection from each collection.")).toBeVisible();
@@ -398,13 +398,33 @@ test("The Edit: six cards after the band, each a link with the bag button beside
 const band = (page: Page) => page.locator("[data-band]");
 const overflowOf = (page: Page) => page.evaluate(() => Math.floor(document.documentElement.scrollWidth - document.body.getBoundingClientRect().width));
 
-test("the band: close under the hero and above The Edit, still and centred without motion", async ({ page }) => {
-  for (const [width, height, most] of [[320, 640, 120], [390, 844, 120], [768, 1024, 160], [1440, 900, 160]] as const) {
+test("the sections in order, all with the same space between them", async ({ page }) => {
+  const names = ["Move beautifully.", "The Edit", "Shop by collection", "band", "Shop by activity", "Details, up close.", "Four quiet colours.", "What customers say", "Move beautifully."];
+  for (const [width, height, space] of [[320, 640, 96], [390, 844, 96], [768, 1024, 96], [1440, 900, 160]] as const) {
+    await openHome(page, { width, height });
+    await page.evaluate(() => document.fonts.ready);
+    const parts = await band(page).evaluate((node) =>
+      [...node.parentElement!.children].map((part) => {
+        const { top, bottom } = part.getBoundingClientRect();
+        return { name: part === node ? "band" : part.querySelector("h1, h2")?.textContent, top, bottom };
+      }),
+    );
+    expect(parts.map((part) => part.name)).toEqual(names);
+    const gaps = parts.slice(1).map((part, i) => Math.round(part.top - parts[i]!.bottom));
+    const [title, panel] = [(await page.locator("#edit-title").boundingBox())!, (await page.locator("[data-hero-panel]").boundingBox())!];
+    console.log(`${width}: hero section to "The Edit" ${Math.round(title.y - parts[0]!.bottom)} px (from its panel ${Math.round(title.y - panel.y - panel.height)}), collections to band ${gaps[2]}, band to activities ${gaps[3]}`);
+    expect(gaps, `spaces at ${width}`).toEqual(gaps.map(() => space));
+    expect(Math.abs(title.y - parts[0]!.bottom - space)).toBeLessThanOrEqual(1);
+  }
+});
+
+test("the band: the full width of the page, still and centred without motion", async ({ page }) => {
+  for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1440, 900]] as const) {
     await openHome(page, { width, height });
     await expect(band(page)).toHaveAttribute("aria-hidden", "true");
-    const [row, title, panel] = [await band(page).boundingBox(), await page.locator("#edit-title").boundingBox(), await page.locator("[data-hero-panel]").boundingBox()];
-    console.log(`${width}: ${Math.round(title!.y - row!.y)} px from the end of the hero section to The Edit, ${Math.round(title!.y - panel!.y - panel!.height)} px from its panel`);
-    expect(title!.y - row!.y).toBeLessThanOrEqual(most);
+    const row = await band(page).boundingBox();
+    expect(row!.x).toBe(0);
+    expect(row!.width).toBe(await page.evaluate(() => document.body.getBoundingClientRect().width));
     const copies = band(page).locator("> div");
     await expect(copies.first()).toHaveCSS("animation-name", "none");
     await expect(copies.nth(1)).toBeHidden();
