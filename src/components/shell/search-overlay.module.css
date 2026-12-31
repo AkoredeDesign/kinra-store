@@ -22,6 +22,7 @@
 
 .inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   max-width: calc(var(--header-width) + 2 * var(--page-gutter));
   margin-inline: auto;
@@ -52,6 +53,11 @@
   background: none;
   font-size: var(--text-xl);
   appearance: none;
+}
+
+/* The browser's own cross, blue in Chrome, beside the close button. */
+.input::-webkit-search-cancel-button {
+  display: none;
 }
 
 .input::placeholder {
