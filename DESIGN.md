@@ -107,3 +107,9 @@ Semantic tokens are written `--color-<name>`.
 - Hover, over 450 ms: the arrow leaves to the top right as another enters from the bottom left, the circle grows to 1.06, the border darkens. No slide under reduced motion.
 - `ButtonFace` is the look alone, for inside a tile that is itself a link.
 - Not buttons: size and colour chips, filter chips with the popover and "Filters" triggers, activity chips, quantity steppers, search chips, hearts, header and close icons, carousel arrows, and text links ("Size guide", "Remove", "Clear all").
+
+## Icons and share card
+
+- The icon is a geometric K in champagne on a black square with a soft corner, drawn on whole pixels at 16 px (`scripts/brand-icons.mjs`). It is not the wordmark: Jost 300 vanishes at that size.
+- The icon files, the manifest and `src/generated/brand.json` cannot use CSS variables, so they hold hex values. `check:tokens` accepts only token colours in them.
+- The default share card (`src/app/dev/share-card`, 1200 x 630) is the desktop hero with the wordmark, the tagline and the concept notice on the bare wall. Collections, products, About, Care, Size guide, Privacy and Terms have a photo of their own instead.

@@ -7,7 +7,10 @@
 // /cart and /checkout with pieces in the bag, that the confirmation without an
 // order leads to the home page, that the home page ends with its footer, that
 // every internal link in its header and footer answers 200, that the pages in
-// AI_PAGES say so, and overflow on a phone on /about and /faq.
+// AI_PAGES say so, and overflow on a phone on /about and /faq. The icons, the
+// manifest and the default share card (200 and the right type), the share image
+// of the home page, and that the home page logs nothing to the console and has
+// no failed request.
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
 import { CONCEPT_NOTICE } from "../src/lib/site.ts";
@@ -45,6 +48,17 @@ const IMAGES = [
   ["product image", "/products/mira", /\/products\/[\w/-]+\.webp/],
   ["collection cover", "/", /\/collections\/[\w/-]+\.webp/],
 ];
+/** The address and its content type. */
+const FILES = [
+  ["/favicon.ico", /^image\/(x-icon|vnd\.microsoft\.icon)/],
+  ["/icon.svg", /^image\/svg\+xml/],
+  ["/icon-32.png", /^image\/png/],
+  ["/apple-touch-icon.png", /^image\/png/],
+  ["/icon-192.png", /^image\/png/],
+  ["/icon-512.png", /^image\/png/],
+  ["/manifest.webmanifest", /^application\/(manifest\+)?json/],
+  ["/og/default.jpg", /^image\/jpeg/],
+];
 let failures = 0;
 function check(name, pass, detail = "") {
   if (!pass) failures += 1;
@@ -81,7 +95,29 @@ try {
     check(`${name} ${src ?? ""}`, res?.status === 200 && type.startsWith("image/"), res ? `status ${res.status}, ${type}` : `not found on ${path}`);
   }
 
+  for (const [path, expected] of FILES) {
+    const res = await fetch(base + path, { redirect: "manual" });
+    const type = res.headers.get("content-type") ?? "";
+    check(`${path} 200, ${type || "no type"}`, res.status === 200 && expected.test(type), `status ${res.status}`);
+  }
+  const home = (await get("/")).text;
+  for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+    const address = new RegExp(`<meta ${tag} content="([^"]*)"`).exec(home)?.[1] ?? "";
+    check(`/ ${tag} is on ${SITE_URL}`, address.startsWith(`${SITE_URL}/`), address || "missing");
+    const res = address && (await fetch(address));
+    check(`/ ${tag} ${address} 200`, res && res.status === 200 && res.headers.get("content-type")?.startsWith("image/"), res ? `status ${res.status}` : "missing");
+  }
+
   browser = await chromium.launch({ channel: "chrome" });
+  const quiet = await browser.newPage();
+  const said = [];
+  quiet.on("console", (m) => ["error", "warning"].includes(m.type()) && said.push(`${m.text()} ${m.location().url}`));
+  quiet.on("response", (r) => r.status() >= 400 && said.push(`${r.status()} ${r.url()}`));
+  await quiet.goto(`${base}/`, { waitUntil: "networkidle" });
+  // Some warnings come seconds after the load.
+  await quiet.waitForTimeout(5000);
+  check("/ no console errors or warnings and no failed request", said.length === 0, said.join(" | "));
+  await quiet.close();
   for (const path of paths) {
     const res = await get(path);
     check(`${path} 200`, res.status === 200, `status ${res.status}`);

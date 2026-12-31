@@ -36,5 +36,8 @@ Tests, shots and measurements use the existing production build and the installe
 | `npm run test:area -- <name>` | `tests/e2e/<name>.spec.ts`. |
 | `npm run test:full` | Every test, one worker. |
 | `npm run shots -- <name> [--step=<suffix>]` | The set `<name>` in `scripts/shots.config.mjs` (max 6) into `docs/screenshots/<name>/`; the step is added to the file names. |
+| `npm run sweep [-- --only=<text>]` | Every route at 320, 390, 768 and 1440: status, overflow, console, requests, photos, alt, layout shift, axe, metadata; then JavaScript per route and cold transfer. |
+| `npm run brand:icons`, `brand:card` | The favicon, app icons and manifest from the tokens; the default share card from `/dev/share-card`. |
+| `npm run shots:portfolio` | The pictures in `docs/readme/` and `docs/portfolio/`. |
 | `npm run measure:cls -- [path ...] [--runs=N] [--sizes=320x640,...] [--dev] [--filled]` | Layout shift on Slow 4G; prints what shifted. `--filled` starts with sample pieces in the bag and the favourites. `--dev` for development-only pages. |
 | `npm run verify:prod -- [path ...]` | Checks the deployed site; `BASE_URL` overrides the address. |
