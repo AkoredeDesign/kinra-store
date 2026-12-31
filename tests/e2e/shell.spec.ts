@@ -47,6 +47,12 @@ test("header links", async ({ page }) => {
   await expect(links).toHaveText(["Shop", "Leggings", "Tops and bras", "Sets", "Layers", "About"]);
   expect(await links.evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")))).toEqual(mainLinks.map((l) => l.href));
   await expect(page.getByRole("banner").getByRole("link", { name: "Favourites" })).toHaveAttribute("href", "/favourites");
+  // The menu button is for narrow screens only, on every kind of page.
+  for (const path of ["/", "/cart", "/products/mira"]) {
+    await page.goto(path);
+    await expect(page.getByRole("banner").getByRole("button", { name: "Search" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Menu", exact: true })).toBeHidden();
+  }
 });
 
 test("the header turns solid after the first panel, without moving", async ({ page }) => {

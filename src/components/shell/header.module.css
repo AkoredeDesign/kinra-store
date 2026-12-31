@@ -133,7 +133,8 @@
     display: block;
   }
 
-  .menuButton {
+  /* Two classes: it has to win from .iconButton in either order. */
+  .actions .menuButton {
     display: none;
   }
 }
