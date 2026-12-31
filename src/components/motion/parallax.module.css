@@ -14,11 +14,3 @@
   height: 100%;
   object-fit: cover;
 }
-
-/* Taller than the frame by the drift, so no edge ever shows. The same
-   condition as DESKTOP in parallax.tsx. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .spare {
-    inset: calc(var(--share) / -2) 0;
-  }
-}

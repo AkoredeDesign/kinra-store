@@ -35,7 +35,7 @@ In `motionLimits` (script only): parallax 8% of the frame's height, scroll band 
 6. A timed failsafe may only undo hidden states (opacity, transform), never change layout. After 3 s here. On Halden, one that switched layout on a slow network caused a 0.8 layout shift.
 7. Reduced motion: everything is shown, with no movement.
 8. No JavaScript: all content is visible. CSS hides starting states only under `(scripting: enabled)`.
-9. Parallax and smooth scrolling only with a mouse or trackpad; parallax only from 1024 px.
+9. Parallax and smooth scrolling only with a mouse or trackpad; parallax only on the hero, and only from 1024 px.
 10. GSAP ScrollTrigger for scroll scenes. Pinned stories use CSS sticky, not GSAP pin.
 11. Headings are split into lines only after the fonts have loaded, and only while they move, so no line break moves.
 12. Reserve space for everything that moves, so layout shift stays at 0.
@@ -50,7 +50,7 @@ In `src/components/motion`, shown on `/dev/motion` (development only).
 | `SplitHeading` | Raises a heading line by line from behind a mask, once, then goes back to plain text. | CSS |
 | `EarlyEntrance` | A few inline lines at the end of the hero's text: they start its entrance when the fonts are ready, without waiting for the page's scripts. The headline (`src/components/home/hero-heading.tsx`) is therefore split into words in the server's HTML. | CSS |
 | `ScrollBand` | A black band with a row of large words that slides from right to left while the page scrolls. The words wrap instead under reduced motion or without JavaScript. No page uses it since Phase 3d. | GSAP |
-| `Parallax` | Drifts a photo inside its frame. `atTop` for the hero: it starts uncropped where it is and falls behind. `data-parallax-scene` on a section makes the section set the pace (the pinned detail story). | GSAP |
+| `Parallax` | For the hero only: the photo starts uncropped where it is and falls behind. | GSAP |
 | `SmoothScroll` | Smooths the wheel. | Lenis |
 
 - **States**: `data-reveal` is `wait` in the server's HTML, so nothing flashes; `hidden` once the script has taken over; `shown` while it plays; `done` after, with no styles left. In `wait` the failsafe is a CSS animation, so it works even if no script arrives. In `hidden` it is a timer for a browser that never reports on the element (`src/lib/in-view.ts`).
@@ -70,6 +70,7 @@ In `src/components/motion`, shown on `/dev/motion` (development only).
 - A blur (`backdrop-filter`) is worth its cost only where it shows: the glass header, the hero chips and the panels of The Edit. Not over a strong scrim, on a small button on every card, or under the solid header.
 - Photos are WebP: AVIF takes about twice as long to decode at these sizes, for 1 to 2 KB less.
 - On the home page no single section is slow. The entrances are: many at once, on the first way down, cost as much as all the rest. So fast scrolling skips them (`src/lib/in-view.ts`).
+- Parallax on the collection tiles and detail photos cost about 7 ms a frame. Only the hero has it now.
 - Tried without a gain: the parallax as a CSS scroll timeline instead of GSAP, hidden content at 0.1% opacity so that it is painted early, and heading lines as an animation instead of a transition.
 - Read sizes and animations for all elements together, a frame after writing. One ScrollTrigger refresh for all scenes.
 

@@ -38,7 +38,7 @@ export function DetailStory({ title, details }: { title: string; details: Detail
   }, [count]);
 
   return (
-    <section ref={track} className={styles.track} data-surface="dark" data-parallax-scene aria-labelledby="details-title">
+    <section ref={track} className={styles.track} data-surface="dark" aria-labelledby="details-title">
       <div ref={stage} className={styles.stage}>
         <SplitHeading id="details-title" text={title} className={`display-2 ${styles.title}`} />
         <ul className={styles.list} role="list">

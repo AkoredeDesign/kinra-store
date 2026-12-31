@@ -40,7 +40,7 @@ export function Hero() {
     <section className={styles.hero}>
       <div className={styles.panel} data-hero-panel>
         <div className={styles.media}>
-          <Parallax atTop className={styles.drift}>
+          <Parallax className={styles.drift}>
             <picture>
               <source media={WIDE} type="image/webp" {...wide} width={desktop.width} height={desktop.height} />
               <img

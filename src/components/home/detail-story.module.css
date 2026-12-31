@@ -155,7 +155,7 @@
 
   .photo > *,
   .mask,
-  .photo .mask > * {
+  .photo .mask img {
     height: 100%;
     aspect-ratio: auto;
   }

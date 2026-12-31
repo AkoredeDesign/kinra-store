@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Parallax } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitHeading } from "@/components/motion/split-heading";
 import { CoverImage, ProductImage } from "@/components/product/picture";
@@ -40,11 +39,7 @@ export function Collections() {
             <Reveal index={i}>
               <PhotoTile
                 href={`/collections/${slug}`}
-                photo={
-                  <Parallax className={styles.cover}>
-                    <CoverImage image={`collections/${slug}`} alt="" sizes="(min-width: 1456px) 724px, (min-width: 768px) 50vw, 92vw" className={tilePhoto} />
-                  </Parallax>
-                }
+                photo={<CoverImage image={`collections/${slug}`} alt="" sizes="(min-width: 1456px) 724px, (min-width: 768px) 50vw, 92vw" className={tilePhoto} />}
               >
                 <span className="display-3">{name}</span>
                 <span className={styles.row}>
@@ -91,12 +86,8 @@ export function Details() {
         name,
         text,
         focus,
-        photo: (
-          <Parallax className={styles.cover}>
-            {/* Phones draw it 4:5, so the photo is almost twice as wide as its frame. */}
-            <CoverImage image={image} alt="" sizes="(min-width: 1024px) 62vw, (min-width: 768px) 92vw, 165vw" />
-          </Parallax>
-        ),
+        // Phones draw it 4:5, so the photo is almost twice as wide as its frame.
+        photo: <CoverImage image={image} alt="" sizes="(min-width: 1024px) 62vw, (min-width: 768px) 92vw, 165vw" />,
       }))}
     />
   );
