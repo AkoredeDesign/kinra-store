@@ -278,7 +278,7 @@ test.describe("search", () => {
     await box.pressSequentially("legg");
     await expect(overlay(page).getByRole("status")).toHaveText("5 results");
     await expect(results(page)).toHaveCount(5);
-    for (const name of ["Mira", "Sola", "Vesna"]) expect(await names(page)).toContain(name);
+    expect(await names(page)).toMatch(/Mira.*Sola.*Vesna.*Ione.*Elara/);
     const mira = results(page).filter({ hasText: "Mira" });
     await expect(mira).toContainText("Leggings");
     await expect(mira).toContainText("$98");
@@ -288,7 +288,11 @@ test.describe("search", () => {
     await expect(chips).toHaveCount(0);
 
     await box.fill("bra");
-    for (const name of ["Linea", "Odessa"]) expect(await names(page)).toContain(name);
+    await expect(results(page).first()).toContainText("Linea");
+    expect(await names(page)).toMatch(/Linea.*Odessa.*Ione.*Elara/);
+    await box.fill("mira");
+    await expect(results(page)).toHaveCount(1);
+    await expect(results(page)).toContainText("Mira");
     await box.fill("xyzzy");
     await expect(overlay(page).getByText("No pieces match “xyzzy”.")).toBeVisible();
     await expect(overlay(page).getByRole("status")).toHaveText("0 results");
@@ -341,6 +345,10 @@ test.describe("search", () => {
 
     await open(page, "/search?q=leg");
     await expect(main(page).getByText("5 results", { exact: true })).toBeVisible();
+    const slugs = () => main(page).getByRole("list", { name: "Products" }).getByRole("link").evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")!.split("/").at(-1)));
+    expect(await slugs()).toEqual(["mira", "sola", "vesna", "ione", "elara"]);
+    await open(page, "/search?q=bra");
+    expect(await slugs()).toEqual(["linea", "odessa", "calla", "ione", "elara"]);
     await expect(banner(page)).toHaveAttribute("data-solid", "true");
     await open(page, "/search?q=%3Cb%3Exyzzy");
     await expect(main(page).getByText("No pieces match “<b>xyzzy”.")).toBeVisible();

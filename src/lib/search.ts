@@ -24,7 +24,8 @@ const SYNONYMS: Record<string, CollectionSlug> = {
   zip: "layers",
 };
 const IGNORED = ["a", "and", "for", "in", "the", "with"];
-const SCORE = { firstName: 8, name: 4, collection: 2, other: 1 };
+/** Someone who types a kind of piece wants that collection first. */
+const SCORE = { collection: 8, firstName: 4, name: 2, other: 1 };
 
 export const MAX_QUERY = 80;
 
@@ -52,12 +53,12 @@ function indexed(text: string): string[] {
 
 function scoreWord(item: Searchable, word: string): number {
   const starts = (text: string) => indexed(text).some((w) => w.startsWith(word));
+  const collection = collections.find((c) => c.slug === item.collection);
+  if (collection && (starts(collection.name) || starts(collection.slug))) return SCORE.collection;
+  if (Object.entries(SYNONYMS).some(([synonym, slug]) => slug === item.collection && synonym.startsWith(word))) return SCORE.collection;
   const [first = "", ...rest] = item.name.split(" ");
   if (starts(first)) return SCORE.firstName;
   if (starts(rest.join(" "))) return SCORE.name;
-  const collection = collections.find((c) => c.slug === item.collection);
-  if (collection && starts(collection.name)) return SCORE.collection;
-  if (Object.entries(SYNONYMS).some(([synonym, slug]) => slug === item.collection && synonym.startsWith(word))) return SCORE.collection;
   return [...item.activities, ...item.colourways.map((c) => c.colour)].some(starts) ? SCORE.other : 0;
 }
 
@@ -67,7 +68,7 @@ export interface Found<T extends Searchable> {
   colourway: T["colourways"][number];
 }
 
-/** Every word must match the start of a word. Names come first; equals keep the order of the shop. */
+/** Every word must match the start of a word. The collection that a word stands for comes first, then names; equals keep the order of the shop. */
 export function searchProducts<T extends Searchable>(items: T[], query: string): Found<T>[] {
   const all = words(cleanQuery(query));
   const useful = all.filter((word) => !IGNORED.includes(word));

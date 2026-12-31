@@ -40,15 +40,18 @@ test.describe("shop logic", { tag: "@smoke" }, () => {
     for (const bad of [null, undefined, {}, "mira", 3]) expect(restoreFavourites(bad, known)).toEqual([]);
   });
 
-  test("search: ranking, names first", () => {
+  test("search: ranking, the collection first, then names", () => {
     expect(found("mira")).toEqual(["mira"]);
-    // In the name of the two sets, then the collection.
-    expect(found("legg")).toEqual(["ione", "elara", "mira", "sola", "vesna"]);
+    // The collection, then the two sets with the word in their name.
+    expect(found("legg")).toEqual(["mira", "sola", "vesna", "ione", "elara"]);
     expect(found("leggings")).toEqual(["mira", "sola", "vesna"]);
-    expect(found("bra")).toEqual(["linea", "ione", "elara", "odessa", "calla"]);
-    expect(found("zip")).toEqual(["thalia", "noor", "saskia", "wren"]);
-    // The start of the piece's own name comes before a word inside another.
-    expect(found("s")[0]).toBe("sola");
+    expect(found("bra")).toEqual(["linea", "odessa", "calla", "ione", "elara"]);
+    expect(found("zip")).toEqual(["noor", "saskia", "wren", "thalia"]);
+    for (const [query, collection] of [["set", "sets"], ["layer", "layers"], ["top", "tops-and-bras"], ["tops-and-bras", "tops-and-bras"]] as const) {
+      expect(found(query).slice(0, 3), query).toEqual(inCollection(collection));
+    }
+    // The start of the piece's own name comes before a word inside another: Calla, then the crops and the cover-up.
+    expect(found("c").filter((slug) => !inCollection("sets").includes(slug))[0]).toBe("calla");
     // Every word counts.
     expect(found("black leggings")).toEqual(["mira", "sola", "vesna"]);
     expect(found("graphite leggings")).toEqual(["vesna"]);
