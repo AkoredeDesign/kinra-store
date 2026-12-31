@@ -291,6 +291,15 @@ test("the icons and the manifest are linked and served", { tag: "@smoke" }, asyn
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", manifest.theme_color);
 });
 
+test("other pages do not load the hero photo", async ({ page }) => {
+  const hero: string[] = [];
+  page.on("request", (request) => request.url().includes("/hero/") && hero.push(request.url()));
+  await page.goto("/care", { waitUntil: "networkidle" });
+  expect(hero).toEqual([]);
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(new Set(hero).size).toBe(1);
+});
+
 for (const path of PAGES) {
   test(`${path}: axe and horizontal overflow`, async ({ page }) => {
     for (const width of [320, 390, 768, 1440]) {

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { preload } from "react-dom";
 import { EarlyEntrance } from "@/components/motion/early-entrance";
 import { Parallax } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
@@ -7,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { filterLabels } from "@/lib/filters";
 import { findImage, srcSet, type PreparedImage } from "@/lib/images";
 import { HeroHeading } from "./hero-heading";
+import { HeroPreload } from "./hero-preload";
 import styles from "./hero.module.css";
 
 /* The desktop photo needs a panel wider than it is tall: in an upright one it
@@ -29,15 +29,11 @@ export function Hero() {
   const mobile = heroImage("hero/mobile");
   const wide = { srcSet: srcSet("hero/desktop", desktop, "webp"), sizes: WIDE_SIZES };
   const tall = { srcSet: srcSet("hero/mobile", mobile, "webp"), sizes: TALL_SIZES };
-  for (const [source, media, href] of [
-    [wide, WIDE, "/hero/desktop-1280.webp"],
-    [tall, TALL, "/hero/mobile-828.webp"],
-  ] as const) {
-    preload(href, { as: "image", type: "image/webp", fetchPriority: "high", imageSrcSet: source.srcSet, imageSizes: source.sizes, media });
-  }
 
   return (
     <section className={styles.hero}>
+      <HeroPreload href="/hero/desktop-1280.webp" media={WIDE} {...wide} />
+      <HeroPreload href="/hero/mobile-828.webp" media={TALL} {...tall} />
       <div className={styles.panel} data-hero-panel>
         <div className={styles.media}>
           <Parallax className={styles.drift}>

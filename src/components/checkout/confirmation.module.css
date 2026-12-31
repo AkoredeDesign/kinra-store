@@ -1,5 +1,6 @@
+/* Keeps the footer below the first screen, so that it does not move when the order appears. */
 .room {
-  min-height: 70svh;
+  min-height: calc(100svh - var(--header-clearance));
 }
 
 .page {
