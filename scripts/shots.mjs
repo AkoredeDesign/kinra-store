@@ -49,6 +49,10 @@ try {
       await page.getByRole("button", { name: shot.click, exact: true }).click();
       await page.waitForTimeout(1000);
     }
+    if (shot.open) {
+      await page.locator(shot.open).first().click();
+      await page.waitForTimeout(1000);
+    }
     if (shot.type) {
       await page.keyboard.type(shot.type);
       await page.waitForTimeout(1500);

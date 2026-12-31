@@ -2,6 +2,7 @@
 // size: phone | tablet | laptop | desktop. selector: capture that whole
 // element (even if taller than the screen) instead of the viewport.
 // click: the accessible name of a button to press first.
+// open: a selector to click first, for what is no button.
 // hover: a selector to point at first.
 // with: a second selector, captured together with selector.
 // scrollTo: scroll to an element first, and past it by `past` screens.
@@ -41,6 +42,12 @@ export const sampleOrder = {
 export const devSets = [];
 
 export const shots = {
+  "phase-5": [
+    { name: "about", path: "/about", size: "desktop" },
+    { name: "about", path: "/about", size: "phone" },
+    { name: "faq-open", path: "/faq", size: "desktop", open: "summary" },
+    { name: "contact", path: "/contact", size: "phone" },
+  ],
   "phase-4b": [
     { name: "band", path: "/", size: "phone", scrollTo: "[data-band]", past: -0.45 },
     { name: "band", path: "/", size: "desktop", scrollTo: "[data-band]", past: -0.45 },
