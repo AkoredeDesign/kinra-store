@@ -129,7 +129,6 @@ export function ContactForm({ copy }: { copy: typeof contactForm }) {
       </div>
       {field("topic")}
       {field("message")}
-      <p className={`body-sm ${fields.muted}`}>{copy.warning}</p>
       <div className={fields.place}>
         <Button type="submit" variant="solid">
           {copy.submit}
@@ -138,6 +137,7 @@ export function ContactForm({ copy }: { copy: typeof contactForm }) {
       <p role="status" className={styles.success}>
         {done && copy.success}
       </p>
+      <p className={`body-sm ${fields.muted}`}>{copy.warning}</p>
     </form>
   );
 }
