@@ -6,7 +6,7 @@ import { useBag } from "@/components/bag/bag-provider";
 import { useFavourites } from "@/components/favourites/favourites-provider";
 import iconButton from "@/components/ui/icon-button.module.css";
 import { BagIcon, HeartIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
-import { mainLinks, PREFETCH_NAV } from "@/lib/navigation";
+import { mainLinks } from "@/lib/navigation";
 import type { Searchable } from "@/lib/search";
 import styles from "./header.module.css";
 import { MobileMenu } from "./mobile-menu";
@@ -56,7 +56,7 @@ export function Header({ tone, searchIndex }: { tone: HeaderTone; searchIndex: S
           <ul className={styles.links}>
             {mainLinks.map(({ label, href }) => (
               <li key={href}>
-                <Link href={href} prefetch={PREFETCH_NAV} className={styles.link}>
+                <Link href={href} className={styles.link}>
                   {label}
                 </Link>
               </li>

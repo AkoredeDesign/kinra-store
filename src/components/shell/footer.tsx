@@ -1,7 +1,7 @@
 import Link from "next/link";
 import iconButton from "@/components/ui/icon-button.module.css";
 import { InstagramIcon, TikTokIcon, XIcon, YouTubeIcon } from "@/components/ui/icons";
-import { footerColumns, PREFETCH_NAV } from "@/lib/navigation";
+import { footerColumns } from "@/lib/navigation";
 import { CONCEPT_NOTICE } from "@/lib/site";
 import styles from "./footer.module.css";
 import { Newsletter } from "./newsletter";
@@ -32,7 +32,7 @@ export function Footer() {
                 <ul className={styles.list}>
                   {links.map(({ label, href }) => (
                     <li key={href}>
-                      <Link href={href} prefetch={PREFETCH_NAV} className={styles.link}>
+                      <Link href={href} className={styles.link}>
                         {label}
                       </Link>
                     </li>

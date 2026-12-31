@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import iconButton from "@/components/ui/icon-button.module.css";
 import { CloseIcon } from "@/components/ui/icons";
 import { Overlay } from "@/components/ui/overlay";
-import { mainLinks, PREFETCH_NAV } from "@/lib/navigation";
+import { mainLinks } from "@/lib/navigation";
 import styles from "./mobile-menu.module.css";
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -22,7 +22,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           <ul>
             {mainLinks.map(({ label, href }, i) => (
               <li key={href} className={styles.item} style={{ "--i": i } as CSSProperties}>
-                <Link href={href} prefetch={PREFETCH_NAV} className={`display-3 ${styles.link}`} onClick={onClose}>
+                <Link href={href} className={`display-3 ${styles.link}`} onClick={onClose}>
                   {label}
                 </Link>
               </li>
