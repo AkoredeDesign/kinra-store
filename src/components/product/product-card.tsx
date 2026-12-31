@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FavouriteButton } from "@/components/favourites/favourite-button";
 import { productImageKey, viewsOf } from "@/data/products";
 import { filterLabels, type Match } from "@/lib/filters";
 import { productHref } from "@/lib/product-href";
@@ -10,7 +11,7 @@ import { Swatch } from "./swatch";
 /** Three columns from 768px, two below (results.module.css). */
 const SIZES = "(min-width: 1456px) 440px, (min-width: 768px) 31vw, 46vw";
 
-/** The link covers the whole card; quick-add lies over it as a sibling, never inside it. */
+/** The link covers the whole card; the heart and quick-add lie over it as siblings, never inside it. */
 export function ProductCard({ product, colourway, sizes = SIZES }: Match & { sizes?: string }) {
   const { slug, name, price, colourways } = product;
   const { colour, soldOut } = colourway;
@@ -35,6 +36,7 @@ export function ProductCard({ product, colourway, sizes = SIZES }: Match & { siz
           </span>
         </span>
       </Link>
+      <FavouriteButton slug={slug} name={name} look="photo" />
       <QuickAdd slug={slug} name={name} colour={colour} soldOut={soldOut} />
     </div>
   );

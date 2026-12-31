@@ -116,6 +116,8 @@
   --quick-button-bottom: calc((var(--panel-height) - var(--tap-target)) / 2);
   --quick-fill: var(--color-glass-fill);
   --quick-shift: translateX(calc((var(--size) - 1) * var(--width)));
+  /* The heart follows the top right corner of the smaller card. */
+  --heart-shift: translate(calc((var(--size) - 1) * var(--width)), calc((1 - var(--size)) * var(--width) * 5 / 4));
   --quick-picker-right: 0;
   --quick-picker-bottom: calc(100% + var(--space-2));
   --quick-picker-width: calc(var(--size) * var(--width) - 2 * var(--space-3));

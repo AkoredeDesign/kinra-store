@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { startTransition, useEffect, useId, useOptimistic, useRef, useState } from "react";
 import { useBag } from "@/components/bag/bag-provider";
+import { FavouriteButton } from "@/components/favourites/favourite-button";
 import { Button } from "@/components/ui/Button";
 import type { Colour, Colourway, Size } from "@/data/types";
 import { MAX_QTY } from "@/lib/bag";
@@ -15,6 +16,7 @@ import { Swatch } from "./swatch";
 
 interface BuyBoxProps {
   slug: string;
+  name: string;
   price: number;
   colourways: Colourway[];
   /** What the server read from the address. */
@@ -57,7 +59,7 @@ function useStickyBar() {
   return { button, shown };
 }
 
-export function BuyBox({ slug, price, colourways, colour: applied, sizes }: BuyBoxProps) {
+export function BuyBox({ slug, name, price, colourways, colour: applied, sizes }: BuyBoxProps) {
   const id = useId();
   const router = useRouter();
   const { add, open } = useBag();
@@ -182,6 +184,7 @@ export function BuyBox({ slug, price, colourways, colour: applied, sizes }: BuyB
         <Button ref={button} variant="solid" icon="bag" aria-describedby={`${id}-message`} onClick={(event) => addToBag(event.currentTarget)}>
           <span aria-live="polite">{label}</span>
         </Button>
+        <FavouriteButton slug={slug} name={name} look="outline" />
       </div>
 
       <div className={styles.bar} data-sticky-bar={shown ? "shown" : "hidden"}>

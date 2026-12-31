@@ -22,7 +22,7 @@ function readColourway({ colourways }: Product, { colour }: SearchParams): Colou
 export function ProductPage({ product, searchParams }: { product: Product; searchParams: Promise<SearchParams> }) {
   const { slug, name, price, description, colourways } = product;
   const buyBox = (colourway: Colourway) => (
-    <BuyBox slug={slug} price={price} colourways={colourways} colour={colourway.colour} sizes={sizes} />
+    <BuyBox slug={slug} name={name} price={price} colourways={colourways} colour={colourway.colour} sizes={sizes} />
   );
   return (
     <div className={styles.page}>

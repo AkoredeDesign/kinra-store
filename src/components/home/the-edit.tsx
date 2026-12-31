@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FavouriteButton } from "@/components/favourites/favourite-button";
 import { SplitHeading } from "@/components/motion/split-heading";
 import { ProductImage } from "@/components/product/picture";
 import { QuickAdd } from "@/components/product/quick-add";
@@ -18,7 +19,7 @@ function find(slug: string): Product {
   return product;
 }
 
-/** The link covers the card; the bag button lies over it as a sibling, never inside it. */
+/** The link covers the card; the heart and the bag button lie over it as siblings, never inside it. */
 function EditCard({ product: { slug, name, price, colourways } }: { product: Product }) {
   const { colour, soldOut } = colourways[0];
   return (
@@ -37,6 +38,7 @@ function EditCard({ product: { slug, name, price, colourways } }: { product: Pro
           <span>${price}</span>
         </span>
       </Link>
+      <FavouriteButton slug={slug} name={name} look="photo" />
       <QuickAdd slug={slug} name={name} colour={colour} soldOut={soldOut} />
     </div>
   );

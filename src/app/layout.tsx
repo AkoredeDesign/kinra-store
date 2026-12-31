@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { BagDrawer } from "@/components/bag/bag-drawer";
 import { BagProvider } from "@/components/bag/bag-provider";
+import { FavouritesProvider } from "@/components/favourites/favourites-provider";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { products } from "@/data/products";
 import { buildBagCatalogue } from "@/lib/bag-catalogue";
 import { CONCEPT_NOTICE, SITE_NAME } from "@/lib/site";
 import { SITE_URL } from "@/lib/site-url";
@@ -30,8 +32,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={fontVariables}>
       <body>
         <BagProvider catalogue={buildBagCatalogue()}>
-          {children}
-          <BagDrawer />
+          <FavouritesProvider known={products.map((p) => p.slug)}>
+            {children}
+            <BagDrawer />
+          </FavouritesProvider>
         </BagProvider>
         <SmoothScroll />
       </body>

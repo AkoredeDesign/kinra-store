@@ -1,0 +1,40 @@
+/* The footer stays below the first screen, so what the browser fills in here
+   never moves it. */
+.view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-4);
+  min-height: 70svh;
+}
+
+/* Focused only by script, after a card has gone. */
+.view:focus {
+  outline: none;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.clear {
+  min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
